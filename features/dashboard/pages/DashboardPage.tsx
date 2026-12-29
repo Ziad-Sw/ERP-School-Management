@@ -68,9 +68,11 @@ export function DashboardPage() {
         <>
           <section className="grid grid-cols-1 gap-5 md:grid-cols-3">
             <KpiCard
-              label={t('kpi.meetings')}
-              value={number.format(data.meetingRequests)}
-              icon={<CalendarClock size={22} />}
+              label={t('kpi.earnings')}
+              value={number.format(data.earnings.amount)}
+              changePercent={data.earnings.changePercent}
+              changeLabel={t('kpi.sinceLastMonth')}
+              icon={<Wallet size={22} />}
             />
             <KpiCard
               label={t('kpi.students')}
@@ -78,11 +80,9 @@ export function DashboardPage() {
               icon={<GraduationCap size={22} />}
             />
             <KpiCard
-              label={t('kpi.earnings')}
-              value={number.format(data.earnings.amount)}
-              changePercent={data.earnings.changePercent}
-              changeLabel={t('kpi.sinceLastMonth')}
-              icon={<Wallet size={22} />}
+              label={t('kpi.meetings')}
+              value={number.format(data.meetingRequests)}
+              icon={<CalendarClock size={22} />}
             />
           </section>
 

@@ -23,17 +23,18 @@ export function KpiCard({ label, value, changePercent, changeLabel, icon }: KpiC
 
   return (
     <Card padding="none" className="flex min-h-[166px] w-full flex-col gap-3 p-5">
-      <div className="flex items-start justify-between">
-        <h3 className="text-start text-2xl font-bold text-text-color">{label}</h3>
+      <div className="flex items-start gap-3">
         <span className="flex h-10 w-10 items-center justify-center rounded-lg text-brand-600">
           {icon}
         </span>
+        <h3 className="text-start text-2xl font-bold text-text-color">{label}</h3>
       </div>
 
       <p className="font-plex-sans text-4xl font-medium text-text-color">{value}</p>
 
       {changePercent !== undefined && (
-        <p className="flex items-center gap-1 text-sm">
+        <p className="flex items-center justify-between gap-2 text-sm">
+          {changeLabel && <span className="text-gray">{changeLabel}</span>}
           <span
             className={cn(
               'flex items-center gap-1 font-plex-sans font-semibold',
@@ -43,7 +44,6 @@ export function KpiCard({ label, value, changePercent, changeLabel, icon }: KpiC
             {isPositive ? <ArrowUpRight size={16} /> : <ArrowDownRight size={16} />}
             {Math.abs(changePercent)}%
           </span>
-          {changeLabel && <span className="text-gray">{changeLabel}</span>}
         </p>
       )}
     </Card>
