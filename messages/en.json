@@ -173,7 +173,16 @@
       "subtitle": "By day and gender",
       "empty": "Not enough data for the chart yet",
       "male": "Boys",
-      "female": "Girls"
+      "female": "Girls",
+      "days": {
+        "sat": "Sat",
+        "sun": "Sun",
+        "mon": "Mon",
+        "tue": "Tue",
+        "wed": "Wed",
+        "thu": "Thu",
+        "fri": "Fri"
+      }
     },
     "performance": {
       "staff": {

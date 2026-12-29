@@ -33,7 +33,13 @@ export function WeeklyActivityChart({ data }: { data: WeeklyActivityPoint[] }) {
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={data} barGap={6}>
               <CartesianGrid vertical={false} stroke="#E6F7F5" />
-              <XAxis dataKey="day" tickLine={false} axisLine={false} tick={{ fontSize: 12 }} />
+              <XAxis
+                dataKey="day"
+                tickLine={false}
+                axisLine={false}
+                tick={{ fontSize: 12 }}
+                tickFormatter={(value: string) => t(`days.${value}`)}
+              />
               <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 12 }} width={36} />
               <Tooltip cursor={{ fill: 'rgba(13,148,136,0.08)' }} />
               <Legend />

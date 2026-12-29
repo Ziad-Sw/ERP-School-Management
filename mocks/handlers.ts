@@ -1,6 +1,7 @@
 import { http, HttpResponse, delay } from 'msw';
 
 import type { ApiErrorBody, AuthSession } from '@/features/login/types';
+import type { MeetingRequest } from '@/features/dashboard/types';
 
 const MOCK_USERS = [
   {
@@ -25,7 +26,7 @@ const MOCK_USERS = [
 
 const VALID_RESET_CODE = '123456';
 
-const meetingRequests = [
+const meetingRequests: MeetingRequest[] = [
   {
     id: 'mr-1',
     requesterName: 'محمد خالد السيد',
@@ -35,7 +36,7 @@ const meetingRequests = [
     studentName: 'احمد محمد خالد',
     date: 'الأحد 1 أكتوبر',
     reason: 'مناقشة مستوى الطالب الأكاديمي وتحسينه',
-    status: 'pending' as const,
+    status: 'pending',
     isNew: true,
   },
   {
@@ -47,7 +48,7 @@ const meetingRequests = [
     studentName: 'يوسف إبراهيم',
     date: 'الاثنين 2 أكتوبر',
     reason: 'متابعة الحضور والغياب خلال الشهر الماضي',
-    status: 'pending' as const,
+    status: 'pending',
     isNew: true,
   },
   {
@@ -59,7 +60,7 @@ const meetingRequests = [
     studentName: 'ملك مصطفى',
     date: 'الثلاثاء 3 أكتوبر',
     reason: 'طلب تحويل الطالبة إلى فصل آخر',
-    status: 'pending' as const,
+    status: 'pending',
     isNew: false,
   },
 ];
@@ -200,12 +201,12 @@ export const handlers = [
         totalStudents: 3764,
         earnings: { amount: 60000, changePercent: 12.5 },
         weeklyActivity: [
-          { day: 'السبت', maleCount: 320, femaleCount: 280 },
-          { day: 'الأحد', maleCount: 410, femaleCount: 350 },
-          { day: 'الاثنين', maleCount: 380, femaleCount: 300 },
-          { day: 'الثلاثاء', maleCount: 450, femaleCount: 390 },
-          { day: 'الأربعاء', maleCount: 420, femaleCount: 360 },
-          { day: 'الخميس', maleCount: 300, femaleCount: 260 },
+          { day: 'sat', maleCount: 320, femaleCount: 280 },
+          { day: 'sun', maleCount: 410, femaleCount: 350 },
+          { day: 'mon', maleCount: 380, femaleCount: 300 },
+          { day: 'tue', maleCount: 450, femaleCount: 390 },
+          { day: 'wed', maleCount: 420, femaleCount: 360 },
+          { day: 'thu', maleCount: 300, femaleCount: 260 },
         ],
         staffPerformance: { percent: 75, count: 421 },
         teacherEngagement: { percent: 68, count: 560 },
