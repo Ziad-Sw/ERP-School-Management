@@ -26,6 +26,14 @@ const MOCK_USERS = [
 
 const VALID_RESET_CODE = '123456';
 
+const notifications = [
+  { id: 'nt-1', title: 'طلب اجتماع جديد', body: 'ولي أمر الطالب احمد محمد خالد طلب اجتماعاً', createdAt: '2026-10-01 09:12', isRead: false },
+  { id: 'nt-2', title: 'تم قبول طلب التقديم', body: 'تم قبول طلب تقديم الطالبة ملك مصطفى', createdAt: '2026-09-30 14:40', isRead: false },
+  { id: 'nt-3', title: 'تحديث الجدول الدراسي', body: 'تم تحديث جدول الحصص للصف الثاني الإعدادي', createdAt: '2026-09-29 08:05', isRead: true },
+];
+
+
+
 const meetingRequests: MeetingRequest[] = [
   {
     id: 'mr-1',
@@ -229,5 +237,36 @@ export const handlers = [
     target.status = status;
     target.isNew = false;
     return HttpResponse.json({ data: target });
+  }),
+
+  http.get('/api/dashboard/notifications', async () => {
+    await delay(300);
+    return HttpResponse.json({ data: notifications });
+  }),
+
+  http.patch('/api/dashboard/notifications/:id', async ({ params }) => {
+    await delay(200);
+    const target = notifications.find((item) => item.id === params.id);
+    if (!target) {
+      return errorResponse(404, 'NOT_FOUND', 'Notification not found');
+    }
+    target.isRead = true;
+    return HttpResponse.json({ data: target });
+  }),
+
+  http.post('/api/dashboard/notifications', async ({ request }) => {
+    await delay(400);
+    const payload = (await request.json()) as { title?: string; body?: string };
+    if (!payload.title || !payload.body) {
+      return errorResponse(400, 'VALIDATION_ERROR', 'Title and body are required');
+    }
+    notifications.unshift({
+      id: `nt-${notifications.length + 1}`,
+      title: payload.title,
+      body: payload.body,
+      createdAt: '2026-10-01 10:00',
+      isRead: true,
+    });
+    return HttpResponse.json({ data: { ok: true } }, { status: 201 });
   }),
 ];

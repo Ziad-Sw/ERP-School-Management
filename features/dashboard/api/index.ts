@@ -1,6 +1,12 @@
 import { apiClient } from '@/lib/api/client';
 
-import type { ApiEnvelope, DashboardStats, MeetingRequest } from '../types';
+import type {
+  ApiEnvelope,
+  DashboardStats,
+  MeetingRequest,
+  NotificationItem,
+  SendNotificationPayload,
+} from '../types';
 
 export async function getDashboardStats(): Promise<DashboardStats> {
   const res = await apiClient<ApiEnvelope<DashboardStats>>('/dashboard/stats');
@@ -20,5 +26,26 @@ export async function updateMeetingRequest(
     `/dashboard/meeting-requests/${id}`,
     { method: 'PATCH', body: { status } }
   );
+  return res.data;
+}
+
+export async function getNotifications(): Promise<NotificationItem[]> {
+  const res = await apiClient<ApiEnvelope<NotificationItem[]>>('/dashboard/notifications');
+  return res.data;
+}
+
+export async function markNotificationRead(id: string): Promise<NotificationItem> {
+  const res = await apiClient<ApiEnvelope<NotificationItem>>(`/dashboard/notifications/${id}`, {
+    method: 'PATCH',
+    body: { isRead: true },
+  });
+  return res.data;
+}
+
+export async function sendNotification(payload: SendNotificationPayload): Promise<{ ok: true }> {
+  const res = await apiClient<ApiEnvelope<{ ok: true }>>('/dashboard/notifications', {
+    method: 'POST',
+    body: payload,
+  });
   return res.data;
 }

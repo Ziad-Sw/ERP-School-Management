@@ -6,7 +6,11 @@ import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 
-export function QuickActions() {
+export function QuickActions({
+  onAction,
+}: {
+  onAction: (key: 'importData' | 'appPassword' | 'addStudent' | 'sendNotification') => void;
+}) {
   const t = useTranslations('Dashboard.quickActions');
 
   const actions = [
@@ -28,6 +32,7 @@ export function QuickActions() {
             fullWidth
             iconLeft={action.icon}
             className="justify-start"
+            onClick={() => onAction(action.key)}
           >
             {t(action.key)}
           </Button>

@@ -212,6 +212,40 @@
       "reasonLabel": "Meeting reason:",
       "reject": "Reject",
       "accept": "Accept"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "close": "Close",
+      "loading": "Loading...",
+      "empty": "No notifications"
+    },
+    "appPassword": {
+      "title": "Create an app password - School-Management",
+      "close": "Close",
+      "types": {
+        "mobile": "Mobile app",
+        "webParent": "Web app (father)",
+        "webMother": "Web app (mother)",
+        "teachers": "Teachers app",
+        "employees": "Employees app"
+      },
+      "classNumbersPlaceholder": "Class numbers for the apps",
+      "passwordLabel": "Password:",
+      "regenerate": "Generate a new password",
+      "save": "Generate",
+      "cancel": "Cancel"
+    },
+    "sendNotification": {
+      "title": "Send a notification to every user",
+      "subtitle": "Every app user will receive it",
+      "titlePlaceholder": "Notification title",
+      "bodyPlaceholder": "Notification text",
+      "submit": "Send",
+      "sending": "Sending...",
+      "cancel": "Cancel",
+      "close": "Close",
+      "required": "Please enter a title and a body",
+      "failed": "Could not send the notification. Please try again."
     }
   }
 }

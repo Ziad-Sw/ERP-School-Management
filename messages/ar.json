@@ -212,6 +212,40 @@
       "reasonLabel": "سبب الاجتماع:",
       "reject": "رفض",
       "accept": "قبول"
+    },
+    "notifications": {
+      "title": "الإشعارات",
+      "close": "إغلاق",
+      "loading": "جاري التحميل...",
+      "empty": "لا توجد إشعارات"
+    },
+    "appPassword": {
+      "title": "إنشاء كلمة سر للتطبيقات -School-Management",
+      "close": "إغلاق",
+      "types": {
+        "mobile": "تطبيق جوال",
+        "webParent": "تطبيق ويب (أب)",
+        "webMother": "تطبيق ويب (أم)",
+        "teachers": "تطبيق مدرسين",
+        "employees": "تطبيق موظفين"
+      },
+      "classNumbersPlaceholder": "أرقام الفصول الخاصة بالتطبيقات",
+      "passwordLabel": "كلمة السر:",
+      "regenerate": "توليد كلمة سر جديدة",
+      "save": "الشفاء",
+      "cancel": "إلغاء"
+    },
+    "sendNotification": {
+      "title": "إرسال إشعار لجميع المستخدمين",
+      "subtitle": "سيصل الإشعار لكل مستخدمي التطبيق",
+      "titlePlaceholder": "عنوان الإشعار",
+      "bodyPlaceholder": "نص الإشعار",
+      "submit": "إرسال",
+      "sending": "جاري الإرسال...",
+      "cancel": "إلغاء",
+      "close": "إغلاق",
+      "required": "يرجى إدخال العنوان والنص",
+      "failed": "تعذّر إرسال الإشعار. يرجى المحاولة مرة أخرى."
     }
   }
 }

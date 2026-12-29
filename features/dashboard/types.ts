@@ -40,3 +40,16 @@ export interface MeetingRequest {
 export interface ApiEnvelope<T> {
   data: T;
 }
+
+export interface NotificationItem {
+  id: string;
+  title: string;
+  body: string;
+  createdAt: string;
+  isRead: boolean;
+}
+
+export interface SendNotificationPayload {
+  title: string;
+  body: string;
+}

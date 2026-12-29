@@ -2,15 +2,17 @@
 
 import { CalendarClock, GraduationCap, Wallet } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 import { useRouter } from '@/lib/i18n/navigation';
 import { useAuthStore } from '@/store/authStore';
 
+import { AppPasswordModal } from '../components/AppPasswordModal';
 import { KpiCard } from '../components/KpiCard';
 import { MeetingRequestCard } from '../components/MeetingRequestCard';
 import { PerformanceCard } from '../components/PerformanceCard';
 import { QuickActions } from '../components/QuickActions';
+import { SendNotificationModal } from '../components/SendNotificationModal';
 import { WeeklyActivityChart } from '../components/WeeklyActivityChart';
 import { useDashboardStats, useMeetingRequests } from '../hooks/useDashboard';
 
@@ -20,6 +22,7 @@ export function DashboardPage() {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const stats = useDashboardStats();
   const requests = useMeetingRequests();
+  const [modal, setModal] = useState<'appPassword' | 'sendNotification' | null>(null);
 
   useEffect(() => {
     if (!isAuthenticated) router.replace('/login');
@@ -72,7 +75,14 @@ export function DashboardPage() {
 
           <section className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-[2fr_1fr]">
             <WeeklyActivityChart data={stats.data.weeklyActivity} />
-            <QuickActions />
+            <QuickActions
+              onAction={(key) => {
+                if (key === 'appPassword') setModal('appPassword');
+                if (key === 'sendNotification') setModal('sendNotification');
+                if (key === 'addStudent') router.push('/students/new');
+                if (key === 'importData') router.push('/students/import');
+              }}
+            />
           </section>
 
           <section className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
@@ -106,6 +116,9 @@ export function DashboardPage() {
           ))}
         </div>
       </section>
+
+      {modal === 'appPassword' && <AppPasswordModal onClose={() => setModal(null)} />}
+      {modal === 'sendNotification' && <SendNotificationModal onClose={() => setModal(null)} />}
     </div>
   );
 }
