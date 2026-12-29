@@ -2,35 +2,38 @@
 
 import { BellPlus, Download, KeyRound, Upload, UserPlus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 
 import { Button } from '@/components/ui/Button';
 
-import { useImportStudents } from '../hooks/useDashboard';
+import { useDashboardSpreadsheet } from '../hooks/useDashboardSpreadsheet';
+import type { DashboardStats } from '../types';
 
 export type QuickActionKey =
-  | 'add'
+  | 'exportData'
   | 'importData'
   | 'appPassword'
   | 'addStudent'
   | 'sendNotification';
 
-export function QuickActions({ onAction }: { onAction: (key: QuickActionKey) => void }) {
+export function QuickActions({
+  onAction,
+  stats,
+  onImported,
+}: {
+  onAction: (key: QuickActionKey) => void;
+  stats?: DashboardStats;
+  onImported: (next: DashboardStats) => void;
+}) {
   const t = useTranslations('Dashboard.quickActions');
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const importStudents = useImportStudents();
-  const [feedback, setFeedback] = useState<{ text: string; isError: boolean } | null>(null);
+  const { exportWorkbook, importWorkbook, feedback, isImporting } = useDashboardSpreadsheet(stats);
 
   function handleFileChange(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     event.target.value = '';
     if (!file) return;
-
-    setFeedback(null);
-    importStudents.mutate(file, {
-      onSuccess: () => setFeedback({ text: t('importDone'), isError: false }),
-      onError: () => setFeedback({ text: t('importFailed'), isError: true }),
-    });
+    void importWorkbook(file, onImported);
   }
 
   return (
@@ -68,7 +71,7 @@ export function QuickActions({ onAction }: { onAction: (key: QuickActionKey) => 
             variant="outline"
             size="small"
             iconLeft={<Download size={16} />}
-            loading={importStudents.isPending}
+            loading={isImporting}
             onClick={() => fileInputRef.current?.click()}
           >
             {t('importData')}
@@ -77,9 +80,9 @@ export function QuickActions({ onAction }: { onAction: (key: QuickActionKey) => 
             variant="outline"
             size="small"
             iconLeft={<Upload size={16} />}
-            onClick={() => onAction('add')}
+            onClick={exportWorkbook}
           >
-            {t('add')}
+            {t('exportData')}
           </Button>
         </div>
       </div>
@@ -87,13 +90,14 @@ export function QuickActions({ onAction }: { onAction: (key: QuickActionKey) => 
       <input
         ref={fileInputRef}
         type="file"
-        accept=".xlsx,.xls,.csv"
+        accept=".xlsx,.xls"
         className="hidden"
         onChange={handleFileChange}
       />
 
       {feedback ? (
         <p
+          role={feedback.isError ? 'alert' : 'status'}
           className={`mt-2 text-start text-sm ${feedback.isError ? 'text-error-500' : 'text-brand-500'}`}
         >
           {feedback.text}

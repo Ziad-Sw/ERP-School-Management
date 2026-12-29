@@ -200,9 +200,12 @@
       "appPassword": "إنشاء كلمة سر للتطبيقات",
       "addStudent": "اضافة طالب",
       "sendNotification": "إرسال إشعار لجميع المستخدمين",
-      "add": "إضافة",
-      "importDone": "تم استيراد ملف الطلاب",
-      "importFailed": "تعذر استيراد الملف، تأكد من صيغة ملف Excel"
+      "importDone": "تم تحميل بيانات الملف على لوحة التحكم",
+      "importFailed": "تعذر استيراد الملف، تأكد من صيغة ملف Excel",
+      "exportData": "تصدير",
+      "importInvalid": "الملف لا يطابق الأعمدة المتوقعة، نزّل ملف التصدير واملأه بنفس الأعمدة",
+      "exportDone": "تم تنزيل ملف Excel ببيانات لوحة التحكم",
+      "exportUnavailable": "لا توجد بيانات لتصديرها بعد"
     },
     "meetingRequestsTitle": "طلبات الاجتماعات",
     "meetingRequestsEmpty": "لا توجد طلبات اجتماعات حالياً",

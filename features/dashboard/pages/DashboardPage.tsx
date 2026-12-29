@@ -15,6 +15,7 @@ import { QuickActions } from '../components/QuickActions';
 import { SendNotificationModal } from '../components/SendNotificationModal';
 import { WeeklyActivityChart } from '../components/WeeklyActivityChart';
 import { useDashboardStats } from '../hooks/useDashboard';
+import type { DashboardStats } from '../types';
 
 export function DashboardPage() {
   const t = useTranslations('Dashboard');
@@ -23,6 +24,8 @@ export function DashboardPage() {
   const hydrated = useAuthHydrated();
   const stats = useDashboardStats();
   const [modal, setModal] = useState<'appPassword' | 'sendNotification' | null>(null);
+  const [importedStats, setImportedStats] = useState<DashboardStats | null>(null);
+  const data = importedStats ?? stats.data;
 
   useEffect(() => {
     if (hydrated && !isAuthenticated) router.replace('/login');
@@ -38,14 +41,16 @@ export function DashboardPage() {
       </header>
 
       <QuickActions
+        stats={data}
+        onImported={setImportedStats}
         onAction={(key) => {
           if (key === 'appPassword') setModal('appPassword');
           if (key === 'sendNotification') setModal('sendNotification');
-          if (key === 'addStudent' || key === 'add') router.push('/students/new');
+          if (key === 'addStudent') router.push('/students/new');
         }}
       />
 
-      {stats.isLoading && (
+      {!data && stats.isLoading && (
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
           {[0, 1, 2].map((index) => (
             <div key={index} className="h-[166px] animate-pulse rounded-md bg-input-field-fill" />
@@ -53,50 +58,50 @@ export function DashboardPage() {
         </div>
       )}
 
-      {stats.isError && (
+      {!data && stats.isError && (
         <p role="alert" className="rounded-md bg-error-500/10 p-4 text-start text-sm text-error-500">
           {t('loadError')}
         </p>
       )}
 
-      {stats.data && (
+      {data && (
         <>
           <section className="grid grid-cols-1 gap-5 md:grid-cols-3">
             <KpiCard
               label={t('kpi.meetings')}
-              value={number.format(stats.data.meetingRequests)}
+              value={number.format(data.meetingRequests)}
               icon={<CalendarClock size={22} />}
             />
             <KpiCard
               label={t('kpi.students')}
-              value={number.format(stats.data.totalStudents)}
+              value={number.format(data.totalStudents)}
               icon={<GraduationCap size={22} />}
             />
             <KpiCard
               label={t('kpi.earnings')}
-              value={number.format(stats.data.earnings.amount)}
-              changePercent={stats.data.earnings.changePercent}
+              value={number.format(data.earnings.amount)}
+              changePercent={data.earnings.changePercent}
               changeLabel={t('kpi.sinceLastMonth')}
               icon={<Wallet size={22} />}
             />
           </section>
 
           <section className="mt-6">
-            <WeeklyActivityChart data={stats.data.weeklyActivity} />
+            <WeeklyActivityChart data={data.weeklyActivity} />
           </section>
 
           <section className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
             <PerformanceCard
               title={t('performance.staff.title')}
               description={t('performance.staff.description')}
-              count={stats.data.staffPerformance.count}
-              percent={stats.data.staffPerformance.percent}
+              count={data.staffPerformance.count}
+              percent={data.staffPerformance.percent}
             />
             <PerformanceCard
               title={t('performance.teachers.title')}
               description={t('performance.teachers.description')}
-              count={stats.data.teacherEngagement.count}
-              percent={stats.data.teacherEngagement.percent}
+              count={data.teacherEngagement.count}
+              percent={data.teacherEngagement.percent}
             />
           </section>
         </>

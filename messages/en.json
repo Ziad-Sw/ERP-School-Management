@@ -200,9 +200,12 @@
       "appPassword": "App password",
       "addStudent": "Add a student",
       "sendNotification": "Notify all users",
-      "add": "Add",
-      "importDone": "Students file imported",
-      "importFailed": "Could not import the file. Check that it is an Excel file."
+      "importDone": "The file data is now shown on the dashboard",
+      "importFailed": "Could not import the file. Check that it is an Excel file.",
+      "exportData": "Export",
+      "importInvalid": "The file does not match the expected columns. Export the dashboard file and fill it with the same columns.",
+      "exportDone": "The dashboard data was downloaded as an Excel file",
+      "exportUnavailable": "There is no data to export yet"
     },
     "meetingRequestsTitle": "Meeting requests",
     "meetingRequestsEmpty": "No meeting requests right now",
