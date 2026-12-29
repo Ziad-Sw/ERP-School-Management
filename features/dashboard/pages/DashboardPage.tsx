@@ -4,6 +4,7 @@ import { CalendarClock, GraduationCap, Wallet } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
+import { useAuthHydrated } from '@/hooks/useAuthHydrated';
 import { useRouter } from '@/lib/i18n/navigation';
 import { useAuthStore } from '@/store/authStore';
 
@@ -20,13 +21,14 @@ export function DashboardPage() {
   const t = useTranslations('Dashboard');
   const router = useRouter();
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const hydrated = useAuthHydrated();
   const stats = useDashboardStats();
   const requests = useMeetingRequests();
   const [modal, setModal] = useState<'appPassword' | 'sendNotification' | null>(null);
 
   useEffect(() => {
-    if (!isAuthenticated) router.replace('/login');
-  }, [isAuthenticated, router]);
+    if (hydrated && !isAuthenticated) router.replace('/login');
+  }, [hydrated, isAuthenticated, router]);
 
   const number = new Intl.NumberFormat('en-US');
 
