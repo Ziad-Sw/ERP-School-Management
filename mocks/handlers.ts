@@ -25,6 +25,47 @@ const MOCK_USERS = [
 
 const VALID_RESET_CODE = '123456';
 
+const meetingRequests = [
+  {
+    id: 'mr-1',
+    requesterName: 'محمد خالد السيد',
+    requesterRole: 'ولي أمر',
+    grade: 'الثاني الإعدادي',
+    time: '1:00م-2:00م',
+    studentName: 'احمد محمد خالد',
+    date: 'الأحد 1 أكتوبر',
+    reason: 'مناقشة مستوى الطالب الأكاديمي وتحسينه',
+    status: 'pending' as const,
+    isNew: true,
+  },
+  {
+    id: 'mr-2',
+    requesterName: 'سارة إبراهيم',
+    requesterRole: 'ولي أمر',
+    grade: 'الرابع الابتدائي',
+    time: '10:00ص-11:00ص',
+    studentName: 'يوسف إبراهيم',
+    date: 'الاثنين 2 أكتوبر',
+    reason: 'متابعة الحضور والغياب خلال الشهر الماضي',
+    status: 'pending' as const,
+    isNew: true,
+  },
+  {
+    id: 'mr-3',
+    requesterName: 'هالة مصطفى',
+    requesterRole: 'ولي أمر',
+    grade: 'الأول الثانوي',
+    time: '12:00م-1:00م',
+    studentName: 'ملك مصطفى',
+    date: 'الثلاثاء 3 أكتوبر',
+    reason: 'طلب تحويل الطالبة إلى فصل آخر',
+    status: 'pending' as const,
+    isNew: false,
+  },
+];
+
+
+
 function errorResponse(
   status: number,
   code: string,
@@ -149,5 +190,43 @@ export const handlers = [
       });
     }
     return HttpResponse.json({ data: { ok: true } });
+  }),
+
+  http.get('/api/dashboard/stats', async () => {
+    await delay(400);
+    return HttpResponse.json({
+      data: {
+        meetingRequests: 48,
+        totalStudents: 3764,
+        earnings: { amount: 60000, changePercent: 12.5 },
+        weeklyActivity: [
+          { day: 'السبت', maleCount: 320, femaleCount: 280 },
+          { day: 'الأحد', maleCount: 410, femaleCount: 350 },
+          { day: 'الاثنين', maleCount: 380, femaleCount: 300 },
+          { day: 'الثلاثاء', maleCount: 450, femaleCount: 390 },
+          { day: 'الأربعاء', maleCount: 420, femaleCount: 360 },
+          { day: 'الخميس', maleCount: 300, femaleCount: 260 },
+        ],
+        staffPerformance: { percent: 75, count: 421 },
+        teacherEngagement: { percent: 68, count: 560 },
+      },
+    });
+  }),
+
+  http.get('/api/dashboard/meeting-requests', async () => {
+    await delay(400);
+    return HttpResponse.json({ data: meetingRequests });
+  }),
+
+  http.patch('/api/dashboard/meeting-requests/:id', async ({ params, request }) => {
+    await delay(300);
+    const { status } = (await request.json()) as { status: 'pending' | 'accepted' | 'rejected' };
+    const target = meetingRequests.find((item) => item.id === params.id);
+    if (!target) {
+      return errorResponse(404, 'NOT_FOUND', 'Meeting request not found');
+    }
+    target.status = status;
+    target.isNew = false;
+    return HttpResponse.json({ data: target });
   }),
 ];

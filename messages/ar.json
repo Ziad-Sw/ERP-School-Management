@@ -1,6 +1,9 @@
 {
   "Login": {
-    "common": { "loading": "جاري التحميل...", "back": "رجوع" },
+    "common": {
+      "loading": "جاري التحميل...",
+      "back": "رجوع"
+    },
     "hero": {
       "greeting": "أهلاً بك في نظام School-Management",
       "titleLine1": "نظام الإدارة المدرسية",
@@ -134,6 +137,72 @@
         "location": "الموقع",
         "capacity": "السعة الاستيعابية"
       }
+    }
+  },
+  "Dashboard": {
+    "nav": {
+      "mainSection": "القائمة الرئيسية",
+      "otherSection": "أخرى",
+      "dashboard": "لوحة التحكم",
+      "students": "الطلاب",
+      "teachers": "المدرسين",
+      "employees": "الموظفين",
+      "schedule": "الجدول الدراسي",
+      "exams": "الامتحانات والمراجعات",
+      "settings": "الإعدادات",
+      "logout": "تسجيل الخروج"
+    },
+    "header": {
+      "searchPlaceholder": "ابحث عن طالب أو مدرس أو موظف",
+      "notifications": "الإشعارات",
+      "guest": "زائر",
+      "admin": "مدير النظام",
+      "supervisor": "مشرف معتمد"
+    },
+    "title": "وحدة التحكم",
+    "subtitle": "نظرة سريعة على حالة المدرسة اليوم",
+    "loadError": "تعذّر تحميل بيانات وحدة التحكم. يرجى إعادة المحاولة.",
+    "kpi": {
+      "meetings": "طلبات الاجتماعات",
+      "students": "جميع الطلاب",
+      "earnings": "الأرباح",
+      "sinceLastMonth": "مقارنة بالشهر الماضي"
+    },
+    "chart": {
+      "title": "النشاط الأسبوعي",
+      "subtitle": "حسب اليوم والجنس",
+      "empty": "لا توجد بيانات كافية لعرض الرسم البياني بعد",
+      "male": "طالب",
+      "female": "طالبة"
+    },
+    "performance": {
+      "staff": {
+        "title": "الموظفين",
+        "description": "أداء الموظفين هذا الشهر"
+      },
+      "teachers": {
+        "title": "المدرسين",
+        "description": "تفاعل المعلمين على التطبيق"
+      }
+    },
+    "quickActions": {
+      "title": "إجراءات سريعة",
+      "importData": "استيراد بيانات",
+      "appPassword": "كلمة سر للتطبيقات",
+      "addStudent": "إضافة طالب",
+      "sendNotification": "إرسال إشعار للجميع"
+    },
+    "meetingRequestsTitle": "طلبات الاجتماعات",
+    "meetingRequestsEmpty": "لا توجد طلبات اجتماعات حالياً",
+    "meetingRequest": {
+      "new": "جديد",
+      "grade": "الصف",
+      "time": "الوقت",
+      "student": "الطالب",
+      "date": "الموعد",
+      "reasonLabel": "سبب الاجتماع:",
+      "reject": "رفض",
+      "accept": "قبول"
     }
   }
 }

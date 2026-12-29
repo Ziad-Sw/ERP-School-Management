@@ -1,6 +1,9 @@
 {
   "Login": {
-    "common": { "loading": "Loading...", "back": "Back" },
+    "common": {
+      "loading": "Loading...",
+      "back": "Back"
+    },
     "hero": {
       "greeting": "Welcome to School-Management",
       "titleLine1": "School Management",
@@ -134,6 +137,72 @@
         "location": "Location",
         "capacity": "Capacity"
       }
+    }
+  },
+  "Dashboard": {
+    "nav": {
+      "mainSection": "Main menu",
+      "otherSection": "Other",
+      "dashboard": "Dashboard",
+      "students": "Students",
+      "teachers": "Teachers",
+      "employees": "Employees",
+      "schedule": "Timetable",
+      "exams": "Exams and reviews",
+      "settings": "Settings",
+      "logout": "Sign out"
+    },
+    "header": {
+      "searchPlaceholder": "Search a student, teacher or employee",
+      "notifications": "Notifications",
+      "guest": "Guest",
+      "admin": "Administrator",
+      "supervisor": "Approved supervisor"
+    },
+    "title": "Dashboard",
+    "subtitle": "A quick look at the school today",
+    "loadError": "Could not load the dashboard data. Please try again.",
+    "kpi": {
+      "meetings": "Meeting requests",
+      "students": "All students",
+      "earnings": "Earnings",
+      "sinceLastMonth": "vs last month"
+    },
+    "chart": {
+      "title": "Weekly activity",
+      "subtitle": "By day and gender",
+      "empty": "Not enough data for the chart yet",
+      "male": "Boys",
+      "female": "Girls"
+    },
+    "performance": {
+      "staff": {
+        "title": "Employees",
+        "description": "Staff performance this month"
+      },
+      "teachers": {
+        "title": "Teachers",
+        "description": "Teacher engagement in the app"
+      }
+    },
+    "quickActions": {
+      "title": "Quick actions",
+      "importData": "Import data",
+      "appPassword": "App password",
+      "addStudent": "Add a student",
+      "sendNotification": "Notify everyone"
+    },
+    "meetingRequestsTitle": "Meeting requests",
+    "meetingRequestsEmpty": "No meeting requests right now",
+    "meetingRequest": {
+      "new": "New",
+      "grade": "Grade",
+      "time": "Time",
+      "student": "Student",
+      "date": "Date",
+      "reasonLabel": "Meeting reason:",
+      "reject": "Reject",
+      "accept": "Accept"
     }
   }
 }
