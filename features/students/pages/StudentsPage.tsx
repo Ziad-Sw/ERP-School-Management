@@ -1,6 +1,6 @@
 'use client';
 
-import { ChevronLeft, ChevronRight, FileUp, ListChecks, Plus, Search } from 'lucide-react';
+import { ChevronLeft, ChevronRight, CirclePlus, FileUp, Plus, Search } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 
@@ -76,10 +76,14 @@ export function StudentsPage() {
 
       <section className="rounded-lg-2 border border-stroke bg-white p-6 shadow-card">
         <div className="mb-6 flex items-center justify-between gap-4">
-          <span className="inline-flex items-center gap-2 rounded-sm bg-brand-500 px-4 py-2 text-sm font-bold text-text-color-a-button">
-            <ListChecks size={18} aria-hidden="true" />
-            {t('title')}
-          </span>
+          <Button
+            variant="primary"
+            size="small"
+            iconLeft={<CirclePlus size={18} />}
+            onClick={() => router.push('/students/new')}
+          >
+            {t('addStudent')}
+          </Button>
 
           <span className="flex items-center gap-2">
             <Button

@@ -358,7 +358,8 @@
       "page": "Page",
       "importError": "Could not import the file. Check its columns.",
       "previous": "Previous",
-      "next": "Next"
+      "next": "Next",
+      "addStudent": "Add student"
     }
   }
 }
