@@ -1,43 +1,70 @@
 'use client';
 
-import { BellPlus, FileUp, KeyRound, UserPlus } from 'lucide-react';
+import { BellPlus, FileUp, KeyRound, Plus, UserPlus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/Button';
-import { Card } from '@/components/ui/Card';
 
-export function QuickActions({
-  onAction,
-}: {
-  onAction: (key: 'importData' | 'appPassword' | 'addStudent' | 'sendNotification') => void;
-}) {
+export type QuickActionKey =
+  | 'add'
+  | 'importData'
+  | 'appPassword'
+  | 'addStudent'
+  | 'sendNotification';
+
+export function QuickActions({ onAction }: { onAction: (key: QuickActionKey) => void }) {
   const t = useTranslations('Dashboard.quickActions');
 
-  const actions = [
-    { key: 'importData', icon: <FileUp size={18} /> },
-    { key: 'appPassword', icon: <KeyRound size={18} /> },
-    { key: 'addStudent', icon: <UserPlus size={18} /> },
-    { key: 'sendNotification', icon: <BellPlus size={18} /> },
-  ] as const;
+  const outlineStart = [
+    { key: 'add' as const, icon: <Plus size={16} /> },
+    { key: 'importData' as const, icon: <FileUp size={16} /> },
+  ];
+  const outlineEnd = [{ key: 'appPassword' as const, icon: <KeyRound size={16} /> }];
+  const filled = [
+    { key: 'addStudent' as const, icon: <UserPlus size={16} /> },
+    { key: 'sendNotification' as const, icon: <BellPlus size={16} /> },
+  ];
 
   return (
-    <Card className="w-full">
-      <h2 className="mb-4 text-start text-xl font-bold text-text-color">{t('title')}</h2>
-      <div className="grid grid-cols-2 gap-3">
-        {actions.map((action) => (
+    <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center gap-3">
+        {outlineStart.map((action) => (
           <Button
             key={action.key}
             variant="outline"
-            size="medium"
-            fullWidth
+            size="small"
             iconLeft={action.icon}
-            className="justify-start"
             onClick={() => onAction(action.key)}
           >
             {t(action.key)}
           </Button>
         ))}
       </div>
-    </Card>
+
+      <div className="flex flex-wrap items-center gap-3">
+        {outlineEnd.map((action) => (
+          <Button
+            key={action.key}
+            variant="outline"
+            size="small"
+            iconLeft={action.icon}
+            onClick={() => onAction(action.key)}
+          >
+            {t(action.key)}
+          </Button>
+        ))}
+        {filled.map((action) => (
+          <Button
+            key={action.key}
+            variant="primary"
+            size="small"
+            iconLeft={action.icon}
+            onClick={() => onAction(action.key)}
+          >
+            {t(action.key)}
+          </Button>
+        ))}
+      </div>
+    </div>
   );
 }

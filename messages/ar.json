@@ -196,10 +196,11 @@
     },
     "quickActions": {
       "title": "إجراءات سريعة",
-      "importData": "استيراد بيانات",
-      "appPassword": "كلمة سر للتطبيقات",
-      "addStudent": "إضافة طالب",
-      "sendNotification": "إرسال إشعار للجميع"
+      "importData": "استيراد",
+      "appPassword": "إنشاء كلمة سر للتطبيقات",
+      "addStudent": "اضافة طالب",
+      "sendNotification": "إرسال إشعار لجميع المستخدمين",
+      "add": "إضافة"
     },
     "meetingRequestsTitle": "طلبات الاجتماعات",
     "meetingRequestsEmpty": "لا توجد طلبات اجتماعات حالياً",
@@ -246,6 +247,16 @@
       "close": "إغلاق",
       "required": "يرجى إدخال العنوان والنص",
       "failed": "تعذّر إرسال الإشعار. يرجى المحاولة مرة أخرى."
+    },
+    "notificationsPage": {
+      "title": "الإشعارات",
+      "empty": "لا توجد طلبات في هذا التصنيف",
+      "filters": {
+        "all": "الكل",
+        "new": "الجديد",
+        "accepted": "المقبول",
+        "rejected": "المرفوض"
+      }
     }
   }
 }

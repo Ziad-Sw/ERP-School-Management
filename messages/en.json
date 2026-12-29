@@ -196,10 +196,11 @@
     },
     "quickActions": {
       "title": "Quick actions",
-      "importData": "Import data",
+      "importData": "Import",
       "appPassword": "App password",
       "addStudent": "Add a student",
-      "sendNotification": "Notify everyone"
+      "sendNotification": "Notify all users",
+      "add": "Add"
     },
     "meetingRequestsTitle": "Meeting requests",
     "meetingRequestsEmpty": "No meeting requests right now",
@@ -246,6 +247,16 @@
       "close": "Close",
       "required": "Please enter a title and a body",
       "failed": "Could not send the notification. Please try again."
+    },
+    "notificationsPage": {
+      "title": "Notifications",
+      "empty": "No requests in this filter",
+      "filters": {
+        "all": "All",
+        "new": "New",
+        "accepted": "Accepted",
+        "rejected": "Rejected"
+      }
     }
   }
 }

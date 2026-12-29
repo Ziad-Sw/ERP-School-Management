@@ -10,12 +10,11 @@ import { useAuthStore } from '@/store/authStore';
 
 import { AppPasswordModal } from '../components/AppPasswordModal';
 import { KpiCard } from '../components/KpiCard';
-import { MeetingRequestCard } from '../components/MeetingRequestCard';
 import { PerformanceCard } from '../components/PerformanceCard';
 import { QuickActions } from '../components/QuickActions';
 import { SendNotificationModal } from '../components/SendNotificationModal';
 import { WeeklyActivityChart } from '../components/WeeklyActivityChart';
-import { useDashboardStats, useMeetingRequests } from '../hooks/useDashboard';
+import { useDashboardStats } from '../hooks/useDashboard';
 
 export function DashboardPage() {
   const t = useTranslations('Dashboard');
@@ -23,7 +22,6 @@ export function DashboardPage() {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const hydrated = useAuthHydrated();
   const stats = useDashboardStats();
-  const requests = useMeetingRequests();
   const [modal, setModal] = useState<'appPassword' | 'sendNotification' | null>(null);
 
   useEffect(() => {
@@ -38,6 +36,15 @@ export function DashboardPage() {
         <h1 className="text-[32px] font-bold text-text-color">{t('title')}</h1>
         <p className="mt-1 text-base text-gray">{t('subtitle')}</p>
       </header>
+
+      <QuickActions
+        onAction={(key) => {
+          if (key === 'appPassword') setModal('appPassword');
+          if (key === 'sendNotification') setModal('sendNotification');
+          if (key === 'addStudent' || key === 'add') router.push('/students/new');
+          if (key === 'importData') router.push('/students/import');
+        }}
+      />
 
       {stats.isLoading && (
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
@@ -75,16 +82,8 @@ export function DashboardPage() {
             />
           </section>
 
-          <section className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-[2fr_1fr]">
+          <section className="mt-6">
             <WeeklyActivityChart data={stats.data.weeklyActivity} />
-            <QuickActions
-              onAction={(key) => {
-                if (key === 'appPassword') setModal('appPassword');
-                if (key === 'sendNotification') setModal('sendNotification');
-                if (key === 'addStudent') router.push('/students/new');
-                if (key === 'importData') router.push('/students/import');
-              }}
-            />
           </section>
 
           <section className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
@@ -103,21 +102,6 @@ export function DashboardPage() {
           </section>
         </>
       )}
-
-      <section className="mt-8">
-        <h2 className="mb-4 text-start text-xl font-bold text-text-color">
-          {t('meetingRequestsTitle')}
-        </h2>
-        {requests.isLoading && <div className="h-[292px] animate-pulse rounded-md bg-input-field-fill" />}
-        {requests.data && requests.data.length === 0 && (
-          <p className="py-10 text-center text-sm text-gray">{t('meetingRequestsEmpty')}</p>
-        )}
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {requests.data?.map((request) => (
-            <MeetingRequestCard key={request.id} request={request} />
-          ))}
-        </div>
-      </section>
 
       {modal === 'appPassword' && <AppPasswordModal onClose={() => setModal(null)} />}
       {modal === 'sendNotification' && <SendNotificationModal onClose={() => setModal(null)} />}
