@@ -355,7 +355,10 @@
       "empty": "No students",
       "loading": "Loading...",
       "rowsPerPage": "Rows per page",
-      "page": "Page"
+      "page": "Page",
+      "importError": "Could not import the file. Check its columns.",
+      "previous": "Previous",
+      "next": "Next"
     }
   }
 }
