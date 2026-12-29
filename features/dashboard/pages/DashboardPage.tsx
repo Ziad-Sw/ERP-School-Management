@@ -42,7 +42,6 @@ export function DashboardPage() {
           if (key === 'appPassword') setModal('appPassword');
           if (key === 'sendNotification') setModal('sendNotification');
           if (key === 'addStudent' || key === 'add') router.push('/students/new');
-          if (key === 'importData') router.push('/students/import');
         }}
       />
 

@@ -200,7 +200,9 @@
       "appPassword": "App password",
       "addStudent": "Add a student",
       "sendNotification": "Notify all users",
-      "add": "Add"
+      "add": "Add",
+      "importDone": "Students file imported",
+      "importFailed": "Could not import the file. Check that it is an Excel file."
     },
     "meetingRequestsTitle": "Meeting requests",
     "meetingRequestsEmpty": "No meeting requests right now",
@@ -257,6 +259,66 @@
         "accepted": "Accepted",
         "rejected": "Rejected"
       }
+    }
+  },
+  "Students": {
+    "addTitle": "Add a new student",
+    "close": "Close",
+    "next": "Next",
+    "save": "Save student",
+    "cancel": "Cancel",
+    "sections": {
+      "student": "Student info",
+      "guardian": "Guardian info",
+      "health": "Health info"
+    },
+    "genders": {
+      "male": "Male",
+      "female": "Female"
+    },
+    "educationLevels": {
+      "primary": "Primary",
+      "preparatory": "Preparatory",
+      "secondary": "Secondary"
+    },
+    "fields": {
+      "fullName": "Student name",
+      "birthDate": "Date of birth",
+      "gender": "Gender",
+      "email": "Email",
+      "nationalId": "Student national ID",
+      "studentCode": "Student ID",
+      "religion": "Religion",
+      "address": "Address",
+      "educationLevel": "Education level",
+      "nationality": "Nationality",
+      "fatherName": "Father's name",
+      "fatherEmail": "Email",
+      "fatherNationalId": "Father's national ID",
+      "fatherPhone": "Father's phone",
+      "fatherNationality": "Father's nationality",
+      "motherName": "Mother's name",
+      "motherNationalId": "Mother's national ID",
+      "motherPhone": "Mother's phone",
+      "motherEmail": "Email",
+      "motherNationality": "Mother's nationality",
+      "motherAddress": "Address",
+      "chronicIllness": "Chronic illness",
+      "height": "Height",
+      "weight": "Weight",
+      "bloodType": "Blood type",
+      "allergy": "Allergy",
+      "dailyMedication": "Daily medication",
+      "doctorName": "Doctor's name",
+      "doctorPhone": "Doctor's phone",
+      "hospital": "Hospital"
+    },
+    "errors": {
+      "required": "This field is required",
+      "email": "Enter a valid email address",
+      "nationalId": "The national ID must be 14 digits",
+      "phone": "Enter a valid phone number",
+      "saveFailed": "Could not save the student. Try again."
     }
   }
 }

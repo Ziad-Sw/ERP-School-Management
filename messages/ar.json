@@ -200,7 +200,9 @@
       "appPassword": "إنشاء كلمة سر للتطبيقات",
       "addStudent": "اضافة طالب",
       "sendNotification": "إرسال إشعار لجميع المستخدمين",
-      "add": "إضافة"
+      "add": "إضافة",
+      "importDone": "تم استيراد ملف الطلاب",
+      "importFailed": "تعذر استيراد الملف، تأكد من صيغة ملف Excel"
     },
     "meetingRequestsTitle": "طلبات الاجتماعات",
     "meetingRequestsEmpty": "لا توجد طلبات اجتماعات حالياً",
@@ -257,6 +259,66 @@
         "accepted": "المقبول",
         "rejected": "المرفوض"
       }
+    }
+  },
+  "Students": {
+    "addTitle": "إضافة طالب جديد",
+    "close": "إغلاق",
+    "next": "تالية",
+    "save": "حفظ الطالب",
+    "cancel": "إلغاء",
+    "sections": {
+      "student": "بيانات الطالب",
+      "guardian": "بيانات ولي الأمر",
+      "health": "البيانات الصحية"
+    },
+    "genders": {
+      "male": "ذكر",
+      "female": "أنثى"
+    },
+    "educationLevels": {
+      "primary": "المرحلة الابتدائية",
+      "preparatory": "المرحلة الإعدادية",
+      "secondary": "المرحلة الثانوية"
+    },
+    "fields": {
+      "fullName": "اسم الطالب",
+      "birthDate": "تاريخ الميلاد",
+      "gender": "الجنس",
+      "email": "البريد الإلكتروني",
+      "nationalId": "الرقم القومي للطالب",
+      "studentCode": "رقم التعريف (ID)",
+      "religion": "الديانة",
+      "address": "محل الإقامة",
+      "educationLevel": "المرحلة الدراسية",
+      "nationality": "الجنسية",
+      "fatherName": "اسم الأب",
+      "fatherEmail": "البريد الإلكتروني",
+      "fatherNationalId": "الرقم القومي للأب",
+      "fatherPhone": "رقم هاتف الأب",
+      "fatherNationality": "جنسية الأب",
+      "motherName": "اسم الأم",
+      "motherNationalId": "الرقم القومي للأم",
+      "motherPhone": "رقم هاتف الأم",
+      "motherEmail": "البريد الإلكتروني",
+      "motherNationality": "جنسية الأم",
+      "motherAddress": "محل الإقامة",
+      "chronicIllness": "مرض مزمن",
+      "height": "الطول",
+      "weight": "الوزن",
+      "bloodType": "فصيلة الدم",
+      "allergy": "الحساسية",
+      "dailyMedication": "أدوية يومية",
+      "doctorName": "اسم الطبيب",
+      "doctorPhone": "رقم الطبيب المعالج",
+      "hospital": "المستشفى"
+    },
+    "errors": {
+      "required": "هذا الحقل مطلوب",
+      "email": "أدخل بريد إلكتروني صحيح",
+      "nationalId": "الرقم القومي يجب أن يكون 14 رقم",
+      "phone": "أدخل رقم هاتف صحيح",
+      "saveFailed": "تعذر حفظ بيانات الطالب، حاول مرة أخرى"
     }
   }
 }

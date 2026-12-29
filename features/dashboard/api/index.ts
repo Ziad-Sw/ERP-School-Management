@@ -42,6 +42,16 @@ export async function markNotificationRead(id: string): Promise<NotificationItem
   return res.data;
 }
 
+export async function importStudentsFile(file: File): Promise<{ imported: number }> {
+  const formData = new FormData();
+  formData.append('file', file);
+  const res = await apiClient<ApiEnvelope<{ imported: number }>>('/students/import', {
+    method: 'POST',
+    body: formData,
+  });
+  return res.data;
+}
+
 export async function sendNotification(payload: SendNotificationPayload): Promise<{ ok: true }> {
   const res = await apiClient<ApiEnvelope<{ ok: true }>>('/dashboard/notifications', {
     method: 'POST',

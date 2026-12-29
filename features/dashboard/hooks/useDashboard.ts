@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import {
   getDashboardStats,
+  importStudentsFile,
   getMeetingRequests,
   getNotifications,
   markNotificationRead,
@@ -59,5 +60,11 @@ export function useMarkNotificationRead() {
 export function useSendNotification() {
   return useMutation({
     mutationFn: (payload: SendNotificationPayload) => sendNotification(payload),
+  });
+}
+
+export function useImportStudents() {
+  return useMutation({
+    mutationFn: (file: File) => importStudentsFile(file),
   });
 }

@@ -269,4 +269,45 @@ export const handlers = [
     });
     return HttpResponse.json({ data: { ok: true } }, { status: 201 });
   }),
+
+  http.post('/api/students', async ({ request }) => {
+    await delay(500);
+    const payload = (await request.json()) as {
+      name?: string;
+      nationalId?: string;
+      email?: string;
+      studentCode?: string;
+      gender?: 'male' | 'female';
+      educationLevel?: string;
+    };
+
+    if (!payload.name || !payload.nationalId || !payload.email || !payload.studentCode) {
+      return errorResponse(400, 'VALIDATION_ERROR', 'Missing required student fields');
+    }
+
+    return HttpResponse.json(
+      {
+        data: {
+          id: `st-${Date.now()}`,
+          name: payload.name,
+          gender: payload.gender ?? 'male',
+          studentCode: payload.studentCode,
+          email: payload.email,
+          nationalId: payload.nationalId,
+          educationLevel: payload.educationLevel ?? 'primary',
+        },
+      },
+      { status: 201 }
+    );
+  }),
+
+  http.post('/api/students/import', async ({ request }) => {
+    await delay(600);
+    const formData = await request.formData();
+    const file = formData.get('file');
+    if (!(file instanceof File)) {
+      return errorResponse(400, 'VALIDATION_ERROR', 'A file is required');
+    }
+    return HttpResponse.json({ data: { imported: 12 } });
+  }),
 ];
