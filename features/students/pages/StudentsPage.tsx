@@ -74,84 +74,84 @@ export function StudentsPage() {
         <h1 className="text-[32px] font-bold text-text-color">{t('title')}</h1>
       </header>
 
-      <section className="rounded-lg-2 border border-stroke bg-white p-6 shadow-card">
-        <div className="mb-6 flex items-center justify-between gap-4">
+      <div className="mb-4 flex items-center justify-between gap-4">
+        <Button
+          variant="primary"
+          size="small"
+          iconLeft={<CirclePlus size={18} />}
+          onClick={() => router.push('/students/new')}
+        >
+          {t('addStudent')}
+        </Button>
+
+        <span className="flex items-center gap-2">
           <Button
-            variant="primary"
+            variant="outline"
             size="small"
-            iconLeft={<CirclePlus size={18} />}
+            iconLeft={<FileUp size={18} />}
+            onClick={() => fileInput.current?.click()}
+          >
+            {t('import')}
+          </Button>
+          <Button
+            variant="outline"
+            size="small"
+            iconLeft={<Plus size={18} />}
             onClick={() => router.push('/students/new')}
           >
-            {t('addStudent')}
+            {t('add')}
           </Button>
+        </span>
+      </div>
 
-          <span className="flex items-center gap-2">
-            <Button
-              variant="outline"
-              size="small"
-              iconLeft={<FileUp size={18} />}
-              onClick={() => fileInput.current?.click()}
-            >
-              {t('import')}
-            </Button>
-            <Button
-              variant="outline"
-              size="small"
-              iconLeft={<Plus size={18} />}
-              onClick={() => router.push('/students/new')}
-            >
-              {t('add')}
-            </Button>
-          </span>
-        </div>
+      <input
+        ref={fileInput}
+        type="file"
+        accept=".xlsx,.xls"
+        className="hidden"
+        onChange={(event) => {
+          const file = event.target.files?.[0];
+          if (file) void handleImport(file);
+          event.target.value = '';
+        }}
+      />
 
-        <input
-          ref={fileInput}
-          type="file"
-          accept=".xlsx,.xls"
-          className="hidden"
-          onChange={(event) => {
-            const file = event.target.files?.[0];
-            if (file) void handleImport(file);
-            event.target.value = '';
-          }}
-        />
-
+      <section className="rounded-lg-2 border border-stroke bg-white p-6 shadow-card">
         <div className="mb-4 flex flex-wrap items-center justify-end gap-3">
-          <label className="sr-only" htmlFor="students-stage">
+        <label className="sr-only" htmlFor="students-stage">
             {t('stage')}
-          </label>
-          <select
+        </label>
+        <select
             id="students-stage"
             value={stage}
             onChange={(event) => setStage(event.target.value as StudentStage | '')}
             className="h-10 rounded-sm border border-stroke bg-input-field-fill px-3 text-sm text-text-color focus:border-brand-500 focus:outline-none"
-          >
+        >
             <option value="">{t('stage')}</option>
             {STAGES.map((item) => (
               <option key={item} value={item}>
                 {t(`stages.${item}`)}
               </option>
             ))}
-          </select>
+        </select>
 
-          <label className="sr-only" htmlFor="students-page-size">
+        <label className="sr-only" htmlFor="students-page-size">
             {t('rowsPerPage')}
-          </label>
-          <select
+        </label>
+        <select
             id="students-page-size"
             value={pageSize}
             onChange={(event) => setPageSize(Number(event.target.value))}
             className="h-10 rounded-sm border border-stroke bg-input-field-fill px-3 text-sm text-text-color focus:border-brand-500 focus:outline-none"
-          >
+        >
             {PAGE_SIZES.map((size) => (
               <option key={size} value={size}>
                 {size}
               </option>
             ))}
-          </select>
+        </select>
 
-          <div className="relative w-full max-w-[320px]">
+        <div className="relative w-full max-w-[320px]">
             <Search
               size={18}
               aria-hidden="true"
@@ -165,40 +165,40 @@ export function StudentsPage() {
               aria-label={t('searchPlaceholder')}
               className="h-10 w-full rounded-sm border border-stroke bg-input-field-fill ps-10 pe-3 text-start text-sm text-text-color placeholder:text-auth-placeholder focus:border-brand-500 focus:outline-none"
             />
-          </div>
+        </div>
         </div>
 
         {importError && (
-          <p role="alert" className="mb-3 text-start text-sm text-error-500">
+        <p role="alert" className="mb-3 text-start text-sm text-error-500">
             {importError}
-          </p>
+        </p>
         )}
 
         <div className="overflow-x-auto">
-          {students.isLoading ? (
+        {students.isLoading ? (
             <p className="py-10 text-center text-sm text-gray">{t('loading')}</p>
-          ) : rows.length === 0 ? (
+        ) : rows.length === 0 ? (
             <p className="py-10 text-center text-sm text-gray">{t('empty')}</p>
-          ) : (
+        ) : (
             <StudentsTable rows={rows} onEdit={handleEdit} onView={handleView} />
-          )}
+        )}
         </div>
 
         <nav
-          aria-label={t('page')}
-          className="mt-6 flex items-center justify-center gap-2"
+        aria-label={t('page')}
+        className="mt-6 flex items-center justify-center gap-2"
         >
-          <button
+        <button
             type="button"
             aria-label={t('previous')}
             disabled={page <= 1}
             onClick={() => setPage((current) => Math.max(1, current - 1))}
             className="flex h-8 w-8 items-center justify-center rounded-full text-text-color disabled:opacity-40"
-          >
+        >
             <ChevronRight size={18} aria-hidden="true" />
-          </button>
+        </button>
 
-          {Array.from({ length: totalPages }, (_, index) => index + 1).map((number) => (
+        {Array.from({ length: totalPages }, (_, index) => index + 1).map((number) => (
             <button
               key={number}
               type="button"
@@ -212,17 +212,17 @@ export function StudentsPage() {
             >
               {number}
             </button>
-          ))}
+        ))}
 
-          <button
+        <button
             type="button"
             aria-label={t('next')}
             disabled={page >= totalPages}
             onClick={() => setPage((current) => Math.min(totalPages, current + 1))}
             className="flex h-8 w-8 items-center justify-center rounded-full text-text-color disabled:opacity-40"
-          >
+        >
             <ChevronLeft size={18} aria-hidden="true" />
-          </button>
+        </button>
         </nav>
       </section>
     </div>
