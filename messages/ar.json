@@ -1,102 +1,139 @@
 {
-  "HomePage": {
-    "title": "مرحبًا بك في نظام إدارة المدرسة"
-  },
-  "Home": {
-    "title": "نظام إدارة المدرسة",
-    "subtitle": "التطبيق شغال — ابدأ التنفيذ من موديول تسجيل الدخول"
-  },
   "Login": {
-    "topBar": "سجل الدخول",
-    "welcome": "أهلاً بك في نظام School-Management للإدارة المدرسية",
-    "title": "تسجيل الدخول",
-    "subtitle": "الدخول مخصص لإدارة المدرسة والمشرفين المعتمدين",
-    "subtitleLine1": "الدخول مخصص لإدارة المدرسة",
-    "subtitleLine2": "والمشرفين المعتمدين",
-    "passwordPlaceholder": "كلمة السر",
-    "forgotPassword": "نسيت كلمة السر؟",
-    "loginButton": "تسجيل الدخول",
-    "loggingIn": "جاري تسجيل الدخول...",
-    "heroTitle": "نظام الإدارة المدرسية – School-Management",
-    "heroSubtitle": "لوحة تحكم لإدارة ومتابعة العمليات المدرسية",
-    "heroDescription": "نظام مركزي يساعدك على إدارة ومراقبة وتنظيم جميع العمليات المدرسية من مكان واحد.",
-
-    "quickDemoLogin": "دخول تجريبي سريع",
-
-    "passwordRequired": "يرجى إدخال كلمة السر",
-    "invalidCredentials": "بيانات الدخول غير صحيحة. يرجى التحقق والمحاولة مرة أخرى.",
-    "lockedButton": "حساب مقفل ({seconds} ثانية)",
-
-    "forgotPasswordTitle": "استرجاع كلمة السر",
-    "forgotPasswordDescription": "أدخل رقم الهاتف المرتبط بحسابك لإرسال كود التحقق",
-    "phonePlaceholder": "رقم الهاتف",
-    "phoneRequired": "يرجى إدخال رقم الهاتف",
-    "phoneInvalid": "رقم الهاتف يجب أن يحتوي على أرقام فقط",
-    "phoneNotFound": "رقم الهاتف غير مسجل في النظام",
-    "sendCodeButton": "إرسال كود التحقق",
-    "sendingCode": "جاري الإرسال...",
-    "backToLogin": "العودة لتسجيل الدخول",
-
-    "verifyCodeTitle": "كود التحقق",
-    "verifyCodeDescription": "تم إرسال كود التحقق إلى رقم {phone}",
-    "codeIncomplete": "يرجى إدخال كود التحقق كاملاً",
-    "invalidCode": "كود التحقق غير صحيح أو منتهي الصلاحية",
-    "verifyButton": "تحقق",
-    "verifying": "جاري التحقق...",
-    "resendCode": "إعادة إرسال الكود",
-    "resendCodeTimer": "إعادة الإرسال بعد {seconds} ثانية",
-    "resendFailed": "فشل إعادة إرسال الكود",
-
-    "resetPasswordTitle": "إنشاء كلمة سر جديدة",
-    "resetPasswordDescription": "أدخل كلمة السر الجديدة وتأكيدها",
-    "newPasswordPlaceholder": "كلمة السر الجديدة",
-    "confirmPasswordPlaceholder": "تأكيد كلمة السر الجديدة",
-    "passwordMinLength": "كلمة السر يجب أن تكون 8 أحرف على الأقل",
-    "confirmPasswordRequired": "يرجى تأكيد كلمة السر",
-    "passwordsDoNotMatch": "كلمتا السر غير متطابقتين",
-    "resetPasswordButton": "حفظ كلمة السر الجديدة",
-    "resettingPassword": "جاري الحفظ...",
-    "resetFailed": "فشل إعادة تعيين كلمة السر",
-    "resetSuccessTitle": "تم تغيير كلمة السر",
-    "resetSuccessDescription": "سيتم توجيهك إلى شاشة الدخول الآن",
-
-    "firstTimeLoginTitle": "أهلاً بك لأول مرة",
-    "firstTimeLoginDescription": "مرحباً {name}، لنبدأ بإعداد بيانات مدرستك",
-    "firstTimeLoginHint": "هذه الخطوة تظهر مرة واحدة فقط. ستقوم بإدخال بيانات المدرسة الأساسية لإكمال تهيئة النظام.",
-    "continueToOnboarding": "متابعة إعداد المدرسة",
-
-    "onboardingTitle": "بيانات المدرسة",
-    "onboardingDescription": "أدخل البيانات الأساسية للمدرسة لإكمال الإعداد",
-    "schoolNamePlaceholder": "اسم المدرسة",
-    "schoolTypePlaceholder": "نوع المدرسة (حكومي / أهلي / دولي)",
-    "schoolAddressPlaceholder": "عنوان المدرسة",
-    "schoolPhonePlaceholder": "هاتف المدرسة",
-    "schoolEmailPlaceholder": "بريد المدرسة الإلكتروني",
-    "schoolNameRequired": "يرجى إدخال اسم المدرسة",
-    "schoolTypeRequired": "يرجى إدخال نوع المدرسة",
-    "schoolAddressRequired": "يرجى إدخال عنوان المدرسة",
-    "schoolPhoneRequired": "يرجى إدخال هاتف المدرسة",
-    "schoolEmailInvalid": "البريد الإلكتروني غير صحيح",
-    "userNotFound": "لم يتم العثور على بيانات المستخدم",
-    "onboardingFailed": "فشل حفظ بيانات المدرسة",
-    "savingSchool": "جاري الحفظ...",
-    "completeOnboarding": "إكمال الإعداد",
-
-    "offlineTitle": "لا يوجد اتصال بالإنترنت",
-    "offlineDescription": "يرجى التحقق من اتصالك بالإنترنت ثم إعادة المحاولة",
-    "retryButton": "إعادة المحاولة",
-
-    "loadingText": "جاري التحميل...",
-
-    "createAccount": "انشاء حساب",
-    "alreadyHaveAccount": "ليس لديك حساب؟",
-    "loginWithMyAccount": "تسجيل الدخول بحسابي",
-    "signupTitle": "إنشاء حساب جديد",
-    "signupDescription": "أنشئ حسابك للبدء في استخدام النظام",
-    "namePlaceholder": "الاسم الكامل",
-    "nameRequired": "يرجى إدخال الاسم",
-    "confirmPasswordPlaceholderSignup": "تأكيد كلمة السر",
-    "signupButton": "إنشاء الحساب",
-    "signingUp": "جاري إنشاء الحساب..."
+    "common": { "loading": "جاري التحميل...", "back": "رجوع" },
+    "hero": {
+      "greeting": "أهلاً بك في نظام School-Management",
+      "titleLine1": "نظام الإدارة المدرسية",
+      "titleLine2": "School-Management",
+      "description": "لوحة تحكم واحدة لإدارة ومتابعة العمليات المدرسية: الطلاب، المدرسون، الجدول الدراسي، والامتحانات."
+    },
+    "demo": {
+      "label": "للتجربة: رقم الهاتف: {phone} / كلمة السر: {password}",
+      "button": "دخول تجريبي سريع"
+    },
+    "login": {
+      "title": "تسجيل الدخول",
+      "subtitleLine1": "الدخول مخصص لإدارة المدرسة",
+      "subtitleLine2": "والمشرفين المعتمدين",
+      "phonePlaceholder": "أدخل رقم الهاتف الخاص بك",
+      "passwordPlaceholder": "أدخل كلمة السر",
+      "forgotPassword": "نسيت كلمة السر؟",
+      "submit": "تسجيل الدخول",
+      "submitting": "جاري تسجيل الدخول...",
+      "footerQuestion": "ليس لديك حساب؟",
+      "footerLink": "إنشاء حساب"
+    },
+    "signup": {
+      "title": "إنشاء حساب",
+      "subtitleLine1": "أنشئ حسابك للبدء في استخدام",
+      "subtitleLine2": "نظام الإدارة المدرسية",
+      "phonePlaceholder": "أدخل رقم الهاتف الخاص بك",
+      "passwordPlaceholder": "أدخل كلمة السر",
+      "confirmPlaceholder": "أدخل تأكيد كلمة السر",
+      "submit": "إنشاء حساب",
+      "submitting": "جاري إنشاء الحساب...",
+      "footerQuestion": "لديك حساب؟",
+      "footerLink": "تسجيل الدخول بحسابي"
+    },
+    "forgot": {
+      "title": "استعادة كلمة السر",
+      "subtitleLine1": "أدخل رقم الهاتف المرتبط بحسابك",
+      "subtitleLine2": "لإرسال كود التحقق",
+      "phonePlaceholder": "أدخل رقم الهاتف الخاص بك",
+      "submit": "تأكيد رقم الهاتف",
+      "submitting": "جاري الإرسال...",
+      "phoneNotFound": "رقم الهاتف ليس لديه حساب مسجل!"
+    },
+    "otp": {
+      "title": "إدخال كود التحقق",
+      "subtitle": "أدخل الكود المكوّن من 6 أرقام المرسل إلى",
+      "submit": "تأكيد",
+      "verifying": "جاري التحقق...",
+      "resendPrefix": "يمكنك إعادة إرسال كود آخر بعد",
+      "resend": "إرسال كود آخر",
+      "invalidCode": "كود غير صحيح!"
+    },
+    "reset": {
+      "title": "إنشاء كلمة سر جديدة",
+      "subtitleLine1": "أدخل كلمة السر الجديدة",
+      "subtitleLine2": "وأكدها للمتابعة",
+      "passwordPlaceholder": "أدخل كلمة السر الجديدة",
+      "confirmPlaceholder": "أدخل تأكيد كلمة السر الجديدة",
+      "submit": "تأكيد",
+      "submitting": "جاري الحفظ..."
+    },
+    "errors": {
+      "phoneRequired": "يرجى إدخال رقم الهاتف",
+      "phoneInvalid": "رقم الهاتف يجب أن يكون 11 رقمًا ويبدأ بـ 01",
+      "passwordRequired": "يرجى إدخال كلمة السر",
+      "passwordMin": "كلمة السر يجب أن تكون 8 أحرف على الأقل",
+      "confirmRequired": "يرجى تأكيد كلمة السر",
+      "passwordsMismatch": "كلمتا السر غير متطابقتين",
+      "codeRequired": "يرجى إدخال الكود كاملاً",
+      "invalidCredentials": "بيانات الدخول غير صحيحة. يرجى التحقق والمحاولة مرة أخرى.",
+      "locked": "محاولات كثيرة. يمكنك المحاولة بعد {seconds} ثانية",
+      "generic": "حدث خطأ. يرجى المحاولة مرة أخرى"
+    },
+    "onboarding": {
+      "title": "إعداد هيكل المباني والمساحات:",
+      "subtitle": "يرجى إدخال هذه البيانات ويمكنك تعديلها في وقت لاحق!",
+      "confirm": "تأكيد",
+      "saving": "جاري الحفظ...",
+      "save": "حفظ",
+      "cancel": "إلغاء",
+      "building": {
+        "title": "إعداد المباني",
+        "subtitle": "أضف المباني الموجودة في المدرسة",
+        "add": "إضافة مبنى جديد",
+        "name": "اسم المبنى",
+        "code": "كود المبنى",
+        "floors": "عدد الأدوار",
+        "classrooms": "عدد الفصول",
+        "area": "المساحة الإجمالية (م²)"
+      },
+      "room": {
+        "title": "إعداد الغرف والمرافق",
+        "subtitle": "أضف الغرف والمرافق وحدد تجهيزات كل غرفة",
+        "add": "إضافة غرفة جديدة",
+        "name": "اسم الغرفة",
+        "type": "نوع الغرفة",
+        "building": "المبنى",
+        "floor": "الدور",
+        "capacity": "السعة القصوى",
+        "area": "المساحة (م²)",
+        "helper": "أضف التجهيزات المتاحة في هذه الغرفة",
+        "equipment": "التجهيزات",
+        "equipmentSmartBoard": "سبورة ذكية",
+        "equipmentAc": "تكييف",
+        "equipmentProjector": "جهاز عرض",
+        "equipmentInternet": "جهاز إنترنت",
+        "equipmentOther": "شيء آخر",
+        "typeClassroom": "فصل دراسي",
+        "typeLab": "معمل",
+        "typeOffice": "مكتب إداري",
+        "typeFacility": "مرفق"
+      },
+      "gate": {
+        "title": "إعداد البوابات والمخارج",
+        "subtitle": "أضف بوابات المدرسة والمخارج وحدد المسؤول عن كل بوابة",
+        "add": "إضافة بوابة جديدة",
+        "name": "اسم البوابة",
+        "type": "نوع البوابة",
+        "location": "الموقع الجغرافي",
+        "supervisor": "المراقب المسؤول",
+        "helper": "أدخل إحداثيات الموقع أو اسمه الوصفي",
+        "typeMain": "بوابة رئيسية",
+        "typeEmergency": "مخرج طوارئ",
+        "typeService": "بوابة خدمية"
+      },
+      "assembly": {
+        "title": "إعداد نقاط التجمع",
+        "subtitle": "أضف نقاط التجمع الآمنة في المدرسة",
+        "add": "إضافة نقطة تجمع",
+        "name": "اسم النقطة",
+        "location": "الموقع",
+        "capacity": "السعة الاستيعابية"
+      }
+    }
   }
 }
