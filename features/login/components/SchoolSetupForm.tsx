@@ -7,6 +7,8 @@ import { Button } from '@/components/ui/Button';
 import { useRouter } from '@/lib/i18n/navigation';
 import { useAuthStore } from '@/store/authStore';
 
+import { useAuthHydrated } from '@/hooks/useAuthHydrated';
+
 import { normalizeApiError } from '../api';
 import { useSchoolOnboarding } from '../hooks/useSchoolOnboarding';
 import type {
@@ -70,6 +72,7 @@ export function SchoolSetupForm() {
   const router = useRouter();
   const onboarding = useSchoolOnboarding();
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const hydrated = useAuthHydrated();
   const [formError, setFormError] = useState<string | null>(null);
 
   const [buildings, setBuildings] = useState<BuildingInput[]>([]);
@@ -106,8 +109,8 @@ export function SchoolSetupForm() {
   });
 
   useEffect(() => {
-    if (!isAuthenticated) router.replace('/login');
-  }, [isAuthenticated, router]);
+    if (hydrated && !isAuthenticated) router.replace('/login');
+  }, [hydrated, isAuthenticated, router]);
 
   function submitAll(event: React.FormEvent) {
     event.preventDefault();
