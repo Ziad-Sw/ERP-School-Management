@@ -322,6 +322,40 @@
       "nationalId": "The national ID must be 14 digits",
       "phone": "Enter a valid phone number",
       "saveFailed": "Could not save the student. Try again."
+    },
+    "list": {
+      "title": "Students list",
+      "add": "Add",
+      "import": "Import",
+      "searchPlaceholder": "Search a student",
+      "stage": "Stage",
+      "columns": {
+        "name": "Name",
+        "studentCode": "Student ID",
+        "grade": "Grade",
+        "classRoom": "Class",
+        "email": "Email",
+        "gender": "Gender",
+        "actions": "Actions",
+        "status": "Enrollment status"
+      },
+      "actions": {
+        "edit": "Edit",
+        "view": "View"
+      },
+      "status": {
+        "active": "Active",
+        "suspended": "Suspended"
+      },
+      "stages": {
+        "primary": "Primary",
+        "preparatory": "Preparatory",
+        "secondary": "Secondary"
+      },
+      "empty": "No students",
+      "loading": "Loading...",
+      "rowsPerPage": "Rows per page",
+      "page": "Page"
     }
   }
 }

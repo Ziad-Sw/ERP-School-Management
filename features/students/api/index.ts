@@ -3,8 +3,10 @@ import { apiClient } from '@/lib/api/client';
 import type {
   ApiEnvelope,
   CreateStudentPayload,
+  PaginatedStudents,
   Student,
   StudentFormValues,
+  StudentsQuery,
 } from '../types';
 
 export function toCreateStudentPayload(values: StudentFormValues): CreateStudentPayload {
@@ -55,5 +57,18 @@ export async function createStudent(values: StudentFormValues): Promise<Student>
     method: 'POST',
     body: toCreateStudentPayload(values),
   });
+  return res.data;
+}
+
+export async function getStudents(query: StudentsQuery = {}): Promise<PaginatedStudents> {
+  const params = new URLSearchParams();
+  if (query.search) params.set('search', query.search);
+  if (query.stage) params.set('stage', query.stage);
+  params.set('page', String(query.page ?? 1));
+  params.set('pageSize', String(query.pageSize ?? 100));
+
+  const res = await apiClient<ApiEnvelope<PaginatedStudents>>(
+    `/students?${params.toString()}`
+  );
   return res.data;
 }

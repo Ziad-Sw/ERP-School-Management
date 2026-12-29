@@ -2,6 +2,7 @@ import { http, HttpResponse, delay } from 'msw';
 
 import type { ApiErrorBody, AuthSession } from '@/features/login/types';
 import type { MeetingRequest } from '@/features/dashboard/types';
+import type { StudentListItem } from '@/features/students/types';
 
 const MOCK_USERS = [
   {
@@ -25,6 +26,27 @@ const MOCK_USERS = [
 ];
 
 const VALID_RESET_CODE = '123456';
+
+const STUDENT_ROWS: StudentListItem[] = [
+  { id: 'st-1', name: 'احمد محمد', studentCode: '703703', grade: 'الأول الإعدادي', classRoom: '55 2', email: 'michele.rivera@example.com', gender: 'male', enrollmentStatus: 'active' },
+  { id: 'st-2', name: 'احمد محمد', studentCode: '566558', grade: 'الثالث الإعدادي', classRoom: '55 3', email: 'dottie.baker@example.com', gender: 'male', enrollmentStatus: 'suspended' },
+  { id: 'st-3', name: 'احمد محمد', studentCode: '821464', grade: 'الأول الإعدادي', classRoom: '55 3', email: 'kenzi.lawson@example.com', gender: 'male', enrollmentStatus: 'active' },
+  { id: 'st-4', name: 'احمد محمد', studentCode: '666297', grade: 'الثالث الإعدادي', classRoom: '55 3', email: 'nathan.roberts@example.com', gender: 'male', enrollmentStatus: 'active' },
+  { id: 'st-5', name: 'احمد محمد', studentCode: '547527', grade: 'الأول الإعدادي', classRoom: '55 3', email: 'felicia.rodriguez@example.com', gender: 'male', enrollmentStatus: 'suspended' },
+  { id: 'st-6', name: 'احمد محمد', studentCode: '665982', grade: 'الثالث الإعدادي', classRoom: '55 3', email: 'tim.jennings@example.com', gender: 'male', enrollmentStatus: 'active' },
+  { id: 'st-7', name: 'احمد محمد', studentCode: '125845', grade: 'الأول الإعدادي', classRoom: '55 1', email: 'dana.lawson@example.com', gender: 'male', enrollmentStatus: 'active' },
+  { id: 'st-8', name: 'احمد محمد', studentCode: '956862', grade: 'الثالث الإعدادي', classRoom: '55 3', email: 'debra.holt@example.com', gender: 'male', enrollmentStatus: 'active' },
+  { id: 'st-9', name: 'احمد محمد', studentCode: '265857', grade: 'الأول الإعدادي', classRoom: '55 4', email: 'dearra.curtis@example.com', gender: 'male', enrollmentStatus: 'suspended' },
+  { id: 'st-10', name: 'احمد محمد', studentCode: '265128', grade: 'الثالث الإعدادي', classRoom: '55 4', email: 'georgia.young@example.com', gender: 'male', enrollmentStatus: 'suspended' },
+  { id: 'st-11', name: 'احمد محمد', studentCode: '965828', grade: 'الأول الإعدادي', classRoom: '55 5', email: 'jackson.graham@example.com', gender: 'male', enrollmentStatus: 'active' },
+];
+
+const STUDENT_STAGES: Record<string, string> = {
+  primary: 'ابتدائي',
+  preparatory: 'إعدادي',
+  secondary: 'ثانوي',
+};
+
 
 const notifications = [
   { id: 'nt-1', title: 'طلب اجتماع جديد', body: 'ولي أمر الطالب احمد محمد خالد طلب اجتماعاً', createdAt: '2026-10-01 09:12', isRead: false },
@@ -268,6 +290,43 @@ export const handlers = [
       isRead: true,
     });
     return HttpResponse.json({ data: { ok: true } }, { status: 201 });
+  }),
+
+  http.get('/api/students', async ({ request }) => {
+    await delay(400);
+    const url = new URL(request.url);
+    const search = (url.searchParams.get('search') ?? '').trim().toLowerCase();
+    const stage = url.searchParams.get('stage') ?? '';
+    const page = Number(url.searchParams.get('page') ?? '1');
+    const pageSize = Number(url.searchParams.get('pageSize') ?? '100');
+
+    let rows = STUDENT_ROWS;
+    if (search) {
+      rows = rows.filter(
+        (row) =>
+          row.name.toLowerCase().includes(search) ||
+          row.studentCode.includes(search) ||
+          row.email.toLowerCase().includes(search)
+      );
+    }
+    if (stage) {
+      const label = STUDENT_STAGES[stage];
+      if (label) rows = rows.filter((row) => row.grade.includes(label));
+    }
+
+    const total = rows.length;
+    const totalPages = Math.max(1, Math.ceil(total / pageSize));
+    const start = (page - 1) * pageSize;
+
+    return HttpResponse.json({
+      data: {
+        items: rows.slice(start, start + pageSize),
+        total,
+        page,
+        pageSize,
+        totalPages,
+      },
+    });
   }),
 
   http.post('/api/students', async ({ request }) => {

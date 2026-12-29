@@ -87,3 +87,35 @@ export interface Student {
 export interface ApiEnvelope<T> {
   data: T;
 }
+
+/** One row of the students list (frame قائمة الطلاب, node 3-20488). */
+export interface StudentListItem {
+  id: string;
+  name: string;
+  studentCode: string;
+  grade: string;
+  classRoom: string;
+  email: string;
+  gender: StudentGender;
+  /** حالة القيد pill: نشط or موقوف (Ziad renamed the artboard's خطأ on 29 Dec). */
+  enrollmentStatus: EnrollmentStatus;
+}
+
+export type EnrollmentStatus = 'active' | 'suspended';
+
+export type StudentStage = 'primary' | 'preparatory' | 'secondary';
+
+export interface StudentsQuery {
+  search?: string;
+  stage?: StudentStage;
+  page?: number;
+  pageSize?: number;
+}
+
+export interface PaginatedStudents {
+  items: StudentListItem[];
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+}

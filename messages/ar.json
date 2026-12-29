@@ -322,6 +322,40 @@
       "nationalId": "الرقم القومي يجب أن يكون 14 رقم",
       "phone": "أدخل رقم هاتف صحيح",
       "saveFailed": "تعذر حفظ بيانات الطالب، حاول مرة أخرى"
+    },
+    "list": {
+      "title": "قائمة الطلاب",
+      "add": "إضافة",
+      "import": "استيراد",
+      "searchPlaceholder": "ابحث عن طالب",
+      "stage": "المرحلة",
+      "columns": {
+        "name": "الاسم",
+        "studentCode": "ID الطالب",
+        "grade": "الصف الدراسي",
+        "classRoom": "الفصل",
+        "email": "البريد الإلكتروني",
+        "gender": "الجنس",
+        "actions": "عمل",
+        "status": "حالة القيد"
+      },
+      "actions": {
+        "edit": "تعديل",
+        "view": "رؤية"
+      },
+      "status": {
+        "active": "نشط",
+        "suspended": "موقوف"
+      },
+      "stages": {
+        "primary": "الابتدائي",
+        "preparatory": "الاعدادي",
+        "secondary": "الثانوي"
+      },
+      "empty": "لا يوجد طلاب",
+      "loading": "جار التحميل...",
+      "rowsPerPage": "عدد الصفوف",
+      "page": "الصفحة"
     }
   }
 }

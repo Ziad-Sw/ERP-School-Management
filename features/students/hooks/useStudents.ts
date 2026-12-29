@@ -1,9 +1,14 @@
 'use client';
 
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { createStudent } from '../api';
-import type { Student, StudentFormValues } from '../types';
+import { createStudent, getStudents } from '../api';
+import type {
+  PaginatedStudents,
+  Student,
+  StudentFormValues,
+  StudentsQuery,
+} from '../types';
 
 export function useCreateStudent() {
   const queryClient = useQueryClient();
@@ -13,5 +18,12 @@ export function useCreateStudent() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['students'] });
     },
+  });
+}
+
+export function useStudents(query: StudentsQuery = {}) {
+  return useQuery<PaginatedStudents>({
+    queryKey: ['students', query],
+    queryFn: () => getStudents(query),
   });
 }
