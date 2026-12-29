@@ -1,6 +1,7 @@
 'use client';
 
 import { Eye, EyeOff } from 'lucide-react';
+import { useLocale } from 'next-intl';
 import { useState } from 'react';
 
 import { cn } from '@/lib/utils';
@@ -48,6 +49,8 @@ export function AuthInput({
   variant = 'pill',
   className,
 }: AuthInputProps) {
+  const locale = useLocale();
+  const dir = locale === 'ar' ? 'rtl' : 'ltr';
   const [revealed, setRevealed] = useState(false);
   const isPassword = type === 'password';
   const resolvedType = isPassword && revealed ? 'text' : type;
@@ -78,8 +81,9 @@ export function AuthInput({
           inputMode={inputMode}
           maxLength={maxLength}
           aria-invalid={hasError}
+          dir={dir}
           className={cn(
-            'w-full bg-input-field-fill text-start text-text-color placeholder:text-auth-placeholder focus:outline-none',
+            'w-full bg-input-field-fill text-text-color placeholder:text-auth-placeholder focus:outline-none',
             isPill
               ? 'h-[54px] rounded-pill border px-4 text-[15px]'
               : 'h-[68px] rounded-sm border-2 px-4 text-[15px]',
@@ -90,7 +94,8 @@ export function AuthInput({
                 ? 'border-stroke focus:border-brand-500'
                 : 'border-form-input-border focus:border-brand-300',
             icon && 'ps-12',
-            isPassword && 'pe-12'
+            isPassword && 'pe-12',
+            'text-start'
           )}
         />
         {icon && (
