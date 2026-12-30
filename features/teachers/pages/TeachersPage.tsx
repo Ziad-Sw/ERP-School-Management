@@ -52,7 +52,7 @@ export function TeachersPage() {
   return (
     <div className="flex-1 px-8 pb-12">
       <header className="mb-6 text-start">
-        <h1 className="text-[32px] font-bold text-text-color">{t('title')}</h1>
+        <h1 className="text-[1.6rem] font-bold text-text-color">{t('title')}</h1>
       </header>
 
       <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
@@ -108,7 +108,7 @@ export function TeachersPage() {
             ))}
           </select>
 
-          <div className="relative w-full max-w-[320px]">
+          <div className="relative w-full max-w-[16rem]">
             <Search
               size={18}
               aria-hidden="true"

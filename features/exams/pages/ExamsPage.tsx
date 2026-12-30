@@ -94,7 +94,7 @@ export function ExamsPage() {
       <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
         <ScheduleGrid columns={columns} rows={rows} cells={cells} caption={t('grid.caption')} />
 
-        <div className="flex w-full shrink-0 flex-col gap-3 lg:w-[240px]">
+        <div className="flex w-full shrink-0 flex-col gap-3 lg:w-[12rem]">
           <div className="flex items-center justify-end gap-2">
             <Button variant="outline" size="small" iconLeft={<Plus size={16} />}>
               {t('actions.add')}

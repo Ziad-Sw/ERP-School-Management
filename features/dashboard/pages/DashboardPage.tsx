@@ -38,7 +38,7 @@ export function DashboardPage() {
   return (
     <div className="flex-1 px-8 pb-12">
       <header className="mb-6 text-start">
-        <h1 className="text-[32px] font-bold text-text-color">{t('title')}</h1>
+        <h1 className="text-[1.6rem] font-bold text-text-color">{t('title')}</h1>
         <p className="mt-1 text-base text-gray">{t('subtitle')}</p>
       </header>
 
@@ -55,7 +55,7 @@ export function DashboardPage() {
       {!data && stats.isLoading && (
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
           {[0, 1, 2].map((index) => (
-            <div key={index} className="h-[166px] animate-pulse rounded-md bg-input-field-fill" />
+            <div key={index} className="h-[8.3rem] animate-pulse rounded-md bg-input-field-fill" />
           ))}
         </div>
       )}

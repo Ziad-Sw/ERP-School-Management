@@ -56,7 +56,7 @@ export function Sidebar() {
   }
 
   return (
-    <aside className="sticky top-0 flex h-screen w-[248px] shrink-0 flex-col justify-between border-s border-stroke bg-slide-bar px-4 py-6">
+    <aside className="sticky top-0 flex h-screen w-[12.4rem] shrink-0 flex-col justify-between border-s border-stroke bg-slide-bar px-4 py-6">
       <div>
         <p className="px-4 pb-2 text-xs font-medium text-gray">{t('mainSection')}</p>
         <ul className="space-y-1">{MAIN_ITEMS.map(renderItem)}</ul>

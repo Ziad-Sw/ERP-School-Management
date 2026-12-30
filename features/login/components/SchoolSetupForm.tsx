@@ -65,7 +65,7 @@ function SectionBox({
 }
 
 const SELECT_CLASS =
-  'h-[68px] w-full rounded-sm border-2 border-form-input-border bg-input-field-fill px-4 text-start text-[15px] text-text-color focus:border-brand-300 focus:outline-none';
+  'h-[3.4rem] w-full rounded-sm border-2 border-form-input-border bg-input-field-fill px-4 text-start text-[0.75rem] text-text-color focus:border-brand-300 focus:outline-none';
 
 export function SchoolSetupForm() {
   const t = useTranslations('Login.onboarding');
@@ -148,9 +148,9 @@ export function SchoolSetupForm() {
 
   return (
     <main className="min-h-screen w-full bg-white">
-      <div className="mx-auto w-full max-w-[1268px] px-6 py-12">
+      <div className="mx-auto w-full max-w-[63.4rem] px-6 py-12">
         <header className="text-start">
-          <h1 className="text-[32px] font-bold text-text-color">{t('title')}</h1>
+          <h1 className="text-[1.6rem] font-bold text-text-color">{t('title')}</h1>
           <p className="mt-2 text-base text-gray">{t('subtitle')}</p>
         </header>
 
@@ -198,7 +198,7 @@ export function SchoolSetupForm() {
             <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
               <AuthInput variant="boxed" id="room-name" label={t('room.name')} value={room.name} onChange={(value) => setRoom((current) => ({ ...current, name: value }))} />
               <div>
-                <label htmlFor="room-type" className="mb-2 block text-start text-[15px] font-medium text-text-color">{t('room.type')}</label>
+                <label htmlFor="room-type" className="mb-2 block text-start text-[0.75rem] font-medium text-text-color">{t('room.type')}</label>
                 <select id="room-type" value={room.type} onChange={(event) => setRoom((current) => ({ ...current, type: event.target.value as RoomInput['type'] }))} className={SELECT_CLASS}>
                   <option value="classroom">{t('room.typeClassroom')}</option>
                   <option value="lab">{t('room.typeLab')}</option>
@@ -207,7 +207,7 @@ export function SchoolSetupForm() {
                 </select>
               </div>
               <div>
-                <label htmlFor="room-building" className="mb-2 block text-start text-[15px] font-medium text-text-color">{t('room.building')}</label>
+                <label htmlFor="room-building" className="mb-2 block text-start text-[0.75rem] font-medium text-text-color">{t('room.building')}</label>
                 <select id="room-building" value={room.buildingId} onChange={(event) => setRoom((current) => ({ ...current, buildingId: event.target.value }))} className={SELECT_CLASS}>
                   <option value="">-</option>
                   {buildings.map((item, index) => (
@@ -221,7 +221,7 @@ export function SchoolSetupForm() {
             </div>
 
             <div className="mt-5 text-start">
-              <p className="text-[15px] font-medium text-text-color">{t('room.equipment')}</p>
+              <p className="text-[0.75rem] font-medium text-text-color">{t('room.equipment')}</p>
               <p className="mt-1 text-xs text-gray">{t('room.helper')}</p>
               <div className="mt-3 flex flex-wrap items-center gap-4">
                 {equipmentOptions.map((option) => (
@@ -248,7 +248,7 @@ export function SchoolSetupForm() {
           >
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
               <div>
-                <label htmlFor="gate-name" className="mb-2 block text-start text-[15px] font-medium text-text-color">{t('gate.name')}</label>
+                <label htmlFor="gate-name" className="mb-2 block text-start text-[0.75rem] font-medium text-text-color">{t('gate.name')}</label>
                 <select id="gate-name" value={gate.name} onChange={(event) => setGate((current) => ({ ...current, name: event.target.value }))} className={SELECT_CLASS}>
                   <option value="">-</option>
                   <option value="main">{t('gate.typeMain')}</option>
@@ -256,7 +256,7 @@ export function SchoolSetupForm() {
                 </select>
               </div>
               <div>
-                <label htmlFor="gate-type" className="mb-2 block text-start text-[15px] font-medium text-text-color">{t('gate.type')}</label>
+                <label htmlFor="gate-type" className="mb-2 block text-start text-[0.75rem] font-medium text-text-color">{t('gate.type')}</label>
                 <select id="gate-type" value={gate.type} onChange={(event) => setGate((current) => ({ ...current, type: event.target.value as GateInput['type'] }))} className={SELECT_CLASS}>
                   <option value="main">{t('gate.typeMain')}</option>
                   <option value="emergency">{t('gate.typeEmergency')}</option>
@@ -291,7 +291,7 @@ export function SchoolSetupForm() {
           )}
 
           <div className="flex justify-start pb-16">
-            <Button type="submit" variant="primary" size="large" loading={onboarding.isPending} className="w-[347px] rounded-auth-button text-base">
+            <Button type="submit" variant="primary" size="large" loading={onboarding.isPending} className="w-[17.35rem] rounded-auth-button text-base">
               {onboarding.isPending ? t('saving') : t('confirm')}
             </Button>
           </div>

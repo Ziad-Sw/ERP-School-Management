@@ -28,7 +28,7 @@ export function StopEnrollmentDialog({
       aria-label={t('title')}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/32 px-4"
     >
-      <div className="w-full max-w-[490px] rounded-lg-2 border border-stroke bg-white p-6 text-center shadow-card">
+      <div className="w-full max-w-[24.5rem] rounded-lg-2 border border-stroke bg-white p-6 text-center shadow-card">
         <h2 className="text-lg font-bold text-text-color">{t('title')}</h2>
         <p className="mt-3 text-sm leading-6 text-gray">{t('body')}</p>
         {error ? <p className="mt-3 text-sm text-error-500">{error}</p> : null}

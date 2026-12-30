@@ -68,7 +68,7 @@ export function OtpInput({ value, onChange, hasError = false, autoFocus = true }
           autoFocus={autoFocus && index === 0}
           aria-label={`digit ${index + 1}`}
           className={cn(
-            'h-[35px] w-[34px] rounded-sm border text-center font-plex-sans text-base font-semibold focus:outline-none',
+            'h-[1.75rem] w-[1.7rem] rounded-sm border text-center font-plex-sans text-base font-semibold focus:outline-none',
             hasError
               ? 'border-otp-error-border bg-otp-error-fill text-error-500'
               : 'border-stroke bg-input-field-fill text-text-color focus:border-brand-500'

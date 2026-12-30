@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+/*
+ * The frames are authored at 1512px and he reads the app at 80% browser zoom, so
+ * the root is set to 80% and every spacing, type and radius value is expressed in
+ * rem: the whole system scales from this one number.
+ */
+html {
+  font-size: 80%;
+}
+
 :root {
   /* ألوان Brand (تيل) */
   --color-brand-100: #E6F7F5;
@@ -35,14 +44,14 @@
   --color-student-health: #38BDF8;
 
   /* Corner Radius */
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-lg-2: 32px;
-  --radius-lg-3: 40px;
-  --radius-lg-4: 48px;
-  --radius-lg-5: 56px;
-  --radius-lg-6: 64px;
+  --radius-sm: 0.4rem;
+  --radius-md: 0.8rem;
+  --radius-lg: 1.2rem;
+  --radius-lg-2: 1.6rem;
+  --radius-lg-3: 2rem;
+  --radius-lg-4: 2.4rem;
+  --radius-lg-5: 2.8rem;
+  --radius-lg-6: 3.2rem;
 
   /* ── Login module tokens (measured from the Figma login frame, node 3-21836) ── */
   --color-auth-panel: #0B7A70;          /* = brand-600, the slide background */
@@ -53,12 +62,12 @@
   --color-otp-error-fill: #FBE4E6;
   --color-form-box-border: #BDE8E2;
   --color-form-input-border: #CCEBE8;
-  --radius-auth-card: 30px;
-  --radius-pill: 27px;
-  --radius-auth-button: 18px;
+  --radius-auth-card: 1.5rem;
+  --radius-pill: 1.35rem;
+  --radius-auth-button: 0.9rem;
 
   /* Card shadow */
-  --shadow-card: 0px 1px 8px rgba(29, 9, 51, 0.16);
+  --shadow-card: 0 0.05rem 0.4rem rgba(29, 9, 51, 0.16);
 
   /* شفافيات */
   --color-alpha-brand-16: rgba(13, 148, 136, 0.16);

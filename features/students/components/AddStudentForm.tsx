@@ -295,7 +295,7 @@ export function AddStudentForm({ onClose }: { onClose?: () => void } = {}) {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="mx-auto w-full max-w-[1200px] rounded-md border border-form-box-border bg-white p-6"
+      className="mx-auto w-full max-w-[60rem] rounded-md border border-form-box-border bg-white p-6"
     >
       <div className="flex items-start justify-between gap-4">
         <h1 className="text-start text-2xl font-bold text-text-color">{t('addTitle')}</h1>

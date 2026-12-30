@@ -38,7 +38,7 @@ export function NotificationsPage() {
   return (
     <div className="flex-1 px-8 pb-12">
       <header className="mb-6 text-start">
-        <h1 className="text-[32px] font-bold text-text-color">{t('title')}</h1>
+        <h1 className="text-[1.6rem] font-bold text-text-color">{t('title')}</h1>
       </header>
 
       <div className="mb-6 flex justify-center gap-2 rounded-lg-2 bg-input-field-fill p-2">
@@ -58,7 +58,7 @@ export function NotificationsPage() {
         ))}
       </div>
 
-      {requests.isLoading && <div className="h-[292px] animate-pulse rounded-md bg-input-field-fill" />}
+      {requests.isLoading && <div className="h-[14.6rem] animate-pulse rounded-md bg-input-field-fill" />}
       {!requests.isLoading && visible.length === 0 && (
         <p className="py-12 text-center text-sm text-gray">{t('empty')}</p>
       )}

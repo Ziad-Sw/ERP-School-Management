@@ -34,7 +34,7 @@ export function SendNotificationModal({ onClose }: { onClose: () => void }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="send-notification-title"
-        className="relative w-full max-w-[560px] rounded-md bg-white p-6"
+        className="relative w-full max-w-[28rem] rounded-md bg-white p-6"
       >
         <button
           type="button"

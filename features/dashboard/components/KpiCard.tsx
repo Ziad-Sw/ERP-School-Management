@@ -22,7 +22,7 @@ export function KpiCard({ label, value, changePercent, changeLabel, icon }: KpiC
   const isPositive = (changePercent ?? 0) >= 0;
 
   return (
-    <Card padding="none" className="flex min-h-[166px] w-full flex-col gap-3 p-5">
+    <Card padding="none" className="flex min-h-[8.3rem] w-full flex-col gap-3 p-5">
       <div className="flex items-start gap-3">
         <span className="flex h-10 w-10 items-center justify-center rounded-lg text-brand-600">
           {icon}

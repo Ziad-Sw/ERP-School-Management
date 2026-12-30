@@ -13,7 +13,7 @@ export function AddStudentDialog({ onClose }: { onClose: () => void }) {
       aria-modal="true"
       className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/32 p-6"
     >
-      <div className="w-full max-w-[1200px]">
+      <div className="w-full max-w-[60rem]">
         <AddStudentForm onClose={onClose} />
       </div>
     </div>

@@ -24,7 +24,7 @@ export function AuthCard({ children, backHref, className }: AuthCardProps) {
   return (
     <div
       className={cn(
-        'relative flex min-h-[619px] w-[588px] flex-col rounded-auth-card bg-auth-card px-[121px] py-10',
+        'relative flex min-h-[30.95rem] w-[29.4rem] flex-col rounded-auth-card bg-auth-card px-[6.05rem] py-10',
         className
       )}
     >
@@ -32,7 +32,7 @@ export function AuthCard({ children, backHref, className }: AuthCardProps) {
         <Link
           href={backHref}
           aria-label={t('back')}
-          className="absolute end-[121px] top-8 inline-flex h-6 w-6 items-center justify-center text-text-color transition-opacity hover:opacity-70"
+          className="absolute end-[6.05rem] top-8 inline-flex h-6 w-6 items-center justify-center text-text-color transition-opacity hover:opacity-70"
         >
           {isRtl ? <ArrowRight size={22} /> : <ArrowLeft size={22} />}
         </Link>

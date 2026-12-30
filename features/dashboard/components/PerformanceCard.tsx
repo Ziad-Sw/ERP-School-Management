@@ -22,7 +22,7 @@ export function PerformanceCard({ title, description, count, percent }: Performa
   const Chevron = locale === 'ar' ? ChevronLeft : ChevronRight;
 
   return (
-    <article className="relative min-h-[177px] w-full overflow-hidden rounded-md bg-brand-600 p-6 text-text-color-a-button">
+    <article className="relative min-h-[8.85rem] w-full overflow-hidden rounded-md bg-brand-600 p-6 text-text-color-a-button">
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-[linear-gradient(135deg,#0B7A70_0%,#096259_60%,#074A43_100%)]"
@@ -30,7 +30,7 @@ export function PerformanceCard({ title, description, count, percent }: Performa
 
       <div className="relative flex h-full flex-col justify-between gap-4">
         <div className="flex items-start justify-between gap-4">
-          <h3 className="text-start text-[32px] font-medium leading-tight">{title}</h3>
+          <h3 className="text-start text-[1.6rem] font-medium leading-tight">{title}</h3>
           <Chevron size={24} aria-hidden="true" />
         </div>
 
@@ -38,7 +38,7 @@ export function PerformanceCard({ title, description, count, percent }: Performa
           <p className="text-start text-xl font-normal text-white/85">{description}</p>
 
           <span className="flex items-center gap-3">
-            <p className="font-plex-sans text-[40px] font-medium leading-none">{count}</p>
+            <p className="font-plex-sans text-[2rem] font-medium leading-none">{count}</p>
             <span
               className="flex h-14 w-14 items-center justify-center rounded-full font-plex-sans text-sm font-semibold"
               style={{

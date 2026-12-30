@@ -149,7 +149,7 @@ export function EmployeePage() {
             ))}
           </select>
 
-          <div className="relative w-full max-w-[320px]">
+          <div className="relative w-full max-w-[16rem]">
             <Search
               size={18}
               aria-hidden="true"

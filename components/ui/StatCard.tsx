@@ -43,7 +43,7 @@ export function StatCard({
       onClick={onClick}
       aria-pressed={isActive}
       className={cn(
-        'h-[166px] w-[286px] cursor-pointer bg-transparent p-0 text-start transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500',
+        'h-[8.3rem] w-[14.3rem] cursor-pointer bg-transparent p-0 text-start transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500',
         className
       )}
     >

@@ -58,7 +58,7 @@ const SPINNER_SIZES: Record<ButtonSize, string> = {
 const ICON_WRAPPER_SIZES: Record<ButtonSize, string> = {
   large: 'w-6 h-6', // 24x24 px
   medium: 'w-5 h-5', // 20x20 px
-  small: 'w-[18px] h-[18px]', // 18x18 px
+  small: 'w-[0.9rem] h-[0.9rem]', // 18x18 px
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(

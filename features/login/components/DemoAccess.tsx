@@ -11,7 +11,7 @@ export function DemoHint() {
   const t = useTranslations('Login.demo');
 
   return (
-    <p className="mb-4 text-center text-[13px] leading-5 text-gray">
+    <p className="mb-4 text-center text-[0.65rem] leading-5 text-gray">
       {t('label', {
         phone: DEMO_CREDENTIALS.phone,
         password: DEMO_CREDENTIALS.password,

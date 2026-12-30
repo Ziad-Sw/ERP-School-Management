@@ -27,7 +27,7 @@ export function ExamList({ exams }: { exams: DayExam[] }) {
               <span className="flex items-center gap-1.5 text-start text-text-color">
                 <span
                   className={cn(
-                    'rounded px-1 py-0.5 text-[10px]',
+                    'rounded px-1 py-0.5 text-[0.5rem]',
                     exam.kind === 'exam'
                       ? 'bg-alpha-brand-16 text-text-color'
                       : 'bg-otp-error-fill text-text-color'

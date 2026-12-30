@@ -72,7 +72,7 @@ export function ScheduleGrid({
                   <td
                     key={column.id}
                     className={cn(
-                      'h-[88px] border border-form-box-border px-3 py-2 align-middle',
+                      'h-[4.4rem] border border-form-box-border px-3 py-2 align-middle',
                       isDayColumn
                         ? 'text-center text-lg font-bold text-text-color'
                         : 'text-start text-sm text-gray'

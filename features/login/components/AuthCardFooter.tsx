@@ -12,7 +12,7 @@ export function AuthCardFooter({
   href: string;
 }) {
   return (
-    <p className="mt-auto pt-6 text-center text-[15px] text-text-color">
+    <p className="mt-auto pt-6 text-center text-[0.75rem] text-text-color">
       {question}{' '}
       <Link href={href} className="font-medium text-brand-600 hover:underline">
         {linkLabel}

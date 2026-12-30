@@ -12,7 +12,7 @@ export function ProfileCard({ profile }: { profile: AdminProfile }) {
   const t = useTranslations('Settings.card');
 
   return (
-    <aside className="flex w-full shrink-0 flex-col items-center gap-4 lg:w-[220px]">
+    <aside className="flex w-full shrink-0 flex-col items-center gap-4 lg:w-[11rem]">
       <div className="relative">
         {/* The repo carries no photography, so the avatar is the initial in the same
             brand circle the top bar uses, with the frame's camera badge on top of it. */}

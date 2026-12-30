@@ -19,7 +19,7 @@ export function Header() {
 
   return (
     <header className="flex items-center justify-between gap-6 px-8 py-5">
-      <div className="relative w-full max-w-[420px]">
+      <div className="relative w-full max-w-[21rem]">
         <Search
           size={18}
           aria-hidden="true"

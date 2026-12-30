@@ -88,7 +88,7 @@ export function AddEmployeePage() {
   return (
     <div className="flex-1 space-y-6 px-8 pb-12">
       <header className="flex items-start justify-between gap-4">
-        <h1 className="text-[32px] font-bold text-text-color">{t('title')}</h1>
+        <h1 className="text-[1.6rem] font-bold text-text-color">{t('title')}</h1>
         <button
           type="button"
           onClick={() => router.push('/employees')}

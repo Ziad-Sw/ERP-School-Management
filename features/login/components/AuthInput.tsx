@@ -63,7 +63,7 @@ export function AuthInput({
       {label && (
         <label
           htmlFor={id}
-          className="mb-2 block text-start text-[15px] font-medium text-text-color"
+          className="mb-2 block text-start text-[0.75rem] font-medium text-text-color"
         >
           {label}
         </label>
@@ -85,8 +85,8 @@ export function AuthInput({
           className={cn(
             'w-full bg-input-field-fill text-text-color placeholder:text-auth-placeholder focus:outline-none',
             isPill
-              ? 'h-[54px] rounded-pill border px-4 text-[15px]'
-              : 'h-[68px] rounded-sm border-2 px-4 text-[15px]',
+              ? 'h-[2.7rem] rounded-pill border px-4 text-[0.75rem]'
+              : 'h-[3.4rem] rounded-sm border-2 px-4 text-[0.75rem]',
             isPill ? 'font-plex-sans' : '',
             hasError
               ? 'border-error-500'

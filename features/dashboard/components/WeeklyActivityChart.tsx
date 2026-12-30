@@ -29,7 +29,7 @@ export function WeeklyActivityChart({ data }: { data: WeeklyActivityPoint[] }) {
       {data.length === 0 ? (
         <p className="py-16 text-center text-sm text-gray">{t('empty')}</p>
       ) : (
-        <div className="h-[280px] w-full" dir="ltr">
+        <div className="h-[14rem] w-full" dir="ltr">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={data} barGap={6}>
               <CartesianGrid vertical={false} stroke="#E6F7F5" />

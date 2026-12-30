@@ -10,7 +10,7 @@ import { AuthHero } from './AuthHero';
 export function AuthShell({ children }: { children: React.ReactNode }) {
   return (
     <main className="min-h-screen w-full bg-auth-panel">
-      <div className="mx-auto flex min-h-screen w-full max-w-[1512px] items-center justify-between gap-8 px-16 py-12">
+      <div className="mx-auto flex min-h-screen w-full max-w-[75.6rem] items-center justify-between gap-8 px-16 py-12">
         <AuthHero />
         <div className="shrink-0">{children}</div>
       </div>

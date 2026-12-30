@@ -35,7 +35,7 @@ export function AppPasswordModal({ onClose }: { onClose: () => void }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="app-password-title"
-        className="relative w-full max-w-[700px] rounded-md bg-white p-6"
+        className="relative w-full max-w-[35rem] rounded-md bg-white p-6"
       >
         <button
           type="button"

@@ -111,7 +111,7 @@ export function StudentEnrollmentPage({ studentId }: { studentId: string }) {
             <ClipboardList size={22} aria-hidden="true" />
           </span>
           <div className="text-start">
-            <h1 className="text-[32px] font-bold text-text-color">{t('title')}</h1>
+            <h1 className="text-[1.6rem] font-bold text-text-color">{t('title')}</h1>
             <p className="mt-1 text-sm text-gray">
               {t('subtitle', { name: record.studentName, grade: currentGrade })}
             </p>

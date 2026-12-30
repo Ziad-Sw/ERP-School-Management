@@ -109,7 +109,7 @@ export function StudentsTable({
                   className="flex flex-col items-center gap-0.5 text-brand-500 transition-colors hover:text-brand-600"
                 >
                   <Pencil size={16} aria-hidden="true" />
-                  <span className="text-[10px]">{t('actions.edit')}</span>
+                  <span className="text-[0.5rem]">{t('actions.edit')}</span>
                 </button>
                 <button
                   type="button"
@@ -117,7 +117,7 @@ export function StudentsTable({
                   className="flex flex-col items-center gap-0.5 text-gray transition-colors hover:text-text-color"
                 >
                   <Eye size={16} aria-hidden="true" />
-                  <span className="text-[10px]">{t('actions.view')}</span>
+                  <span className="text-[0.5rem]">{t('actions.view')}</span>
                 </button>
               </span>
             </td>
