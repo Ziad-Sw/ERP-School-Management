@@ -42,7 +42,6 @@ export interface EmployeePersonal {
   nationality: string;
   religion: string;
   bloodType: string;
-  password: string;
   email: string;
   phone: string;
 }
@@ -105,7 +104,7 @@ export interface ApiEnvelope<T> {
 }
 
 /** Which form values each card owns, in the artboard's reading order. */
-export const TEACHER_CARD_FIELDS: Record<EmployeeCardKey, (keyof EmployeeFormValues)[]> = {
+export const EMPLOYEE_CARD_FIELDS: Record<EmployeeCardKey, (keyof EmployeeFormValues)[]> = {
   personal: [
     'fullName',
     'birthDate',
@@ -116,7 +115,6 @@ export const TEACHER_CARD_FIELDS: Record<EmployeeCardKey, (keyof EmployeeFormVal
     'nationality',
     'religion',
     'bloodType',
-    'password',
     'email',
     'phone',
   ],
@@ -161,7 +159,7 @@ export function applyCardValues(
   card: EmployeeCardKey
 ): EmployeeFormValues {
   const next: EmployeeFormValues = { ...target };
-  for (const field of TEACHER_CARD_FIELDS[card]) {
+  for (const field of EMPLOYEE_CARD_FIELDS[card]) {
     copyField(next, source, field);
   }
   return next;

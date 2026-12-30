@@ -152,42 +152,48 @@ function buildEmployeeProfile(row: EmployeeListItem): EmployeeProfile {
   const cached = EMPLOYEE_PROFILES[row.id];
   if (cached) return cached;
 
+  // Every value is derived from the roster row, so a profile always belongs to
+  // the person the list shows: same name, email, department and employee code.
+  const index = Number(row.employeeCode.slice(-2)) - 1;
+  const birthDay = (index % 27) + 1;
+  const birthMonth = (index % 11) + 1;
+  const birthYear = 1984 + (index % 12);
+
   const profile: EmployeeProfile = {
     id: row.id,
     personal: {
       fullName: row.name,
-      birthDate: '16/5/1995',
+      birthDate: `${birthDay}/${birthMonth}/${birthYear}`,
       gender: row.gender,
-      department: 'عربي',
-      nationalId: '5583256342020',
-      employeeCode: '33087623252',
+      department: row.department,
+      nationalId: `5583256${String(34020 + index).padStart(6, '0')}`,
+      employeeCode: row.employeeCode,
       nationality: 'مصري',
-      religion: 'مسلم',
-      bloodType: 'O+',
-      password: '12345678',
-      email: 'ahmed@gmail.com',
-      phone: '01225363863',
+      religion: index % 5 === 4 ? 'مسيحي' : 'مسلم',
+      bloodType: ['O+', 'A+', 'B+', 'AB+', 'O-'][index % 5],
+      email: row.email,
+      phone: `0122536${String(3800 + index)}`,
     },
     job: {
-      hireDate: '8/6/2015',
-      academicRank: 'عضو هيئة تدريس',
-      monthlyLeaves: '8',
-      extraHour: '50',
-      classes: '5',
-      baseDay: '500',
-      salary: '5500',
-      bonus: '5',
-      workHours: '8',
-      deduction: '200',
-      contractEndDate: '9/6/2026',
+      hireDate: `${(index % 27) + 1}/9/${2012 + (index % 10)}`,
+      academicRank: index % 3 === 0 ? 'عضو هيئة تدريس' : 'إداري',
+      monthlyLeaves: String(6 + (index % 5)),
+      extraHour: String(40 + index * 5),
+      classes: String(3 + (index % 4)),
+      baseDay: String(450 + index * 10),
+      salary: String(5200 + index * 120),
+      bonus: String(3 + (index % 5)),
+      workHours: String(6 + (index % 3)),
+      deduction: String(150 + index * 10),
+      contractEndDate: `${(index % 27) + 1}/9/${2026 + (index % 3)}`,
     },
     academic: {
-      qualification: 'بكالوريوس تربية علوم',
-      university: 'عين شمس',
-      languages: 'لغة انجليزية',
-      gpa: 'A+',
-      certificates: '3',
-      experienceYears: '5',
+      qualification: index % 2 === 0 ? 'بكالوريوس تربية علوم' : 'بكالوريوس إدارة أعمال',
+      university: ['عين شمس', 'القاهرة', 'حلوان', 'الإسكندرية'][index % 4],
+      languages: index % 2 === 0 ? 'لغة انجليزية' : 'لغة فرنسية',
+      gpa: ['A+', 'A', 'B+', 'A-'][index % 4],
+      certificates: String(1 + (index % 4)),
+      experienceYears: String(2 + (index % 9)),
       certificatesFile: 'الشهادات-المهنية.pdf',
       qualificationFile: 'ملف-المؤهل.pdf',
     },

@@ -25,7 +25,6 @@ const EMPTY_VALUES: EmployeeFormValues = {
   nationality: '',
   religion: '',
   bloodType: '',
-  password: '',
   email: '',
   phone: '',
   hireDate: '',

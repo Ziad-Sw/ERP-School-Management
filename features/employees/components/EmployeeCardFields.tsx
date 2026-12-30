@@ -24,7 +24,7 @@ import {
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-import { TEACHER_CARD_FIELDS } from '../types';
+import { EMPLOYEE_CARD_FIELDS } from '../types';
 import type { EmployeeCardKey, EmployeeFormValues, EmployeeProfile } from '../types';
 import { EmployeeField } from './EmployeeField';
 import { EmployeeFormField } from './EmployeeFormField';
@@ -39,7 +39,6 @@ const ICONS: Record<keyof EmployeeFormValues, React.ReactNode> = {
   nationality: <Flag size={18} />,
   religion: <BookOpen size={18} />,
   bloodType: <Droplets size={18} />,
-  password: <Lock size={18} />,
   email: <Mail size={18} />,
   phone: <Phone size={18} />,
   hireDate: <CalendarDays size={18} />,
@@ -76,7 +75,7 @@ export function EmployeeCardFieldsReadOnly({
 
   return (
     <>
-      {TEACHER_CARD_FIELDS[card].map((field) => (
+      {EMPLOYEE_CARD_FIELDS[card].map((field) => (
         <EmployeeField
           key={field}
           icon={ICONS[field]}
@@ -102,7 +101,7 @@ export function EmployeeCardFieldsEditable({
 
   return (
     <>
-      {TEACHER_CARD_FIELDS[card].map((field) => {
+      {EMPLOYEE_CARD_FIELDS[card].map((field) => {
         if (field === 'gender') {
           return (
             <EmployeeFormField
@@ -126,7 +125,7 @@ export function EmployeeCardFieldsEditable({
             label={t(`fields.${field}`)}
             value={values[field]}
             onChange={(value) => onChange(field, value)}
-            type={field === 'password' ? 'password' : field === 'email' ? 'email' : field === 'phone' ? 'tel' : 'text'}
+            type={field === 'email' ? 'email' : field === 'phone' ? 'tel' : 'text'}
             file={field === 'certificatesFile' || field === 'qualificationFile'}
           />
         );

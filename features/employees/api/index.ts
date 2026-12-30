@@ -25,7 +25,6 @@ function toPersonal(values: EmployeeFormValues): EmployeePersonal {
     nationality: values.nationality.trim(),
     religion: values.religion.trim(),
     bloodType: values.bloodType.trim(),
-    password: values.password,
     email: values.email.trim(),
     phone: values.phone.trim(),
   };
