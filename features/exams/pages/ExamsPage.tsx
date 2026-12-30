@@ -95,7 +95,8 @@ export function ExamsPage() {
     columnId: exam.periodId,
     rowId: exam.day,
     label: exam.subject,
-    sublabel: exam.className,
+    // The cell reads like a timetable cell: the subject, then the person in charge.
+    sublabel: exam.invigilator,
     time: `${exam.startsAt} - ${exam.endsAt}`,
     tone: exam.kind,
   }));
