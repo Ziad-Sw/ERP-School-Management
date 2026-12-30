@@ -17,6 +17,8 @@ export type ScheduleGridCell = {
   rowId: string;
   label?: string;
   sublabel?: string;
+  /** A clock window such as 08:00 - 09:30, always drawn left to right. */
+  time?: string;
   /** Draws the entry as a filled exam pill instead of plain text. */
   tone?: 'exam' | 'revision';
 };
@@ -92,6 +94,11 @@ export function ScheduleGrid({
                             <span className="block text-sm text-text-color">{entry.label}</span>
                             {entry.sublabel ? (
                               <span className="block text-xs text-gray">{entry.sublabel}</span>
+                            ) : null}
+                            {entry.time ? (
+                              <span dir="ltr" className="block text-xs text-gray">
+                                {entry.time}
+                              </span>
                             ) : null}
                           </div>
                         ))}

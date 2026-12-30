@@ -2,8 +2,6 @@
 
 import { useTranslations } from 'next-intl';
 
-import { Button } from '@/components/ui/Button';
-
 import type { ExamFilters as FilterOptions, ExamKind } from '../types';
 
 export type ExamDraft = {
@@ -119,9 +117,14 @@ export function ExamFilters({
         />
       </label>
 
-      <Button variant="primary" size="small" fullWidth onClick={onConfirm} disabled={disabled}>
+      <button
+        type="button"
+        onClick={onConfirm}
+        disabled={disabled}
+        className="mt-4 h-10 w-full cursor-pointer rounded-md bg-secondary-500 text-sm font-bold text-text-color-a-button transition-colors hover:bg-secondary-600 disabled:cursor-not-allowed disabled:opacity-60"
+      >
         {t('confirm')}
-      </Button>
+      </button>
     </section>
   );
 }

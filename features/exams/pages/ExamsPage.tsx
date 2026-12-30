@@ -70,7 +70,8 @@ export function ExamsPage() {
     columnId: exam.periodId,
     rowId: exam.day,
     label: exam.subject,
-    sublabel: `${exam.className} · ${exam.startsAt}-${exam.endsAt}`,
+    sublabel: exam.className,
+    time: `${exam.startsAt} - ${exam.endsAt}`,
     tone: exam.kind,
   }));
 
@@ -115,7 +116,7 @@ export function ExamsPage() {
               onClick={() => setDraft((current) => ({ ...current, kind: 'exam' }))}
               className={`cursor-pointer rounded-full px-4 py-1.5 text-xs ${
                 draft.kind === 'exam'
-                  ? 'bg-brand-500 text-text-color-a-button'
+                  ? 'bg-secondary-500 text-text-color-a-button'
                   : 'bg-otp-error-fill text-text-color'
               }`}
             >
@@ -126,7 +127,7 @@ export function ExamsPage() {
               onClick={() => setDraft((current) => ({ ...current, kind: 'revision' }))}
               className={`cursor-pointer rounded-full px-4 py-1.5 text-xs ${
                 draft.kind === 'revision'
-                  ? 'bg-brand-500 text-text-color-a-button'
+                  ? 'bg-secondary-500 text-text-color-a-button'
                   : 'bg-otp-error-fill text-text-color'
               }`}
             >
