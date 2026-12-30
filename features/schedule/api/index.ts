@@ -17,3 +17,20 @@ export async function createLesson(input: CreateLessonInput): Promise<ScheduleLe
   });
   return res.data;
 }
+
+/** تعديل حصة: writes the edited lesson back into its own slot. */
+export async function updateLesson(
+  id: string,
+  input: CreateLessonInput
+): Promise<ScheduleLesson> {
+  const res = await apiClient<ApiEnvelope<ScheduleLesson>>(`/schedule/lessons/${id}`, {
+    method: 'PUT',
+    body: input,
+  });
+  return res.data;
+}
+
+/** حذف حصة: clears the slot. */
+export async function deleteLesson(id: string): Promise<void> {
+  await apiClient<ApiEnvelope<{ ok: true }>>(`/schedule/lessons/${id}`, { method: 'DELETE' });
+}

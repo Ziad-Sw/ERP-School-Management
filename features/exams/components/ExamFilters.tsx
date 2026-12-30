@@ -28,6 +28,7 @@ export type ExamDraft = {
 /** The create block: المرحلة/الصف, the class and subject combos, the من/الى window, the invigilator. */
 export function ExamFilters({
   title,
+  isEditing = false,
   filters,
   value,
   errors,
@@ -35,10 +36,13 @@ export function ExamFilters({
   onChange,
   onBlur,
   onConfirm,
+  onDelete,
   disabled,
 }: {
   /** The block's heading, which the calendar used to carry at its foot. */
   title?: string;
+  /** True while an existing entry is open, which turns the confirm into a save. */
+  isEditing?: boolean;
   filters: FilterOptions;
   value: ExamDraft;
   errors: Partial<Record<ExamDraftField, string>>;
@@ -46,6 +50,8 @@ export function ExamFilters({
   onChange: (field: ExamDraftField, next: string) => void;
   onBlur: (field: ExamDraftField) => void;
   onConfirm: () => void;
+  /** Present while an existing exam is open for editing. */
+  onDelete?: () => void;
   disabled?: boolean;
 }) {
   const t = useTranslations('Exams.filters');
@@ -192,8 +198,18 @@ export function ExamFilters({
         className="mt-4 h-10 w-full cursor-pointer rounded-md bg-secondary-500 text-sm font-bold text-text-color-a-button transition-colors hover:bg-secondary-600 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {disabled ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : null}
-        {disabled ? t('saving') : t('confirm')}
+        {disabled ? t('saving') : isEditing ? t('saveEdit') : t('confirm')}
       </button>
+
+      {onDelete ? (
+        <button
+          type="button"
+          onClick={onDelete}
+          className="mt-2 flex h-10 w-full cursor-pointer items-center justify-center rounded-md border border-error-500 text-sm font-bold text-error-500 transition-colors hover:bg-otp-error-fill"
+        >
+          {t('delete')}
+        </button>
+      ) : null}
     </section>
   );
 }

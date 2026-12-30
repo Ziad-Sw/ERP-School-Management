@@ -1039,6 +1039,42 @@ export const handlers = [
     return HttpResponse.json({ data: lesson }, { status: 201 });
   }),
 
+  http.put('/api/schedule/lessons/:id', async ({ request, params }) => {
+    await delay(300);
+    const index = SCHEDULE_LESSONS.findIndex((lesson) => lesson.id === params.id);
+    if (index === -1) return errorResponse(404, 'NOT_FOUND', 'Unknown lesson');
+
+    const body = (await request.json()) as Partial<ScheduleLesson>;
+    SCHEDULE_LESSONS[index] = { ...SCHEDULE_LESSONS[index], ...body, id: SCHEDULE_LESSONS[index].id };
+    return HttpResponse.json({ data: SCHEDULE_LESSONS[index] });
+  }),
+
+  http.delete('/api/schedule/lessons/:id', async ({ params }) => {
+    await delay(300);
+    const index = SCHEDULE_LESSONS.findIndex((lesson) => lesson.id === params.id);
+    if (index === -1) return errorResponse(404, 'NOT_FOUND', 'Unknown lesson');
+    SCHEDULE_LESSONS.splice(index, 1);
+    return HttpResponse.json({ data: { ok: true } });
+  }),
+
+  http.put('/api/exams/:id', async ({ request, params }) => {
+    await delay(300);
+    const index = EXAM_ENTRIES.findIndex((exam) => exam.id === params.id);
+    if (index === -1) return errorResponse(404, 'NOT_FOUND', 'Unknown exam');
+
+    const body = (await request.json()) as Partial<ExamEntry>;
+    EXAM_ENTRIES[index] = { ...EXAM_ENTRIES[index], ...body, id: EXAM_ENTRIES[index].id };
+    return HttpResponse.json({ data: EXAM_ENTRIES[index] });
+  }),
+
+  http.delete('/api/exams/:id', async ({ params }) => {
+    await delay(300);
+    const index = EXAM_ENTRIES.findIndex((exam) => exam.id === params.id);
+    if (index === -1) return errorResponse(404, 'NOT_FOUND', 'Unknown exam');
+    EXAM_ENTRIES.splice(index, 1);
+    return HttpResponse.json({ data: { ok: true } });
+  }),
+
   http.get('/api/employees', async ({ request }) => {
     const url = new URL(request.url);
     const search = (url.searchParams.get('search') ?? '').trim().toLowerCase();

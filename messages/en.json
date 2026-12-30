@@ -929,7 +929,14 @@
       "periodLabel": "Choose or type the period",
       "teacherLabel": "Choose or type the teacher",
       "confirm": "Confirm",
-      "saving": "Saving..."
+      "saving": "Saving...",
+      "editTitle": "Edit the lesson",
+      "saveEdit": "Save changes",
+      "delete": "Delete",
+      "deleteTitle": "Delete the lesson",
+      "deleteBody": "The lesson will be removed from the timetable.",
+      "deleteConfirm": "Delete",
+      "cancel": "Cancel"
     },
     "dayPeriods": {
       "title": "Today's lessons :",
@@ -957,7 +964,9 @@
       "saveFailed": "Could not save the lesson, try again"
     },
     "messages": {
-      "created": "The lesson was added to the timetable"
+      "created": "The lesson was added to the timetable",
+      "updated": "Changes saved",
+      "deleted": "Lesson deleted"
     }
   },
   "Exams": {
@@ -981,7 +990,14 @@
       "to": "To",
       "invigilatorLabel": "Choose or type the invigilator",
       "confirm": "Confirm",
-      "saving": "Saving..."
+      "saving": "Saving...",
+      "editTitle": "Edit the exam",
+      "saveEdit": "Save changes",
+      "delete": "Delete",
+      "deleteTitle": "Delete the exam",
+      "deleteBody": "The exam will be removed from the timetable.",
+      "deleteConfirm": "Delete",
+      "cancel": "Cancel"
     },
     "dayExams": {
       "title": "Today's exams :",
@@ -1013,7 +1029,9 @@
     },
     "messages": {
       "examCreated": "The exam was added to the schedule",
-      "revisionCreated": "The revision was added to the schedule"
+      "revisionCreated": "The revision was added to the schedule",
+      "updated": "Changes saved",
+      "deleted": "Exam deleted"
     }
   },
   "Settings": {

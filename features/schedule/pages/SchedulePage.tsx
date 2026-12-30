@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
 import { Button } from '@/components/ui/Button';
+import { ConfirmDialog } from '@/components/shared/ConfirmDialog';
 import { MonthCalendar } from '@/components/shared/MonthCalendar';
 import { ScheduleGrid } from '@/components/shared/ScheduleGrid';
 import { useAuthHydrated } from '@/hooks/useAuthHydrated';
@@ -14,9 +15,9 @@ import { useAuthStore } from '@/store/authStore';
 import { DayPeriods } from '../components/DayPeriods';
 import { ScheduleFilters } from '../components/ScheduleFilters';
 import type { FormStatus, LessonDraft, LessonDraftField } from '../components/ScheduleFilters';
-import { useCreateLesson, useSchedule } from '../hooks/useSchedule';
+import { useCreateLesson, useDeleteLesson, useSchedule, useUpdateLesson } from '../hooks/useSchedule';
 import { SCHEDULE_DAYS, dateForDayKey, dateKey as dateKeyOf, dayKeyForDate } from '../types';
-import type { DayLesson, ScheduleDayKey } from '../types';
+import type { DayLesson, ScheduleDayKey, ScheduleLesson } from '../types';
 
 const EMPTY_DRAFT: LessonDraft = {
   stage: '',
@@ -38,11 +39,15 @@ export function SchedulePage() {
   const hydrated = useAuthHydrated();
   const schedule = useSchedule();
   const createLesson = useCreateLesson();
+  const updateLesson = useUpdateLesson();
+  const deleteLesson = useDeleteLesson();
   const [draft, setDraft] = useState<LessonDraft>(EMPTY_DRAFT);
   const [errors, setErrors] = useState<Partial<Record<LessonDraftField, string>>>({});
   const [status, setStatus] = useState<FormStatus>(null);
   const [selectedDate, setSelectedDate] = useState(() => new Date());
   const [slot, setSlot] = useState<{ day: ScheduleDayKey; periodId: string } | null>(null);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [deleteOpen, setDeleteOpen] = useState(false);
 
   useEffect(() => {
     if (hydrated && !isAuthenticated) router.replace('/login');
@@ -84,6 +89,7 @@ export function SchedulePage() {
     : [];
 
   const cells = data.lessons.map((lesson) => ({
+    id: lesson.id,
     columnId: lesson.periodId,
     rowId: lesson.day,
     label: lesson.subject,
@@ -100,6 +106,25 @@ export function SchedulePage() {
     if (!values.period.trim()) next.period = t('errors.required');
     if (!values.teacher.trim()) next.teacher = t('errors.required');
     return next;
+  }
+
+  /** Opens a stored lesson in the block, whatever picked it. */
+  function openLesson(lesson: ScheduleLesson) {
+    const period = data.periods.find((candidate) => candidate.id === lesson.periodId);
+    const stage = draft.stage || data.filters.stages[0] || '';
+    const grades = data.filters.gradesByStage[stage] ?? data.filters.grades;
+    setEditingId(lesson.id);
+    setSlot({ day: lesson.day, periodId: lesson.periodId });
+    setSelectedDate(dateForDayKey(lesson.day));
+    setDraft({
+      stage,
+      grade: draft.grade || grades[0] || '',
+      className: lesson.className,
+      subject: lesson.subject,
+      period: period ? (data.filters.periods[data.periods.indexOf(period)] ?? '') : '',
+      teacher: lesson.teacher,
+    });
+    setStatus(null);
   }
 
   function handleBlur(field: LessonDraftField) {
@@ -119,15 +144,32 @@ export function SchedulePage() {
 
     const period =
       data.periods.find((candidate) => candidate.id === slot?.periodId) ?? data.periods[0];
+    const payload = {
+      className: draft.className,
+      subject: draft.subject,
+      period: draft.period,
+      teacher: draft.teacher,
+      day: slot?.day ?? selectedDay ?? 'saturday',
+      periodId: period.id,
+    };
+
+    if (editingId) {
+      updateLesson.mutate(
+        { id: editingId, input: payload },
+        {
+          onSuccess: () => {
+            setEditingId(null);
+            setSlot(null);
+            setStatus({ type: 'success', message: t('messages.updated') });
+          },
+          onError: () => setStatus({ type: 'error', message: t('errors.saveFailed') }),
+        }
+      );
+      return;
+    }
+
     createLesson.mutate(
-      {
-        className: draft.className,
-        subject: draft.subject,
-        period: draft.period,
-        teacher: draft.teacher,
-        day: slot?.day ?? selectedDay ?? 'saturday',
-        periodId: period.id,
-      },
+      payload,
       {
         onSuccess: () => {
           setDraft(EMPTY_DRAFT);
@@ -154,9 +196,25 @@ export function SchedulePage() {
             dayColumnLabel={t('grid.day')}
             selectedRowId={selectedDay}
             selectedCell={slot ? { rowId: slot.day, columnId: slot.periodId } : null}
+            onSelectEntry={(cell) => {
+              const lesson = data.lessons.find((candidate) => candidate.id === cell.id);
+              if (lesson) openLesson(lesson);
+            }}
             onSelectCell={(rowId, columnId) => {
               const day = rowId as ScheduleDayKey;
               const period = data.periods.find((candidate) => candidate.id === columnId);
+
+              // A slot holds one lesson: picking a taken slot opens that lesson
+              // instead of starting a second one on top of it.
+              const taken = data.lessons.find(
+                (lesson) => lesson.day === day && lesson.periodId === columnId
+              );
+              if (taken) {
+                openLesson(taken);
+                return;
+              }
+
+              setEditingId(null);
               setSelectedDate(dateForDayKey(day));
               if (!period) {
                 setSlot(null);
@@ -193,7 +251,9 @@ export function SchedulePage() {
           />
 
           <ScheduleFilters
-            title={t('calendar.addLesson')}
+            title={editingId ? t('filters.editTitle') : t('calendar.addLesson')}
+            isEditing={Boolean(editingId)}
+            onDelete={editingId ? () => setDeleteOpen(true) : undefined}
             filters={data.filters}
             value={draft}
             errors={errors}
@@ -217,6 +277,32 @@ export function SchedulePage() {
           />
         </div>
       </div>
+
+      {deleteOpen && editingId ? (
+        <ConfirmDialog
+          title={t('filters.deleteTitle')}
+          description={t('filters.deleteBody')}
+          confirmLabel={t('filters.deleteConfirm')}
+          cancelLabel={t('filters.cancel')}
+          tone="danger"
+          isPending={deleteLesson.isPending}
+          onCancel={() => setDeleteOpen(false)}
+          onConfirm={() => {
+            deleteLesson.mutate(editingId, {
+              onSuccess: () => {
+                setDeleteOpen(false);
+                setEditingId(null);
+                setSlot(null);
+                setStatus({ type: 'success', message: t('messages.deleted') });
+              },
+              onError: () => {
+                setDeleteOpen(false);
+                setStatus({ type: 'error', message: t('errors.saveFailed') });
+              },
+            });
+          }}
+        />
+      ) : null}
     </div>
   );
 }

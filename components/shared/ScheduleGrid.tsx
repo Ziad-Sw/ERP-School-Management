@@ -13,6 +13,8 @@ export type ScheduleGridRow = {
 };
 
 export type ScheduleGridCell = {
+  /** Set when the entry stands for a stored record that can be edited. */
+  id?: string;
   columnId: string;
   rowId: string;
   label?: string;
@@ -38,6 +40,7 @@ export function ScheduleGrid({
   selectedRowId,
   selectedCell,
   onSelectCell,
+  onSelectEntry,
 }: {
   columns: ScheduleGridColumn[];
   rows: ScheduleGridRow[];
@@ -53,6 +56,8 @@ export function ScheduleGrid({
   selectedCell?: { rowId: string; columnId: string } | null;
   /** Makes every cell a slot the page can pick a day and a period from. */
   onSelectCell?: (rowId: string, columnId: string) => void;
+  /** Opens an existing entry for editing, instead of picking its slot. */
+  onSelectEntry?: (cell: ScheduleGridCell) => void;
 }) {
   const cellsFor = (columnId: string, rowId: string) =>
     cells.filter((cell) => cell.columnId === columnId && cell.rowId === rowId);
@@ -121,10 +126,32 @@ export function ScheduleGrid({
                         {entries.map((entry, entryIndex) => (
                           <div
                             key={`${entry.label}-${entryIndex}`}
+                            role={onSelectEntry && entry.id ? 'button' : undefined}
+                            tabIndex={onSelectEntry && entry.id ? 0 : undefined}
+                            onClick={
+                              onSelectEntry && entry.id
+                                ? (event) => {
+                                    event.stopPropagation();
+                                    onSelectEntry(entry);
+                                  }
+                                : undefined
+                            }
+                            onKeyDown={
+                              onSelectEntry && entry.id
+                                ? (event) => {
+                                    if (event.key === 'Enter' || event.key === ' ') {
+                                      event.preventDefault();
+                                      event.stopPropagation();
+                                      onSelectEntry(entry);
+                                    }
+                                  }
+                                : undefined
+                            }
                             className={cn(
                               'rounded-md px-1.5 py-1',
                               entry.tone === 'exam' && 'bg-alpha-brand-16',
-                              entry.tone === 'revision' && 'bg-otp-error-fill'
+                              entry.tone === 'revision' && 'bg-otp-error-fill',
+                              onSelectEntry && entry.id && 'cursor-pointer hover:brightness-95'
                             )}
                           >
                             <span className="block text-sm text-text-color">{entry.label}</span>

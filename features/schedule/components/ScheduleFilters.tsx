@@ -28,6 +28,7 @@ function FieldError({ children }: { children: ReactNode }) {
 /** The اضف حصة block: two selects, four combo fields and the confirm button. */
 export function ScheduleFilters({
   title,
+  isEditing = false,
   filters,
   value,
   errors,
@@ -35,10 +36,13 @@ export function ScheduleFilters({
   onChange,
   onBlur,
   onConfirm,
+  onDelete,
   disabled,
 }: {
   /** The block's heading, which the calendar used to carry at its foot. */
   title?: string;
+  /** True while an existing entry is open, which turns the confirm into a save. */
+  isEditing?: boolean;
   filters: ScheduleFiltersData;
   value: LessonDraft;
   errors: Partial<Record<LessonDraftField, string>>;
@@ -46,6 +50,8 @@ export function ScheduleFilters({
   onChange: (field: LessonDraftField, next: string) => void;
   onBlur: (field: LessonDraftField) => void;
   onConfirm: () => void;
+  /** Present while an existing lesson is open for editing. */
+  onDelete?: () => void;
   disabled?: boolean;
 }) {
   const t = useTranslations('Schedule.filters');
@@ -161,8 +167,18 @@ export function ScheduleFilters({
         className="mt-4 flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-secondary-500 text-sm font-bold text-text-color-a-button transition-colors hover:bg-secondary-600 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {disabled ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : null}
-        {disabled ? t('saving') : t('confirm')}
+        {disabled ? t('saving') : isEditing ? t('saveEdit') : t('confirm')}
       </button>
+
+      {onDelete ? (
+        <button
+          type="button"
+          onClick={onDelete}
+          className="mt-2 flex h-10 w-full cursor-pointer items-center justify-center rounded-md border border-error-500 text-sm font-bold text-error-500 transition-colors hover:bg-otp-error-fill"
+        >
+          {t('delete')}
+        </button>
+      ) : null}
     </section>
   );
 }

@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 import { MonthCalendar } from '@/components/shared/MonthCalendar';
 import { ScheduleGrid } from '@/components/shared/ScheduleGrid';
 import { Button } from '@/components/ui/Button';
+import { ConfirmDialog } from '@/components/shared/ConfirmDialog';
 import { SCHEDULE_DAYS, dateForDayKey, dateKey, dayKeyForDate } from '@/features/schedule/types';
 import type { ScheduleDayKey } from '@/features/schedule/types';
 import { useAuthHydrated } from '@/hooks/useAuthHydrated';
@@ -15,8 +16,9 @@ import { useAuthStore } from '@/store/authStore';
 
 import { ExamFilters } from '../components/ExamFilters';
 import type { ExamDraft, ExamDraftField, FormStatus } from '../components/ExamFilters';
+import type { ExamEntry } from '../types';
 import { ExamList } from '../components/ExamList';
-import { useCreateExam, useExams } from '../hooks/useExams';
+import { useCreateExam, useDeleteExam, useExams, useUpdateExam } from '../hooks/useExams';
 
 const EMPTY_DRAFT: ExamDraft = {
   kind: 'exam',
@@ -41,11 +43,15 @@ export function ExamsPage() {
   const hydrated = useAuthHydrated();
   const exams = useExams();
   const createExam = useCreateExam();
+  const updateExam = useUpdateExam();
+  const deleteExam = useDeleteExam();
   const [draft, setDraft] = useState<ExamDraft>(EMPTY_DRAFT);
   const [errors, setErrors] = useState<Partial<Record<ExamDraftField, string>>>({});
   const [status, setStatus] = useState<FormStatus>(null);
   const [selectedDate, setSelectedDate] = useState(() => new Date());
   const [slot, setSlot] = useState<{ day: ScheduleDayKey; periodId: string } | null>(null);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [deleteOpen, setDeleteOpen] = useState(false);
 
   useEffect(() => {
     if (hydrated && !isAuthenticated) router.replace('/login');
@@ -85,6 +91,7 @@ export function ExamsPage() {
     : [];
 
   const cells = data.exams.map((exam) => ({
+    id: exam.id,
     columnId: exam.periodId,
     rowId: exam.day,
     label: exam.subject,
@@ -109,6 +116,26 @@ export function ExamsPage() {
     return next;
   }
 
+  /** Opens a stored exam in the block, whatever picked it. */
+  function openExam(exam: ExamEntry) {
+    const stage = draft.stage || data.filters.stages[0] || '';
+    const grades = data.filters.gradesByStage[stage] ?? data.filters.grades;
+    setEditingId(exam.id);
+    setSlot({ day: exam.day, periodId: exam.periodId });
+    setSelectedDate(dateForDayKey(exam.day));
+    setDraft({
+      kind: exam.kind,
+      stage,
+      grade: draft.grade || grades[0] || '',
+      className: exam.className,
+      subject: exam.subject,
+      invigilator: exam.invigilator,
+      startsAt: exam.startsAt,
+      endsAt: exam.endsAt,
+    });
+    setStatus(null);
+  }
+
   function handleBlur(field: ExamDraftField) {
     const fieldErrors = validate(draft);
     setErrors((current) => ({ ...current, [field]: fieldErrors[field] }));
@@ -126,17 +153,34 @@ export function ExamsPage() {
 
     const period =
       data.periods.find((candidate) => candidate.id === slot?.periodId) ?? data.periods[0];
+    const payload = {
+      kind: draft.kind,
+      className: draft.className,
+      subject: draft.subject,
+      invigilator: draft.invigilator,
+      day: slot?.day ?? selectedDay ?? 'saturday',
+      periodId: period.id,
+      startsAt: draft.startsAt,
+      endsAt: draft.endsAt,
+    };
+
+    if (editingId) {
+      updateExam.mutate(
+        { id: editingId, input: payload },
+        {
+          onSuccess: () => {
+            setEditingId(null);
+            setSlot(null);
+            setStatus({ type: 'success', message: t('messages.updated') });
+          },
+          onError: () => setStatus({ type: 'error', message: t('errors.saveFailed') }),
+        }
+      );
+      return;
+    }
+
     createExam.mutate(
-      {
-        kind: draft.kind,
-        className: draft.className,
-        subject: draft.subject,
-        invigilator: draft.invigilator,
-        day: slot?.day ?? selectedDay ?? 'saturday',
-        periodId: period.id,
-        startsAt: draft.startsAt,
-        endsAt: draft.endsAt,
-      },
+      payload,
       {
         onSuccess: () => {
           setDraft({ ...EMPTY_DRAFT, kind: draft.kind });
@@ -166,8 +210,13 @@ export function ExamsPage() {
             dayColumnLabel={t('grid.day')}
             selectedRowId={selectedDay}
             selectedCell={slot ? { rowId: slot.day, columnId: slot.periodId } : null}
+            onSelectEntry={(cell) => {
+              const exam = data.exams.find((candidate) => candidate.id === cell.id);
+              if (exam) openExam(exam);
+            }}
             onSelectCell={(rowId, columnId) => {
               const day = rowId as ScheduleDayKey;
+              setEditingId(null);
               const period = data.periods.find((candidate) => candidate.id === columnId);
               setSelectedDate(dateForDayKey(day));
               setSlot(period ? { day, periodId: period.id } : null);
@@ -230,7 +279,9 @@ export function ExamsPage() {
           </div>
 
           <ExamFilters
-            title={t('calendar.addExam')}
+            title={editingId ? t('filters.editTitle') : t('calendar.addExam')}
+            isEditing={Boolean(editingId)}
+            onDelete={editingId ? () => setDeleteOpen(true) : undefined}
             filters={data.filters}
             value={draft}
             errors={errors}
@@ -254,6 +305,32 @@ export function ExamsPage() {
           />
         </div>
       </div>
+
+      {deleteOpen && editingId ? (
+        <ConfirmDialog
+          title={t('filters.deleteTitle')}
+          description={t('filters.deleteBody')}
+          confirmLabel={t('filters.deleteConfirm')}
+          cancelLabel={t('filters.cancel')}
+          tone="danger"
+          isPending={deleteExam.isPending}
+          onCancel={() => setDeleteOpen(false)}
+          onConfirm={() => {
+            deleteExam.mutate(editingId, {
+              onSuccess: () => {
+                setDeleteOpen(false);
+                setEditingId(null);
+                setSlot(null);
+                setStatus({ type: 'success', message: t('messages.deleted') });
+              },
+              onError: () => {
+                setDeleteOpen(false);
+                setStatus({ type: 'error', message: t('errors.saveFailed') });
+              },
+            });
+          }}
+        />
+      ) : null}
     </div>
   );
 }

@@ -929,7 +929,14 @@
       "periodLabel": "اختر او اكتب الحصة",
       "teacherLabel": "اختر او اكتب المدرس",
       "confirm": "تأكيد",
-      "saving": "جارٍ الحفظ..."
+      "saving": "جارٍ الحفظ...",
+      "editTitle": "تعديل الحصة",
+      "saveEdit": "حفظ التعديل",
+      "delete": "حذف",
+      "deleteTitle": "حذف الحصة",
+      "deleteBody": "سيتم حذف الحصة من الجدول.",
+      "deleteConfirm": "حذف",
+      "cancel": "إلغاء"
     },
     "dayPeriods": {
       "title": "حصص اليوم :",
@@ -957,7 +964,9 @@
       "saveFailed": "تعذر حفظ الحصة، حاول مرة أخرى"
     },
     "messages": {
-      "created": "تمت إضافة الحصة إلى الجدول"
+      "created": "تمت إضافة الحصة إلى الجدول",
+      "updated": "تم حفظ التعديل",
+      "deleted": "تم حذف الحصة"
     }
   },
   "Exams": {
@@ -981,7 +990,14 @@
       "to": "الى",
       "invigilatorLabel": "اختر او اكتب المراقب",
       "confirm": "تأكيد",
-      "saving": "جارٍ الحفظ..."
+      "saving": "جارٍ الحفظ...",
+      "editTitle": "تعديل الامتحان",
+      "saveEdit": "حفظ التعديل",
+      "delete": "حذف",
+      "deleteTitle": "حذف الامتحان",
+      "deleteBody": "سيتم حذف الامتحان من الجدول.",
+      "deleteConfirm": "حذف",
+      "cancel": "إلغاء"
     },
     "dayExams": {
       "title": "امتحانات اليوم :",
@@ -1013,7 +1029,9 @@
     },
     "messages": {
       "examCreated": "تمت إضافة الامتحان إلى الجدول",
-      "revisionCreated": "تمت إضافة المراجعة إلى الجدول"
+      "revisionCreated": "تمت إضافة المراجعة إلى الجدول",
+      "updated": "تم حفظ التعديل",
+      "deleted": "تم حذف الامتحان"
     }
   },
   "Settings": {
