@@ -260,6 +260,18 @@ export function SchedulePage() {
             errors={errors}
             status={status}
             onChange={(field, next) => {
+              // The period field and the picked cell are one value: moving the field
+              // moves the slot, so the lesson can only land where the panel says.
+              if (field === 'period') {
+                const index = data.filters.periods.indexOf(next);
+                const period = data.periods[index];
+                if (period) {
+                  setSlot((current) => ({
+                    day: current?.day ?? selectedDay ?? 'saturday',
+                    periodId: period.id,
+                  }));
+                }
+              }
               setDraft((current) => {
                 if (field !== 'stage') return { ...current, [field]: next };
                 const offered = data.filters.gradesByStage[next] ?? data.filters.grades;

@@ -341,6 +341,37 @@ const SCHEDULE_FILTERS = {
   teachers: ['محمد علي', 'سامي عبد الرحمن', 'مدحت علي', 'هالة منصور', 'رانيا شوقي'],
 };
 
+/**
+ * The timetable and the exams board are stored in the browser, not only in this
+ * module: a locale switch or a reload must not take back what he just added.
+ */
+const BOARD_STORE_KEY = 'erp-board-store-v1';
+
+function readBoardStore() {
+  if (typeof window === 'undefined') return;
+
+  try {
+    const raw = window.localStorage.getItem(BOARD_STORE_KEY);
+    if (!raw) return;
+    const stored = JSON.parse(raw) as { lessons?: ScheduleLesson[]; exams?: ExamEntry[] };
+    if (stored.lessons) SCHEDULE_LESSONS.splice(0, SCHEDULE_LESSONS.length, ...stored.lessons);
+    if (stored.exams) EXAM_ENTRIES.splice(0, EXAM_ENTRIES.length, ...stored.exams);
+  } catch {
+    window.localStorage.removeItem(BOARD_STORE_KEY);
+  }
+}
+
+function writeBoardStore() {
+  if (typeof window === 'undefined') return;
+
+  window.localStorage.setItem(
+    BOARD_STORE_KEY,
+    JSON.stringify({ lessons: SCHEDULE_LESSONS, exams: EXAM_ENTRIES })
+  );
+}
+
+readBoardStore();
+
 const SCHEDULE_DAYS: ScheduleDayKey[] = [
   'saturday',
   'sunday',
@@ -1037,6 +1068,7 @@ export const handlers = [
       className: body.className!.trim(),
     };
     SCHEDULE_LESSONS.push(lesson);
+    writeBoardStore();
 
     return HttpResponse.json({ data: lesson }, { status: 201 });
   }),
@@ -1048,6 +1080,7 @@ export const handlers = [
 
     const body = (await request.json()) as Partial<ScheduleLesson>;
     SCHEDULE_LESSONS[index] = { ...SCHEDULE_LESSONS[index], ...body, id: SCHEDULE_LESSONS[index].id };
+    writeBoardStore();
     return HttpResponse.json({ data: SCHEDULE_LESSONS[index] });
   }),
 
@@ -1056,6 +1089,7 @@ export const handlers = [
     const index = SCHEDULE_LESSONS.findIndex((lesson) => lesson.id === params.id);
     if (index === -1) return errorResponse(404, 'NOT_FOUND', 'Unknown lesson');
     SCHEDULE_LESSONS.splice(index, 1);
+    writeBoardStore();
     return HttpResponse.json({ data: { ok: true } });
   }),
 
@@ -1066,6 +1100,7 @@ export const handlers = [
 
     const body = (await request.json()) as Partial<ExamEntry>;
     EXAM_ENTRIES[index] = { ...EXAM_ENTRIES[index], ...body, id: EXAM_ENTRIES[index].id };
+    writeBoardStore();
     return HttpResponse.json({ data: EXAM_ENTRIES[index] });
   }),
 
@@ -1074,6 +1109,7 @@ export const handlers = [
     const index = EXAM_ENTRIES.findIndex((exam) => exam.id === params.id);
     if (index === -1) return errorResponse(404, 'NOT_FOUND', 'Unknown exam');
     EXAM_ENTRIES.splice(index, 1);
+    writeBoardStore();
     return HttpResponse.json({ data: { ok: true } });
   }),
 
@@ -1298,6 +1334,7 @@ export const handlers = [
       endsAt: body.endsAt!.trim(),
     };
     EXAM_ENTRIES.push(exam);
+    writeBoardStore();
 
     return HttpResponse.json({ data: exam }, { status: 201 });
   }),
