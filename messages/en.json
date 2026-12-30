@@ -552,5 +552,119 @@
         "empty": "Write the notice first"
       }
     }
+  },
+  "Teachers": {
+    "genders": {
+      "male": "Male",
+      "female": "Female"
+    },
+    "cards": {
+      "personal": "Personal data :",
+      "job": "Job data :",
+      "academic": "Academic data :"
+    },
+    "fields": {
+      "fullName": "Teacher name",
+      "birthDate": "Date of birth",
+      "gender": "Gender",
+      "subject": "Subject",
+      "nationalId": "National id",
+      "teacherCode": "Teacher code (ID)",
+      "nationality": "Nationality",
+      "religion": "Religion",
+      "bloodType": "Blood type",
+      "password": "Password",
+      "email": "Email",
+      "phone": "Phone",
+      "hireDate": "Hire date",
+      "academicRank": "Academic rank",
+      "monthlyLeaves": "Monthly leaves",
+      "extraHour": "Extra hour",
+      "classes": "Classes in charge",
+      "baseDay": "Base day",
+      "salary": "Salary",
+      "bonus": "Earned bonus",
+      "workHours": "Work hours",
+      "deduction": "Deduction",
+      "contractEndDate": "Contract end date",
+      "qualification": "Qualification",
+      "university": "University",
+      "languages": "Additional languages",
+      "gpa": "GPA",
+      "certificates": "Certificates",
+      "experienceYears": "Years of experience",
+      "certificatesFile": "Professional certificates",
+      "qualificationFile": "Qualification file"
+    },
+    "list": {
+      "title": "Teachers list",
+      "addTeacher": "Add teacher",
+      "add": "Add",
+      "import": "Import",
+      "searchPlaceholder": "Search a teacher",
+      "columns": {
+        "name": "Name",
+        "teacherCode": "Teacher ID",
+        "subjects": "Subjects",
+        "specialization": "Specialization",
+        "email": "Email",
+        "gender": "Gender",
+        "actions": "Actions"
+      },
+      "actions": {
+        "edit": "Edit",
+        "view": "View"
+      },
+      "empty": "No teachers",
+      "loading": "Loading...",
+      "rowsPerPage": "Rows per page",
+      "page": "Page",
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "profile": {
+      "title": "Teacher data",
+      "loading": "Loading the teacher...",
+      "notFound": "No teacher with this id",
+      "edit": "Edit",
+      "actions": {
+        "notify": "Send a notice to the teacher",
+        "edit": "Edit teacher data",
+        "import": "Import",
+        "add": "Add"
+      }
+    },
+    "edit": {
+      "title": "Edit teacher data",
+      "loading": "Loading the teacher...",
+      "notFound": "No teacher with this id",
+      "confirm": "Confirm",
+      "cancel": "Cancel",
+      "saved": "Saved",
+      "errors": {
+        "required": "This field is required",
+        "saveFailed": "Could not save, try again"
+      }
+    },
+    "add": {
+      "title": "Add a new teacher:",
+      "close": "Close",
+      "confirm": "Confirm",
+      "cancel": "Cancel",
+      "saved": "Saved",
+      "errors": {
+        "required": "This field is required",
+        "saveFailed": "Could not save, try again"
+      }
+    },
+    "notice": {
+      "title": "Send a notice",
+      "close": "Close",
+      "placeholder": "Write the notice",
+      "send": "Send",
+      "cancel": "Cancel",
+      "empty": "Write the notice first",
+      "failed": "Could not send the notice, try again"
+    }
   }
 }

@@ -1,0 +1,73 @@
+'use client';
+
+import type { ReactNode } from 'react';
+
+const BOX_CLASS =
+  'flex items-center gap-2 rounded-md border border-form-box-border bg-input-field-fill px-4 py-2.5';
+
+const CONTROL_CLASS =
+  'ms-auto h-8 min-w-0 flex-1 bg-transparent text-start text-sm text-gray focus:outline-none';
+
+export interface TeacherFormFieldProps {
+  icon: ReactNode;
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  /** Renders a select instead of a text input. */
+  options?: { value: string; label: string }[];
+  /** The box holds an uploaded file's name rather than typed text. */
+  file?: boolean;
+  type?: 'text' | 'email' | 'tel' | 'password';
+}
+
+/** One editable label/value box, measured from frame تعديل بيانات المدرس. */
+export function TeacherFormField({
+  icon,
+  label,
+  value,
+  onChange,
+  options,
+  file = false,
+  type = 'text',
+}: TeacherFormFieldProps) {
+  const labelNode = (
+    <>
+      <span className="text-brand-500">{icon}</span>
+      <span className="shrink-0 text-sm font-bold text-text-color">{label}</span>
+    </>
+  );
+
+  if (options) {
+    return (
+      <label className={BOX_CLASS}>
+        {labelNode}
+        <select
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          aria-label={label}
+          className={CONTROL_CLASS}
+        >
+          {options.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+      </label>
+    );
+  }
+
+  return (
+    <label className={BOX_CLASS}>
+      {labelNode}
+      <input
+        type={type}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        aria-label={label}
+        readOnly={file}
+        className={CONTROL_CLASS}
+      />
+    </label>
+  );
+}

@@ -9,6 +9,12 @@ import type {
   UpdateEnrollmentInput,
   UpdateStudentInput,
 } from '@/features/students/types';
+import type {
+  CreateTeacherPayload,
+  TeacherListItem,
+  TeacherProfile,
+  UpdateTeacherInput,
+} from '@/features/teachers/types';
 
 const MOCK_USERS = [
   {
@@ -52,6 +58,72 @@ const STUDENT_STAGES: Record<string, string> = {
   preparatory: 'إعدادي',
   secondary: 'ثانوي',
 };
+
+const TEACHER_ROWS: TeacherListItem[] = [
+  { id: 'tc-1', name: 'أحمد محمد', teacherCode: '703703', subjects: 'JSS 2', specialization: 'Chemistry', email: 'michele.hernandez@example.com', gender: 'male' },
+  { id: 'tc-2', name: 'أحمد محمد', teacherCode: '566558', subjects: 'JSS 3', specialization: 'French', email: 'destinee.butler@example.com', gender: 'male' },
+  { id: 'tc-3', name: 'أحمد محمد', teacherCode: '821464', subjects: 'JSS 3', specialization: 'Maths', email: 'kent.lawson@example.com', gender: 'male' },
+  { id: 'tc-4', name: 'أحمد محمد', teacherCode: '666297', subjects: 'JSS 3', specialization: 'English', email: 'kathar.robert@example.com', gender: 'male' },
+  { id: 'tc-5', name: 'أحمد محمد', teacherCode: '547527', subjects: 'JSS 3', specialization: 'Social studies', email: 'felicia.edelman@example.com', gender: 'male' },
+  { id: 'tc-6', name: 'أحمد محمد', teacherCode: '669982', subjects: 'JSS 3', specialization: 'Geography', email: 'kim.jennings@example.com', gender: 'male' },
+  { id: 'tc-7', name: 'أحمد محمد', teacherCode: '125845', subjects: 'JSS 1', specialization: 'Home economics', email: 'ahmed.ali@example.com', gender: 'male' },
+  { id: 'tc-8', name: 'أحمد محمد', teacherCode: '956862', subjects: 'JSS 3', specialization: 'Physic', email: 'dexter.hart@example.com', gender: 'male' },
+  { id: 'tc-9', name: 'أحمد محمد', teacherCode: '265857', subjects: 'JSS 4', specialization: 'Accounting', email: 'deanna.cortez@example.com', gender: 'male' },
+  { id: 'tc-10', name: 'أحمد محمد', teacherCode: '265128', subjects: 'JSS 4', specialization: 'Physic', email: 'georgia.young@example.com', gender: 'male' },
+  { id: 'tc-11', name: 'أحمد محمد', teacherCode: '965828', subjects: 'JSS 5', specialization: 'English', email: 'jackson.graham@example.com', gender: 'male' },
+];
+
+/** The values the artboards show, so every teacher page reads the same. */
+const TEACHER_PROFILES: Record<string, TeacherProfile> = {};
+
+function buildTeacherProfile(row: TeacherListItem): TeacherProfile {
+  const cached = TEACHER_PROFILES[row.id];
+  if (cached) return cached;
+
+  const profile: TeacherProfile = {
+    id: row.id,
+    personal: {
+      fullName: row.name,
+      birthDate: '16/5/1995',
+      gender: row.gender,
+      subject: 'عربي',
+      nationalId: '5583256342020',
+      teacherCode: '33087623252',
+      nationality: 'مصري',
+      religion: 'مسلم',
+      bloodType: 'O+',
+      password: '12345678',
+      email: 'ahmed@gmail.com',
+      phone: '01225363863',
+    },
+    job: {
+      hireDate: '8/6/2015',
+      academicRank: 'عضو هيئة تدريس',
+      monthlyLeaves: '8',
+      extraHour: '50',
+      classes: '5',
+      baseDay: '500',
+      salary: '5500',
+      bonus: '5',
+      workHours: '8',
+      deduction: '200',
+      contractEndDate: '9/6/2026',
+    },
+    academic: {
+      qualification: 'بكالوريوس تربية علوم',
+      university: 'عين شمس',
+      languages: 'لغة انجليزية',
+      gpa: 'A+',
+      certificates: '3',
+      experienceYears: '5',
+      certificatesFile: 'uploaded file',
+      qualificationFile: 'uploaded file',
+    },
+  };
+
+  TEACHER_PROFILES[row.id] = profile;
+  return profile;
+}
 
 
 const notifications = [
@@ -603,5 +675,104 @@ export const handlers = [
       return errorResponse(400, 'VALIDATION_ERROR', 'A file is required');
     }
     return HttpResponse.json({ data: { imported: 12 } });
+  }),
+
+  http.get('/api/teachers', async ({ request }) => {
+    await delay(400);
+    const url = new URL(request.url);
+    const search = (url.searchParams.get('search') ?? '').trim().toLowerCase();
+    const page = Number(url.searchParams.get('page') ?? '1');
+    const pageSize = Number(url.searchParams.get('pageSize') ?? '100');
+
+    let rows = TEACHER_ROWS;
+    if (search) {
+      rows = rows.filter(
+        (row) =>
+          row.name.toLowerCase().includes(search) ||
+          row.teacherCode.includes(search) ||
+          row.email.toLowerCase().includes(search)
+      );
+    }
+
+    const total = rows.length;
+    const totalPages = Math.max(1, Math.ceil(total / pageSize));
+    const start = (page - 1) * pageSize;
+
+    return HttpResponse.json({
+      data: {
+        items: rows.slice(start, start + pageSize),
+        total,
+        page,
+        pageSize,
+        totalPages,
+      },
+    });
+  }),
+
+  http.get('/api/teachers/:id', async ({ params }) => {
+    await delay(300);
+    const row = TEACHER_ROWS.find((item) => item.id === params.id);
+    if (!row) return HttpResponse.json({ message: 'Not found' }, { status: 404 });
+
+    return HttpResponse.json({ data: buildTeacherProfile(row) });
+  }),
+
+  http.post('/api/teachers', async ({ request }) => {
+    await delay(400);
+    const payload = (await request.json()) as CreateTeacherPayload;
+    if (!payload.personal?.fullName?.trim()) {
+      return errorResponse(400, 'VALIDATION_ERROR', 'A teacher name is required');
+    }
+
+    const row: TeacherListItem = {
+      id: `tc-${TEACHER_ROWS.length + 1}`,
+      name: payload.personal.fullName.trim(),
+      teacherCode: payload.personal.teacherCode,
+      subjects: payload.personal.subject,
+      specialization: payload.academic.qualification,
+      email: payload.personal.email,
+      gender: payload.personal.gender,
+    };
+
+    TEACHER_ROWS.unshift(row);
+    TEACHER_PROFILES[row.id] = { id: row.id, ...payload };
+
+    return HttpResponse.json({ data: TEACHER_PROFILES[row.id] }, { status: 201 });
+  }),
+
+  http.patch('/api/teachers/:id', async ({ params, request }) => {
+    await delay(400);
+    const row = TEACHER_ROWS.find((item) => item.id === params.id);
+    if (!row) return HttpResponse.json({ message: 'Not found' }, { status: 404 });
+
+    const input = (await request.json()) as UpdateTeacherInput;
+    const current = buildTeacherProfile(row);
+    const next: TeacherProfile = {
+      ...current,
+      personal: { ...current.personal, ...input.personal },
+      job: { ...current.job, ...input.job },
+      academic: { ...current.academic, ...input.academic },
+    };
+
+    TEACHER_PROFILES[row.id] = next;
+    row.name = next.personal.fullName;
+    row.teacherCode = next.personal.teacherCode;
+    row.email = next.personal.email;
+    row.subjects = next.personal.subject;
+
+    return HttpResponse.json({ data: next });
+  }),
+
+  http.post('/api/teachers/:id/notices', async ({ params, request }) => {
+    await delay(400);
+    const row = TEACHER_ROWS.find((item) => item.id === params.id);
+    if (!row) return HttpResponse.json({ message: 'Not found' }, { status: 404 });
+
+    const payload = (await request.json()) as { message?: string };
+    if (!payload.message?.trim()) {
+      return errorResponse(400, 'VALIDATION_ERROR', 'A message is required');
+    }
+
+    return HttpResponse.json({ data: { ok: true } }, { status: 201 });
   }),
 ];
