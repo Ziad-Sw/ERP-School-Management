@@ -101,7 +101,14 @@ export function EmployeePermissionsPage({ employeeId }: { employeeId: string }) 
           </Button>
         </div>
         {save.isSuccess ? (
-          <p className="mt-3 text-end text-sm text-brand-600">{t('saved')}</p>
+          <p role="status" className="mt-3 text-end text-sm text-brand-600">
+            {t('saved')}
+          </p>
+        ) : null}
+        {save.isError ? (
+          <p role="alert" className="mt-3 text-end text-sm text-error-500">
+            {t('saveFailed')}
+          </p>
         ) : null}
       </div>
     </div>

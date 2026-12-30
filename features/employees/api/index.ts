@@ -159,7 +159,7 @@ export async function updateEmployeePermissions(
 ): Promise<EmployeePermissions> {
   const res = await apiClient<ApiEnvelope<EmployeePermissions>>(`/employees/${id}/permissions`, {
     method: 'PATCH',
-    body: JSON.stringify({ grants }),
+    body: { grants },
   });
   return res.data;
 }

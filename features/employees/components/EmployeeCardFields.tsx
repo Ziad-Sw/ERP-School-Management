@@ -91,11 +91,15 @@ export function EmployeeCardFieldsReadOnly({
 export function EmployeeCardFieldsEditable({
   card,
   values,
+  errors,
   onChange,
+  onBlur,
 }: {
   card: EmployeeCardKey;
   values: EmployeeFormValues;
+  errors?: Partial<Record<keyof EmployeeFormValues, string>>;
   onChange: (field: keyof EmployeeFormValues, value: string) => void;
+  onBlur?: (field: keyof EmployeeFormValues) => void;
 }) {
   const t = useTranslations('Employees');
 
@@ -110,6 +114,8 @@ export function EmployeeCardFieldsEditable({
               label={t(`fields.${field}`)}
               value={values.gender}
               onChange={(value) => onChange(field, value)}
+              onBlur={() => onBlur?.(field)}
+              error={errors?.[field] ?? null}
               options={[
                 { value: 'male', label: t('genders.male') },
                 { value: 'female', label: t('genders.female') },
@@ -127,6 +133,8 @@ export function EmployeeCardFieldsEditable({
             onChange={(value) => onChange(field, value)}
             type={field === 'email' ? 'email' : field === 'phone' ? 'tel' : 'text'}
             file={field === 'certificatesFile' || field === 'qualificationFile'}
+            onBlur={() => onBlur?.(field)}
+            error={errors?.[field] ?? null}
           />
         );
       })}

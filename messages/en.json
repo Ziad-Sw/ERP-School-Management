@@ -564,7 +564,8 @@
       "send": "Send",
       "cancel": "Cancel",
       "empty": "Write the notice title first",
-      "failed": "The notice could not be sent, try again"
+      "failed": "The notice could not be sent, try again",
+      "sent": "The notice was sent"
     }
   },
   "Teachers": {
@@ -662,7 +663,11 @@
       "saved": "Saved",
       "errors": {
         "required": "This field is required",
-        "saveFailed": "Could not save, try again"
+        "saveFailed": "Could not save, try again",
+        "email": "Enter a valid email",
+        "phone": "Enter a valid phone number",
+        "nationalId": "The national ID must be 14 digits",
+        "summary": "Check the required fields before confirming"
       },
       "saveAll": "Save changes",
       "cancelAll": "Cancel",
@@ -680,7 +685,11 @@
       "saved": "Saved",
       "errors": {
         "required": "This field is required",
-        "saveFailed": "Could not save, try again"
+        "saveFailed": "Could not save, try again",
+        "email": "Enter a valid email",
+        "phone": "Enter a valid phone number",
+        "nationalId": "The national ID must be 14 digits",
+        "summary": "Check the required fields before confirming"
       }
     },
     "notice": {
@@ -690,7 +699,8 @@
       "send": "Send",
       "cancel": "Cancel",
       "empty": "Write the notice first",
-      "failed": "Could not send the notice, try again"
+      "failed": "Could not send the notice, try again",
+      "sent": "The notice was sent"
     },
     "noticeAll": {
       "title": "Send a notice to all teachers:",
@@ -806,7 +816,11 @@
       "saved": "Saved",
       "errors": {
         "required": "This field is required",
-        "saveFailed": "Could not save, try again"
+        "saveFailed": "Could not save, try again",
+        "email": "Enter a valid email",
+        "phone": "Enter a valid phone number",
+        "nationalId": "The national ID must be 14 digits",
+        "summary": "Check the required fields before confirming"
       },
       "saveAll": "Save changes",
       "cancelAll": "Cancel",
@@ -824,7 +838,11 @@
       "saved": "Saved",
       "errors": {
         "required": "This field is required",
-        "saveFailed": "Could not save, try again"
+        "saveFailed": "Could not save, try again",
+        "email": "Enter a valid email",
+        "phone": "Enter a valid phone number",
+        "nationalId": "The national ID must be 14 digits",
+        "summary": "Check the required fields before confirming"
       },
       "cards": {
         "personal": "Personal data :",
@@ -839,7 +857,8 @@
       "send": "Send",
       "cancel": "Cancel",
       "empty": "Write the notice first",
-      "failed": "Could not send the notice, try again"
+      "failed": "Could not send the notice, try again",
+      "sent": "The notice was sent"
     },
     "noticeAll": {
       "title": "Send a notice to all employee:",
@@ -869,7 +888,8 @@
         "employeePersonal": "Employee's personal data",
         "classrooms": "Classrooms",
         "examsResults": "Exam dates and results"
-      }
+      },
+      "saveFailed": "Could not save the permissions, try again"
     }
   },
   "Schedule": {

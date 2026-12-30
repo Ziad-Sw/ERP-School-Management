@@ -12,6 +12,8 @@ import { TeacherCardFieldsEditable } from '../components/TeacherCardFields';
 import { TeacherFormCard } from '../components/TeacherFormCard';
 import { useCreateTeacher } from '../hooks/useTeachers';
 import type { TeacherCardKey, TeacherFormValues } from '../types';
+import { validateTeacherCard, validateTeacherField } from '../validation';
+import type { FieldErrors } from '../validation';
 
 const CARDS: TeacherCardKey[] = ['personal', 'job', 'academic'];
 
@@ -63,6 +65,13 @@ export function AddTeacherPage() {
 
   const [values, setValues] = useState<TeacherFormValues>(EMPTY_VALUES);
   const [error, setError] = useState<{ card: TeacherCardKey; message: string } | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  const messages = {
+    required: t('errors.required'),
+    email: t('errors.email'),
+    phone: t('errors.phone'),
+    nationalId: t('errors.nationalId'),
+  };
 
   useEffect(() => {
     if (hydrated && !isAuthenticated) router.replace('/login');
@@ -71,11 +80,22 @@ export function AddTeacherPage() {
   function handleChange(field: keyof TeacherFormValues, value: string) {
     setValues((current) => ({ ...current, [field]: value }));
     setError(null);
+    setFieldErrors((current) => ({ ...current, [field]: undefined }));
+  }
+
+  function handleBlur(field: keyof TeacherFormValues) {
+    setFieldErrors((current) => ({
+      ...current,
+      [field]: validateTeacherField(field, values[field], messages),
+    }));
   }
 
   function handleConfirm(card: TeacherCardKey) {
-    if (!values.fullName.trim() || !values.email.trim()) {
-      setError({ card, message: t('errors.required') });
+    const cardErrors = validateTeacherCard(card, values, messages);
+    setFieldErrors((current) => ({ ...current, ...cardErrors }));
+
+    if (Object.keys(cardErrors).length > 0) {
+      setError({ card, message: t('errors.summary') });
       return;
     }
 
@@ -112,7 +132,13 @@ export function AddTeacherPage() {
           onConfirm={() => handleConfirm(card)}
           onCancel={() => router.push('/teachers')}
         >
-          <TeacherCardFieldsEditable card={card} values={values} onChange={handleChange} />
+          <TeacherCardFieldsEditable
+            card={card}
+            values={values}
+            errors={fieldErrors}
+            onChange={handleChange}
+            onBlur={handleBlur}
+          />
         </TeacherFormCard>
       ))}
     </div>

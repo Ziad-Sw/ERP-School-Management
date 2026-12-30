@@ -12,6 +12,8 @@ import { EmployeeCardFieldsEditable } from '../components/EmployeeCardFields';
 import { EmployeeFormCard } from '../components/EmployeeFormCard';
 import { useCreateEmployee } from '../hooks/useEmployeesList';
 import type { EmployeeCardKey, EmployeeFormValues } from '../types';
+import { validateEmployeeCard, validateEmployeeField } from '../validation';
+import type { FieldErrors } from '../validation';
 
 const CARDS: EmployeeCardKey[] = ['personal', 'job', 'academic'];
 
@@ -62,6 +64,13 @@ export function AddEmployeePage() {
 
   const [values, setValues] = useState<EmployeeFormValues>(EMPTY_VALUES);
   const [error, setError] = useState<{ card: EmployeeCardKey; message: string } | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  const messages = {
+    required: t('errors.required'),
+    email: t('errors.email'),
+    phone: t('errors.phone'),
+    nationalId: t('errors.nationalId'),
+  };
 
   useEffect(() => {
     if (hydrated && !isAuthenticated) router.replace('/login');
@@ -70,11 +79,22 @@ export function AddEmployeePage() {
   function handleChange(field: keyof EmployeeFormValues, value: string) {
     setValues((current) => ({ ...current, [field]: value }));
     setError(null);
+    setFieldErrors((current) => ({ ...current, [field]: undefined }));
+  }
+
+  function handleBlur(field: keyof EmployeeFormValues) {
+    setFieldErrors((current) => ({
+      ...current,
+      [field]: validateEmployeeField(field, values[field], messages),
+    }));
   }
 
   function handleConfirm(card: EmployeeCardKey) {
-    if (!values.fullName.trim() || !values.email.trim()) {
-      setError({ card, message: t('errors.required') });
+    const cardErrors = validateEmployeeCard(card, values, messages);
+    setFieldErrors((current) => ({ ...current, ...cardErrors }));
+
+    if (Object.keys(cardErrors).length > 0) {
+      setError({ card, message: t('errors.summary') });
       return;
     }
 
@@ -111,7 +131,13 @@ export function AddEmployeePage() {
           onConfirm={() => handleConfirm(card)}
           onCancel={() => router.push('/employees')}
         >
-          <EmployeeCardFieldsEditable card={card} values={values} onChange={handleChange} />
+          <EmployeeCardFieldsEditable
+            card={card}
+            values={values}
+            errors={fieldErrors}
+            onChange={handleChange}
+            onBlur={handleBlur}
+          />
         </EmployeeFormCard>
       ))}
     </div>

@@ -90,11 +90,15 @@ export function TeacherCardFieldsReadOnly({
 export function TeacherCardFieldsEditable({
   card,
   values,
+  errors,
   onChange,
+  onBlur,
 }: {
   card: TeacherCardKey;
   values: TeacherFormValues;
+  errors?: Partial<Record<keyof TeacherFormValues, string>>;
   onChange: (field: keyof TeacherFormValues, value: string) => void;
+  onBlur?: (field: keyof TeacherFormValues) => void;
 }) {
   const t = useTranslations('Teachers');
 
@@ -109,6 +113,8 @@ export function TeacherCardFieldsEditable({
               label={t(`fields.${field}`)}
               value={values.gender}
               onChange={(value) => onChange(field, value)}
+              onBlur={() => onBlur?.(field)}
+              error={errors?.[field] ?? null}
               options={[
                 { value: 'male', label: t('genders.male') },
                 { value: 'female', label: t('genders.female') },
@@ -126,6 +132,8 @@ export function TeacherCardFieldsEditable({
             onChange={(value) => onChange(field, value)}
             type={field === 'email' ? 'email' : field === 'phone' ? 'tel' : 'text'}
             file={field === 'certificatesFile' || field === 'qualificationFile'}
+            onBlur={() => onBlur?.(field)}
+            error={errors?.[field] ?? null}
           />
         );
       })}

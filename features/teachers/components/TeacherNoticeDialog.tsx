@@ -4,6 +4,7 @@ import { Send, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
+import { NoticeSentState } from '@/components/shared/NoticeSentState';
 import { Button } from '@/components/ui/Button';
 
 import { useSendTeacherNotice } from '../hooks/useSendTeacherNotice';
@@ -18,6 +19,7 @@ export function TeacherNoticeDialog({ teacherId, onClose }: TeacherNoticeDialogP
   const t = useTranslations('Teachers.notice');
   const [message, setMessage] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [sent, setSent] = useState(false);
   const send = useSendTeacherNotice(teacherId);
 
   function handleSend() {
@@ -28,7 +30,7 @@ export function TeacherNoticeDialog({ teacherId, onClose }: TeacherNoticeDialogP
     setError(null);
     send.mutate(
       { message: message.trim() },
-      { onSuccess: onClose, onError: () => setError(t('failed')) }
+      { onSuccess: () => setSent(true), onError: () => setError(t('failed')) }
     );
   }
 
@@ -51,6 +53,10 @@ export function TeacherNoticeDialog({ teacherId, onClose }: TeacherNoticeDialogP
         </button>
       </div>
 
+      {sent ? (
+        <NoticeSentState message={t('sent')} closeLabel={t('close')} onClose={onClose} />
+      ) : (
+        <>
       <label className="mt-5 block">
         <span className="sr-only">{t('title')}</span>
         <textarea
@@ -66,6 +72,9 @@ export function TeacherNoticeDialog({ teacherId, onClose }: TeacherNoticeDialogP
       </label>
 
       {error ? <p className="mt-2 text-sm text-error-500">{error}</p> : null}
+
+        </>
+      )}
 
       <div className="mt-5 flex items-center justify-end gap-2">
         <Button variant="outline" size="small" iconLeft={<X size={16} />} onClick={onClose}>

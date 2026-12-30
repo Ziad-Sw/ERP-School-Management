@@ -16,6 +16,8 @@ import { useEmployee } from '../hooks/useEmployee';
 import { useUpdateEmployee } from '../hooks/useUpdateEmployee';
 import { applyCardValues } from '../types';
 import type { EmployeeCardKey, EmployeeFormValues } from '../types';
+import { validateEmployeeCard, validateEmployeeField } from '../validation';
+import type { FieldErrors } from '../validation';
 
 const CARDS: EmployeeCardKey[] = ['personal', 'job', 'academic'];
 
@@ -35,6 +37,13 @@ export function EmployeeEditPage({ employeeId }: { employeeId: string }) {
   const [savingCard, setSavingCard] = useState<EmployeeCardKey | null>(null);
   const [savedCard, setSavedCard] = useState<EmployeeCardKey | null>(null);
   const [error, setError] = useState<{ card: EmployeeCardKey; message: string } | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  const messages = {
+    required: t('errors.required'),
+    email: t('errors.email'),
+    phone: t('errors.phone'),
+    nationalId: t('errors.nationalId'),
+  };
 
   useEffect(() => {
     if (hydrated && !isAuthenticated) router.replace('/login');
@@ -64,6 +73,15 @@ export function EmployeeEditPage({ employeeId }: { employeeId: string }) {
     setValues((current) => (current ? { ...current, [field]: value } : current));
     setSavedCard(null);
     setError(null);
+    setFieldErrors((current) => ({ ...current, [field]: undefined }));
+  }
+
+  function handleBlur(field: keyof EmployeeFormValues) {
+    if (!values) return;
+    setFieldErrors((current) => ({
+      ...current,
+      [field]: validateEmployeeField(field, values[field], messages),
+    }));
   }
 
   function handleCancel(card: EmployeeCardKey) {
@@ -78,8 +96,12 @@ export function EmployeeEditPage({ employeeId }: { employeeId: string }) {
   /** Frame footer: one save across the three cards, then back to the profile. */
   function handleSaveAll() {
     if (!values) return;
-    if (!values.fullName.trim() || !values.email.trim()) {
-      setError({ card: 'personal', message: t('errors.required') });
+    const allErrors: FieldErrors = {};
+    for (const card of CARDS) Object.assign(allErrors, validateEmployeeCard(card, values, messages));
+    setFieldErrors(allErrors);
+
+    if (Object.keys(allErrors).length > 0) {
+      setError({ card: 'personal', message: t('errors.summary') });
       return;
     }
 
@@ -107,11 +129,12 @@ export function EmployeeEditPage({ employeeId }: { employeeId: string }) {
 
   function handleConfirm(card: EmployeeCardKey) {
     if (!values) return;
-    if (card === 'personal') {
-      if (!values.fullName.trim() || !values.email.trim()) {
-        setError({ card, message: t('errors.required') });
-        return;
-      }
+    const cardErrors = validateEmployeeCard(card, values, messages);
+    setFieldErrors((current) => ({ ...current, ...cardErrors }));
+
+    if (Object.keys(cardErrors).length > 0) {
+      setError({ card, message: t('errors.summary') });
+      return;
     }
 
     setError(null);
@@ -148,7 +171,13 @@ export function EmployeeEditPage({ employeeId }: { employeeId: string }) {
           onConfirm={() => handleConfirm(card)}
           onCancel={() => handleCancel(card)}
         >
-          <EmployeeCardFieldsEditable card={card} values={values} onChange={handleChange} />
+          <EmployeeCardFieldsEditable
+            card={card}
+            values={values}
+            errors={fieldErrors}
+            onChange={handleChange}
+            onBlur={handleBlur}
+          />
         </EmployeeFormCard>
       ))}
 

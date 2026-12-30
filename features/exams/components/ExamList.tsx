@@ -24,7 +24,7 @@ export function ExamList({ exams }: { exams: DayExam[] }) {
         <ul className="space-y-2">
           {exams.map((exam) => (
             <li key={exam.id} className="flex items-center justify-between gap-2 text-xs">
-              <span className="flex items-center gap-1.5 text-start text-text-color">
+              <span className="flex min-w-0 items-center gap-1.5 text-start text-text-color">
                 <span
                   className={cn(
                     'rounded px-1 py-0.5 text-[0.5rem]',
@@ -35,9 +35,11 @@ export function ExamList({ exams }: { exams: DayExam[] }) {
                 >
                   {exam.kind === 'exam' ? t('exam') : t('revision')}
                 </span>
-                {exam.subject} {exam.className}
+                <span className="truncate" title={`${exam.subject} ${exam.className}`}>
+                  {exam.subject}
+                </span>
               </span>
-              <span className="flex shrink-0 items-center gap-1.5 text-gray">
+              <span dir="ltr" className="flex shrink-0 items-center gap-1.5 whitespace-nowrap text-gray">
                 <span className="h-2 w-2 rounded-full bg-error-500" aria-hidden="true" />
                 {exam.time}
               </span>

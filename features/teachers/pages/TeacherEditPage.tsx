@@ -16,6 +16,8 @@ import { useTeacher } from '../hooks/useTeacher';
 import { useUpdateTeacher } from '../hooks/useUpdateTeacher';
 import { applyCardValues } from '../types';
 import type { TeacherCardKey, TeacherFormValues } from '../types';
+import { validateTeacherCard, validateTeacherField } from '../validation';
+import type { FieldErrors } from '../validation';
 
 const CARDS: TeacherCardKey[] = ['personal', 'job', 'academic'];
 
@@ -35,6 +37,13 @@ export function TeacherEditPage({ teacherId }: { teacherId: string }) {
   const [savingCard, setSavingCard] = useState<TeacherCardKey | null>(null);
   const [savedCard, setSavedCard] = useState<TeacherCardKey | null>(null);
   const [error, setError] = useState<{ card: TeacherCardKey; message: string } | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  const messages = {
+    required: t('errors.required'),
+    email: t('errors.email'),
+    phone: t('errors.phone'),
+    nationalId: t('errors.nationalId'),
+  };
 
   useEffect(() => {
     if (hydrated && !isAuthenticated) router.replace('/login');
@@ -64,6 +73,15 @@ export function TeacherEditPage({ teacherId }: { teacherId: string }) {
     setValues((current) => (current ? { ...current, [field]: value } : current));
     setSavedCard(null);
     setError(null);
+    setFieldErrors((current) => ({ ...current, [field]: undefined }));
+  }
+
+  function handleBlur(field: keyof TeacherFormValues) {
+    if (!values) return;
+    setFieldErrors((current) => ({
+      ...current,
+      [field]: validateTeacherField(field, values[field], messages),
+    }));
   }
 
   function handleCancel(card: TeacherCardKey) {
@@ -78,8 +96,12 @@ export function TeacherEditPage({ teacherId }: { teacherId: string }) {
   /** Frame footer: one save across the three cards, then back to the profile. */
   function handleSaveAll() {
     if (!values) return;
-    if (!values.fullName.trim() || !values.email.trim()) {
-      setError({ card: 'personal', message: t('errors.required') });
+    const allErrors: FieldErrors = {};
+    for (const card of CARDS) Object.assign(allErrors, validateTeacherCard(card, values, messages));
+    setFieldErrors(allErrors);
+
+    if (Object.keys(allErrors).length > 0) {
+      setError({ card: 'personal', message: t('errors.summary') });
       return;
     }
 
@@ -107,11 +129,12 @@ export function TeacherEditPage({ teacherId }: { teacherId: string }) {
 
   function handleConfirm(card: TeacherCardKey) {
     if (!values) return;
-    if (card === 'personal') {
-      if (!values.fullName.trim() || !values.email.trim()) {
-        setError({ card, message: t('errors.required') });
-        return;
-      }
+    const cardErrors = validateTeacherCard(card, values, messages);
+    setFieldErrors((current) => ({ ...current, ...cardErrors }));
+
+    if (Object.keys(cardErrors).length > 0) {
+      setError({ card, message: t('errors.summary') });
+      return;
     }
 
     setError(null);
@@ -148,7 +171,13 @@ export function TeacherEditPage({ teacherId }: { teacherId: string }) {
           onConfirm={() => handleConfirm(card)}
           onCancel={() => handleCancel(card)}
         >
-          <TeacherCardFieldsEditable card={card} values={values} onChange={handleChange} />
+          <TeacherCardFieldsEditable
+            card={card}
+            values={values}
+            errors={fieldErrors}
+            onChange={handleChange}
+            onBlur={handleBlur}
+          />
         </TeacherFormCard>
       ))}
 

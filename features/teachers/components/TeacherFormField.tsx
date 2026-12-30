@@ -17,6 +17,9 @@ export interface TeacherFormFieldProps {
   options?: { value: string; label: string }[];
   /** The box holds an uploaded file's name rather than typed text. */
   file?: boolean;
+  /** The field's own message, shown under the box in the current locale. */
+  error?: string | null;
+  onBlur?: () => void;
   type?: 'text' | 'email' | 'tel';
 }
 
@@ -29,6 +32,8 @@ export function TeacherFormField({
   options,
   file = false,
   type = 'text',
+  error = null,
+  onBlur,
 }: TeacherFormFieldProps) {
   const labelNode = (
     <>
@@ -37,37 +42,49 @@ export function TeacherFormField({
     </>
   );
 
+  const boxClass = error ? `${BOX_CLASS} border-error-500` : BOX_CLASS;
+
   if (options) {
     return (
-      <label className={BOX_CLASS}>
-        {labelNode}
-        <select
-          value={value}
-          onChange={(event) => onChange(event.target.value)}
-          aria-label={label}
-          className={CONTROL_CLASS}
-        >
-          {options.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
+      <label className="block">
+        <span className={boxClass}>
+          {labelNode}
+          <select
+            value={value}
+            onChange={(event) => onChange(event.target.value)}
+            onBlur={onBlur}
+            aria-invalid={error ? true : undefined}
+            aria-label={label}
+            className={CONTROL_CLASS}
+          >
+            {options.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        </span>
+        {error ? <span className="mt-1 block text-xs text-error-500">{error}</span> : null}
       </label>
     );
   }
 
   return (
-    <label className={BOX_CLASS}>
-      {labelNode}
-      <input
-        type={type}
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        aria-label={label}
-        readOnly={file}
-        className={CONTROL_CLASS}
-      />
+    <label className="block">
+      <span className={boxClass}>
+        {labelNode}
+        <input
+          type={type}
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          onBlur={onBlur}
+          aria-invalid={error ? true : undefined}
+          aria-label={label}
+          readOnly={file}
+          className={CONTROL_CLASS}
+        />
+      </span>
+      {error ? <span className="mt-1 block text-xs text-error-500">{error}</span> : null}
     </label>
   );
 }

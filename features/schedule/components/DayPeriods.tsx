@@ -22,10 +22,14 @@ export function DayPeriods({ lessons }: { lessons: DayLesson[] }) {
         <ul className="space-y-2">
           {lessons.map((lesson) => (
             <li key={lesson.id} className="flex items-center justify-between gap-2 text-xs">
-              <span className="text-start text-text-color">
-                {lesson.subject} {lesson.period}
+              {/* One line per lesson: the subject truncates, the clock never wraps. */}
+              <span
+                className="min-w-0 truncate text-start text-text-color"
+                title={`${lesson.subject} ${lesson.period}`}
+              >
+                {lesson.subject}
               </span>
-              <span className="flex shrink-0 items-center gap-1.5 text-gray">
+              <span dir="ltr" className="flex shrink-0 items-center gap-1.5 whitespace-nowrap text-gray">
                 <span className="h-2 w-2 rounded-full bg-error-500" aria-hidden="true" />
                 {lesson.time}
               </span>
