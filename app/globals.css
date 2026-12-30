@@ -44,6 +44,19 @@
   --radius-lg-5: 56px;
   --radius-lg-6: 64px;
 
+  /* ── Login module tokens (measured from the Figma login frame, node 3-21836) ── */
+  --color-auth-panel: #0B7A70;          /* = brand-600, the slide background */
+  --color-auth-card: #FAFAFA;           /* = slide-bar */
+  --color-auth-placeholder: #97959D;
+  --color-auth-link: #FF3341;           /* = error-500 */
+  --color-otp-error-border: #FF404D;
+  --color-otp-error-fill: #FBE4E6;
+  --color-form-box-border: #BDE8E2;
+  --color-form-input-border: #CCEBE8;
+  --radius-auth-card: 30px;
+  --radius-pill: 27px;
+  --radius-auth-button: 18px;
+
   /* Card shadow */
   --shadow-card: 0px 1px 8px rgba(29, 9, 51, 0.16);
 
@@ -89,6 +102,19 @@
   --radius-lg-4: var(--radius-lg-4);
   --radius-lg-5: var(--radius-lg-5);
   --radius-lg-6: var(--radius-lg-6);
+
+  /* Login module */
+  --color-auth-panel: var(--color-auth-panel);
+  --color-auth-card: var(--color-auth-card);
+  --color-auth-placeholder: var(--color-auth-placeholder);
+  --color-auth-link: var(--color-auth-link);
+  --color-otp-error-border: var(--color-otp-error-border);
+  --color-otp-error-fill: var(--color-otp-error-fill);
+  --color-form-box-border: var(--color-form-box-border);
+  --color-form-input-border: var(--color-form-input-border);
+  --radius-auth-card: var(--radius-auth-card);
+  --radius-pill: var(--radius-pill);
+  --radius-auth-button: var(--radius-auth-button);
 
   --shadow-card: var(--shadow-card);
 

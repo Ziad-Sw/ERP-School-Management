@@ -1,102 +1,994 @@
 {
-  "HomePage": {
-    "title": "Welcome to the School Management System"
-  },
-  "Home": {
-    "title": "School Management System",
-    "subtitle": "App is running — next step is the Login module"
-  },
   "Login": {
-    "topBar": "Login",
-    "welcome": "Welcome to the School-Management school administration system",
-    "title": "Login",
-    "subtitle": "Login is reserved for school administrators and authorized personnel",
-    "subtitleLine1": "Login is reserved for school administration",
-    "subtitleLine2": "and authorized supervisors",
-    "passwordPlaceholder": "Password",
-    "forgotPassword": "Forgot Password?",
-    "loginButton": "Login",
-    "loggingIn": "Logging in...",
-    "heroTitle": "School Management System – School-Management",
-    "heroSubtitle": "A dashboard to manage and monitor school operations",
-    "heroDescription": "A centralized system to help you manage, monitor, and organize all school operations from a single location.",
-
-    "quickDemoLogin": "Quick Demo Login",
-
-    "passwordRequired": "Please enter your password",
-    "invalidCredentials": "Invalid credentials. Please check and try again.",
-    "lockedButton": "Account locked ({seconds}s)",
-
-    "forgotPasswordTitle": "Password Recovery",
-    "forgotPasswordDescription": "Enter the phone number associated with your account to receive a verification code",
-    "phonePlaceholder": "Phone Number",
-    "phoneRequired": "Please enter your phone number",
-    "phoneInvalid": "Phone number must contain digits only",
-    "phoneNotFound": "Phone number is not registered",
-    "sendCodeButton": "Send Verification Code",
-    "sendingCode": "Sending...",
-    "backToLogin": "Back to Login",
-
-    "verifyCodeTitle": "Verification Code",
-    "verifyCodeDescription": "A verification code has been sent to {phone}",
-    "codeIncomplete": "Please enter the complete verification code",
-    "invalidCode": "Invalid or expired verification code",
-    "verifyButton": "Verify",
-    "verifying": "Verifying...",
-    "resendCode": "Resend Code",
-    "resendCodeTimer": "Resend in {seconds}s",
-    "resendFailed": "Failed to resend code",
-
-    "resetPasswordTitle": "Create New Password",
-    "resetPasswordDescription": "Enter and confirm your new password",
-    "newPasswordPlaceholder": "New Password",
-    "confirmPasswordPlaceholder": "Confirm New Password",
-    "passwordMinLength": "Password must be at least 8 characters",
-    "confirmPasswordRequired": "Please confirm your password",
-    "passwordsDoNotMatch": "Passwords do not match",
-    "resetPasswordButton": "Save New Password",
-    "resettingPassword": "Saving...",
-    "resetFailed": "Failed to reset password",
-    "resetSuccessTitle": "Password Changed",
-    "resetSuccessDescription": "You will be redirected to the login screen",
-
-    "firstTimeLoginTitle": "Welcome for the First Time",
-    "firstTimeLoginDescription": "Welcome {name}, let's set up your school information",
-    "firstTimeLoginHint": "This step appears only once. You will enter the basic school information to complete system setup.",
-    "continueToOnboarding": "Continue School Setup",
-
-    "onboardingTitle": "School Information",
-    "onboardingDescription": "Enter the basic school information to complete setup",
-    "schoolNamePlaceholder": "School Name",
-    "schoolTypePlaceholder": "School Type (Public / Private / International)",
-    "schoolAddressPlaceholder": "School Address",
-    "schoolPhonePlaceholder": "School Phone",
-    "schoolEmailPlaceholder": "School Email",
-    "schoolNameRequired": "Please enter the school name",
-    "schoolTypeRequired": "Please enter the school type",
-    "schoolAddressRequired": "Please enter the school address",
-    "schoolPhoneRequired": "Please enter the school phone",
-    "schoolEmailInvalid": "Invalid email address",
-    "userNotFound": "User data not found",
-    "onboardingFailed": "Failed to save school information",
-    "savingSchool": "Saving...",
-    "completeOnboarding": "Complete Setup",
-
-    "offlineTitle": "No Internet Connection",
-    "offlineDescription": "Please check your internet connection and try again",
-    "retryButton": "Retry",
-
-    "loadingText": "Loading...",
-
-    "createAccount": "Create account",
-    "alreadyHaveAccount": "Don't have an account?",
-    "loginWithMyAccount": "Login with my account",
-    "signupTitle": "Create New Account",
-    "signupDescription": "Create your account to get started",
-    "namePlaceholder": "Full name",
-    "nameRequired": "Please enter your name",
-    "confirmPasswordPlaceholderSignup": "Confirm password",
-    "signupButton": "Create Account",
-    "signingUp": "Creating account..."
+    "common": {
+      "loading": "Loading...",
+      "back": "Back"
+    },
+    "hero": {
+      "greeting": "Welcome to School-Management",
+      "titleLine1": "School Management",
+      "titleLine2": "System",
+      "description": "One dashboard to run and follow your school operations: students, teachers, timetable and exams."
+    },
+    "demo": {
+      "label": "For the demo: phone {phone} / password {password}",
+      "button": "Quick demo login"
+    },
+    "login": {
+      "title": "Sign in",
+      "subtitleLine1": "Access is for the school administration",
+      "subtitleLine2": "and approved supervisors",
+      "phonePlaceholder": "Enter your phone number",
+      "passwordPlaceholder": "Enter your password",
+      "forgotPassword": "Forgot your password?",
+      "submit": "Sign in",
+      "submitting": "Signing in...",
+      "footerQuestion": "Don't have an account?",
+      "footerLink": "Create an account"
+    },
+    "signup": {
+      "title": "Create an account",
+      "subtitleLine1": "Create your account to start using",
+      "subtitleLine2": "the school management system",
+      "phonePlaceholder": "Enter your phone number",
+      "passwordPlaceholder": "Enter your password",
+      "confirmPlaceholder": "Confirm your password",
+      "submit": "Create account",
+      "submitting": "Creating your account...",
+      "footerQuestion": "Already have an account?",
+      "footerLink": "Sign in with my account"
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "subtitleLine1": "Enter the phone number linked to your account",
+      "subtitleLine2": "to receive a verification code",
+      "phonePlaceholder": "Enter your phone number",
+      "submit": "Confirm phone number",
+      "submitting": "Sending...",
+      "phoneNotFound": "This phone number has no registered account!"
+    },
+    "otp": {
+      "title": "Enter the verification code",
+      "subtitle": "Enter the 6-digit code sent to",
+      "submit": "Confirm",
+      "verifying": "Verifying...",
+      "resendPrefix": "You can resend another code in",
+      "resend": "Send another code",
+      "invalidCode": "Incorrect code!"
+    },
+    "reset": {
+      "title": "Create a new password",
+      "subtitleLine1": "Enter your new password",
+      "subtitleLine2": "and confirm it to continue",
+      "passwordPlaceholder": "Enter your new password",
+      "confirmPlaceholder": "Confirm your new password",
+      "submit": "Confirm",
+      "submitting": "Saving..."
+    },
+    "errors": {
+      "phoneRequired": "Please enter your phone number",
+      "phoneInvalid": "The phone number must be 11 digits and start with 01",
+      "passwordRequired": "Please enter your password",
+      "passwordMin": "The password must be at least 8 characters",
+      "confirmRequired": "Please confirm your password",
+      "passwordsMismatch": "The passwords do not match",
+      "codeRequired": "Please enter the full code",
+      "invalidCredentials": "Incorrect credentials. Please check and try again.",
+      "locked": "Too many attempts. Try again in {seconds} seconds",
+      "generic": "Something went wrong. Please try again"
+    },
+    "onboarding": {
+      "title": "Set up the school buildings and spaces:",
+      "subtitle": "Please enter this data. You can change it later!",
+      "confirm": "Confirm",
+      "saving": "Saving...",
+      "save": "Save",
+      "cancel": "Cancel",
+      "building": {
+        "title": "Buildings",
+        "subtitle": "Add the buildings on the school campus",
+        "add": "Add a new building",
+        "name": "Building name",
+        "code": "Building code",
+        "floors": "Number of floors",
+        "classrooms": "Number of classrooms",
+        "area": "Total area (m²)"
+      },
+      "room": {
+        "title": "Rooms and facilities",
+        "subtitle": "Add rooms and facilities and set what each room has",
+        "add": "Add a new room",
+        "name": "Room name",
+        "type": "Room type",
+        "building": "Building",
+        "floor": "Floor",
+        "capacity": "Maximum capacity",
+        "area": "Area (m²)",
+        "helper": "Add the equipment available in this room",
+        "equipment": "Equipment",
+        "equipmentSmartBoard": "Smart board",
+        "equipmentAc": "Air conditioning",
+        "equipmentProjector": "Projector",
+        "equipmentInternet": "Internet device",
+        "equipmentOther": "Something else",
+        "typeClassroom": "Classroom",
+        "typeLab": "Laboratory",
+        "typeOffice": "Admin office",
+        "typeFacility": "Facility"
+      },
+      "gate": {
+        "title": "Gates and exits",
+        "subtitle": "Add the school gates and exits and name the supervisor of each",
+        "add": "Add a new gate",
+        "name": "Gate name",
+        "type": "Gate type",
+        "location": "Location",
+        "supervisor": "Supervisor",
+        "helper": "Enter the coordinates or a descriptive location",
+        "typeMain": "Main gate",
+        "typeEmergency": "Emergency exit",
+        "typeService": "Service gate"
+      },
+      "assembly": {
+        "title": "Assembly points",
+        "subtitle": "Add the safe assembly points on campus",
+        "add": "Add an assembly point",
+        "name": "Point name",
+        "location": "Location",
+        "capacity": "Capacity"
+      }
+    }
+  },
+  "Dashboard": {
+    "nav": {
+      "mainSection": "Main menu",
+      "otherSection": "Other",
+      "dashboard": "Dashboard",
+      "students": "Students",
+      "teachers": "Teachers",
+      "employees": "Employees",
+      "schedule": "Timetable",
+      "exams": "Exams and reviews",
+      "settings": "Settings",
+      "logout": "Sign out"
+    },
+    "header": {
+      "searchPlaceholder": "Search a student, teacher or employee",
+      "notifications": "Notifications",
+      "guest": "Guest",
+      "admin": "Administrator",
+      "supervisor": "Approved supervisor"
+    },
+    "title": "Dashboard",
+    "subtitle": "A quick look at the school today",
+    "loadError": "Could not load the dashboard data. Please try again.",
+    "kpi": {
+      "meetings": "Meeting requests",
+      "students": "All students",
+      "earnings": "Earnings",
+      "sinceLastMonth": "vs last month"
+    },
+    "chart": {
+      "title": "Weekly activity",
+      "subtitle": "By day and gender",
+      "empty": "Not enough data for the chart yet",
+      "male": "Boys",
+      "female": "Girls",
+      "days": {
+        "sat": "Sat",
+        "sun": "Sun",
+        "mon": "Mon",
+        "tue": "Tue",
+        "wed": "Wed",
+        "thu": "Thu",
+        "fri": "Fri"
+      }
+    },
+    "performance": {
+      "staff": {
+        "title": "Employees",
+        "description": "Staff performance this month"
+      },
+      "teachers": {
+        "title": "Teachers",
+        "description": "Teacher engagement in the app"
+      }
+    },
+    "quickActions": {
+      "title": "Quick actions",
+      "importData": "Import",
+      "appPassword": "App password",
+      "addStudent": "Add a student",
+      "sendNotification": "Notify all users",
+      "importDone": "The file data is now shown on the dashboard",
+      "importFailed": "Could not import the file. Check that it is an Excel file.",
+      "exportData": "Export",
+      "importInvalid": "The file does not match the expected columns. Export the dashboard file and fill it with the same columns.",
+      "exportDone": "The dashboard data was downloaded as an Excel file",
+      "exportUnavailable": "There is no data to export yet"
+    },
+    "meetingRequestsTitle": "Meeting requests",
+    "meetingRequestsEmpty": "No meeting requests right now",
+    "meetingRequest": {
+      "new": "New",
+      "grade": "Grade",
+      "time": "Time",
+      "student": "Student",
+      "date": "Date",
+      "reasonLabel": "Meeting reason:",
+      "reject": "Reject",
+      "accept": "Accept"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "close": "Close",
+      "loading": "Loading...",
+      "empty": "No notifications"
+    },
+    "appPassword": {
+      "title": "Create an app password - School-Management",
+      "close": "Close",
+      "types": {
+        "mobile": "Mobile app",
+        "webParent": "Web app (father)",
+        "webMother": "Web app (mother)",
+        "teachers": "Teachers app",
+        "employees": "Employees app"
+      },
+      "classNumbersPlaceholder": "Class numbers for the apps",
+      "passwordLabel": "Password:",
+      "regenerate": "Generate a new password",
+      "save": "Generate",
+      "cancel": "Cancel"
+    },
+    "sendNotification": {
+      "title": "Send a notification to every user",
+      "subtitle": "Every app user will receive it",
+      "titlePlaceholder": "Notification title",
+      "bodyPlaceholder": "Notification text",
+      "submit": "Send",
+      "sending": "Sending...",
+      "cancel": "Cancel",
+      "close": "Close",
+      "required": "Please enter a title and a body",
+      "failed": "Could not send the notification. Please try again."
+    },
+    "notificationsPage": {
+      "title": "Notifications",
+      "empty": "No requests in this filter",
+      "filters": {
+        "all": "All",
+        "new": "New",
+        "accepted": "Accepted",
+        "rejected": "Rejected"
+      }
+    }
+  },
+  "Students": {
+    "addTitle": "Add a new student",
+    "close": "Close",
+    "next": "Next",
+    "confirm": "Confirm",
+    "save": "Save student",
+    "cancel": "Cancel",
+    "sections": {
+      "student": "Student info",
+      "guardian": "Guardian info",
+      "health": "Health info"
+    },
+    "genders": {
+      "male": "Male",
+      "female": "Female"
+    },
+    "educationLevels": {
+      "primary": "Primary",
+      "preparatory": "Preparatory",
+      "secondary": "Secondary"
+    },
+    "fields": {
+      "fullName": "Student name",
+      "birthDate": "Date of birth",
+      "gender": "Gender",
+      "email": "Email",
+      "nationalId": "Student national ID",
+      "studentCode": "Student ID",
+      "schoolCode": "Student code",
+      "religion": "Religion",
+      "address": "Address",
+      "educationLevel": "Education level",
+      "nationality": "Nationality",
+      "fatherName": "Father's name",
+      "fatherEmail": "Email",
+      "fatherNationalId": "Father's national ID",
+      "fatherPhone": "Father's phone",
+      "fatherNationality": "Father's nationality",
+      "motherName": "Mother's name",
+      "motherNationalId": "Mother's national ID",
+      "motherPhone": "Mother's phone",
+      "motherEmail": "Email",
+      "motherNationality": "Mother's nationality",
+      "motherAddress": "Address",
+      "chronicIllness": "Chronic illness",
+      "height": "Height",
+      "weight": "Weight",
+      "bloodType": "Blood type",
+      "allergy": "Allergy",
+      "dailyMedication": "Daily medication",
+      "doctorName": "Doctor's name",
+      "doctorPhone": "Doctor's phone",
+      "hospital": "Hospital"
+    },
+    "errors": {
+      "required": "This field is required",
+      "email": "Enter a valid email address",
+      "nationalId": "The national ID must be 14 digits",
+      "phone": "Enter a valid phone number",
+      "saveFailed": "Could not save the student. Try again."
+    },
+    "list": {
+      "title": "Students list",
+      "add": "Add",
+      "import": "Import",
+      "searchPlaceholder": "Search a student",
+      "stage": "Stage",
+      "columns": {
+        "name": "Name",
+        "studentCode": "Student ID",
+        "grade": "Grade",
+        "classRoom": "Class",
+        "email": "Email",
+        "gender": "Gender",
+        "actions": "Actions",
+        "status": "Enrollment status"
+      },
+      "actions": {
+        "edit": "Edit",
+        "view": "View"
+      },
+      "status": {
+        "active": "Active",
+        "suspended": "Suspended"
+      },
+      "stages": {
+        "primary": "Primary",
+        "preparatory": "Preparatory",
+        "secondary": "Secondary"
+      },
+      "empty": "No students",
+      "loading": "Loading...",
+      "rowsPerPage": "Rows per page",
+      "page": "Page",
+      "importError": "Could not import the file. Check its columns.",
+      "previous": "Previous",
+      "next": "Next",
+      "addStudent": "Add student"
+    },
+    "profile": {
+      "title": "Student data",
+      "loading": "Loading the student...",
+      "notFound": "No student with this id",
+      "edit": "Edit",
+      "actions": {
+        "notify": "Send a notice to the student and guardian",
+        "edit": "Edit student data",
+        "import": "Import",
+        "add": "Add"
+      },
+      "cards": {
+        "student": "Student data :",
+        "guardian": "Guardian data :",
+        "health": "Health data :",
+        "academic": "Academic data :"
+      },
+      "genders": {
+        "male": "Male",
+        "female": "Female"
+      },
+      "fields": {
+        "fullName": "Student name",
+        "birthDate": "Date of birth",
+        "gender": "Gender",
+        "email": "Email",
+        "nationalId": "Student national id",
+        "studentCode": "Student code (ID)",
+        "egyptianNumber": "Egyptian number in Syria",
+        "religion": "Religion",
+        "address": "Address",
+        "educationLevel": "Education level",
+        "nationality": "Nationality",
+        "fatherName": "Father name",
+        "fatherEmail": "Father email",
+        "fatherNationalId": "Father national id",
+        "fatherPhone": "Father phone",
+        "relation": "Relation",
+        "fatherNationality": "Father nationality",
+        "motherName": "Mother name",
+        "motherEmail": "Mother email",
+        "motherNationalId": "Mother national id",
+        "motherPhone": "Mother phone",
+        "motherNationality": "Mother nationality",
+        "weight": "Weight",
+        "height": "Height",
+        "chronicIllness": "Chronic illness",
+        "dailyMedication": "Daily medication",
+        "bloodType": "Blood type",
+        "allergy": "Allergy",
+        "hospital": "Hospital",
+        "doctorName": "Doctor",
+        "doctorPhone": "Doctor phone",
+        "subjectsAndGrades": "Subjects and grades",
+        "percentage": "Percentage",
+        "level": "Academic level",
+        "studyYears": "Study years"
+      }
+    },
+    "edit": {
+      "title": "Edit student data",
+      "save": "Save changes",
+      "cancel": "Cancel",
+      "saved": "Saved",
+      "failed": "Could not save",
+      "loading": "Loading student data...",
+      "notFound": "No student with this id",
+      "student": "Student data:",
+      "guardian": "Guardian data:",
+      "health": "Health data:",
+      "academic": "Academic data:"
+    },
+    "enrollment": {
+      "title": "Enrollment management",
+      "subtitle": "{name} - {grade}",
+      "loading": "Loading the enrollment...",
+      "notFound": "No enrollment for this student",
+      "actions": {
+        "add": "Add",
+        "import": "Import"
+      },
+      "available": "Available actions",
+      "buttons": {
+        "edit": "Edit enrollment data",
+        "payment": "Record a payment",
+        "print": "Print enrollment data",
+        "stop": "Stop enrollment"
+      },
+      "paymentPending": "Recording payments opens once the finance section is built.",
+      "history": {
+        "title": "Enrollment history",
+        "columns": {
+          "grade": "Grade",
+          "year": "Study year",
+          "status": "Enrollment status",
+          "absence": "Absence days"
+        },
+        "empty": "No enrollment history"
+      },
+      "summary": {
+        "title": "Enrollment summary",
+        "number": "Enrollment number",
+        "type": "Enrollment type",
+        "officer": "Enrollment officer",
+        "status": "Enrollment status",
+        "date": "Enrollment date"
+      },
+      "exceptions": {
+        "title": "Exceptions and administrative decisions",
+        "discounts": "Discounts",
+        "deviceDiscount": "Device discount",
+        "excellenceDiscount": "Academic excellence discount",
+        "exemptions": "Exemptions",
+        "suspension": "Enrollment hold",
+        "notes": "Administrative notes"
+      },
+      "track": {
+        "title": "Academic timeline",
+        "joinYear": "Year joined the school",
+        "currentYear": "Current study year",
+        "currentGrade": "Current grade and stage",
+        "graduationYear": "Expected graduation year",
+        "remainingYears": "Remaining years"
+      },
+      "fees": {
+        "title": "Tuition summary",
+        "total": "Total tuition",
+        "paid": "Amount paid",
+        "remaining": "Amount remaining",
+        "paymentStatus": "Payment status",
+        "lastPayment": "Last payment date",
+        "nextDue": "Next due date",
+        "currency": "EGP",
+        "statuses": {
+          "paid": "Paid",
+          "partial": "Partially paid",
+          "unpaid": "Unpaid"
+        }
+      },
+      "stopDialog": {
+        "title": "Are you sure you want to stop this student's enrollment?",
+        "body": "Stopping the enrollment ends the student's access and sends a notice to the students about it.",
+        "confirm": "Stop enrollment",
+        "cancel": "Cancel",
+        "failed": "Could not stop the enrollment. Try again."
+      },
+      "notice": {
+        "title": "Send a notice to the student and guardian",
+        "placeholder": "Write the notice...",
+        "send": "Send",
+        "cancel": "Cancel",
+        "close": "Close",
+        "failed": "Could not send the notice. Try again.",
+        "empty": "Write the notice first"
+      },
+      "importError": "The file could not be imported, try again"
+    },
+    "enrollmentEdit": {
+      "title": "Edit enrollment",
+      "loading": "Loading the enrollment...",
+      "notFound": "No enrollment for this student",
+      "save": "Save changes",
+      "cancel": "Cancel",
+      "saved": "Changes saved",
+      "failed": "Could not save the changes",
+      "cards": {
+        "record": "Enrollment record",
+        "summary": "Enrollment summary",
+        "exceptions": "Exceptions and administrative decisions",
+        "track": "Academic timeline"
+      },
+      "groups": {
+        "discounts": "Discounts",
+        "exemptions": "Exemptions",
+        "notes": "Administrative notes"
+      },
+      "fields": {
+        "grade": "Grade",
+        "year": "Study year",
+        "number": "Enrollment number",
+        "date": "Enrollment date",
+        "type": "Enrollment type",
+        "officer": "Enrollment officer",
+        "deviceDiscount": "Device discount",
+        "excellenceDiscount": "Academic excellence discount",
+        "exemptions": "Exemptions",
+        "notes": "Administrative notes",
+        "joinYear": "Year joined the school",
+        "currentGrade": "Current grade and stage",
+        "remainingYears": "Remaining years",
+        "currentYear": "Current study year",
+        "graduationYear": "Expected graduation year"
+      }
+    },
+    "notice": {
+      "title": "Send a notice to the student and guardian",
+      "close": "Close",
+      "placeholder": "Write the notice title...",
+      "send": "Send",
+      "cancel": "Cancel",
+      "empty": "Write the notice title first",
+      "failed": "The notice could not be sent, try again"
+    }
+  },
+  "Teachers": {
+    "genders": {
+      "male": "Male",
+      "female": "Female"
+    },
+    "cards": {
+      "personal": "Personal data :",
+      "job": "Job data :",
+      "academic": "Academic data :"
+    },
+    "fields": {
+      "fullName": "Teacher name",
+      "birthDate": "Date of birth",
+      "gender": "Gender",
+      "subject": "Subject",
+      "nationalId": "National id",
+      "teacherCode": "Teacher code (ID)",
+      "nationality": "Nationality",
+      "religion": "Religion",
+      "bloodType": "Blood type",
+      "email": "Email",
+      "phone": "Phone",
+      "hireDate": "Hire date",
+      "academicRank": "Academic rank",
+      "monthlyLeaves": "Monthly leaves",
+      "extraHour": "Extra hour",
+      "classes": "Classes in charge",
+      "baseDay": "Base day",
+      "salary": "Salary",
+      "bonus": "Earned bonus",
+      "workHours": "Work hours",
+      "deduction": "Deduction",
+      "contractEndDate": "Contract end date",
+      "qualification": "Qualification",
+      "university": "University",
+      "languages": "Additional languages",
+      "gpa": "GPA",
+      "certificates": "Certificates",
+      "experienceYears": "Years of experience",
+      "certificatesFile": "Professional certificates",
+      "qualificationFile": "Qualification file"
+    },
+    "list": {
+      "title": "Teachers list",
+      "addTeacher": "Add teacher",
+      "add": "Add",
+      "import": "Import",
+      "searchPlaceholder": "Search a teacher",
+      "columns": {
+        "name": "Name",
+        "teacherCode": "Teacher ID",
+        "subjects": "Subjects",
+        "specialization": "Specialization",
+        "email": "Email",
+        "gender": "Gender",
+        "actions": "Actions"
+      },
+      "actions": {
+        "edit": "Edit",
+        "view": "View"
+      },
+      "empty": "No teachers",
+      "loading": "Loading...",
+      "rowsPerPage": "Rows per page",
+      "page": "Page",
+      "previous": "Previous",
+      "next": "Next",
+      "noticeAll": "Send a notice to all teachers"
+    },
+    "profile": {
+      "title": "Teacher data",
+      "loading": "Loading the teacher...",
+      "notFound": "No teacher with this id",
+      "edit": "Edit",
+      "actions": {
+        "notify": "Send a notice to the teacher",
+        "edit": "Edit teacher data",
+        "import": "Import",
+        "add": "Add"
+      },
+      "cards": {
+        "personal": "Personal data :",
+        "job": "Job data :",
+        "academic": "Academic data :"
+      }
+    },
+    "edit": {
+      "title": "Edit teacher data",
+      "loading": "Loading the teacher...",
+      "notFound": "No teacher with this id",
+      "confirm": "Confirm",
+      "cancel": "Cancel",
+      "saved": "Saved",
+      "errors": {
+        "required": "This field is required",
+        "saveFailed": "Could not save, try again"
+      },
+      "saveAll": "Save changes",
+      "cancelAll": "Cancel",
+      "cards": {
+        "personal": "Personal data :",
+        "job": "Job data :",
+        "academic": "Academic data :"
+      }
+    },
+    "add": {
+      "title": "Add a new teacher:",
+      "close": "Close",
+      "confirm": "Confirm",
+      "cancel": "Cancel",
+      "saved": "Saved",
+      "errors": {
+        "required": "This field is required",
+        "saveFailed": "Could not save, try again"
+      }
+    },
+    "notice": {
+      "title": "Send a notice to the teacher:",
+      "close": "Close",
+      "placeholder": "Write the notice content.",
+      "send": "Send",
+      "cancel": "Cancel",
+      "empty": "Write the notice first",
+      "failed": "Could not send the notice, try again"
+    },
+    "noticeAll": {
+      "title": "Send a notice to all teachers:",
+      "close": "Close",
+      "placeholder": "Write the notice content.",
+      "send": "Send",
+      "cancel": "Cancel",
+      "empty": "Write the notice content first",
+      "failed": "The notice could not be sent, try again"
+    }
+  },
+  "Employees": {
+    "genders": {
+      "male": "Male",
+      "female": "Female"
+    },
+    "cards": {
+      "personal": "Personal data :",
+      "job": "Job data :",
+      "academic": "Academic data :"
+    },
+    "fields": {
+      "fullName": "Employee name",
+      "birthDate": "Date of birth",
+      "gender": "Gender",
+      "nationalId": "National id",
+      "employeeCode": "Employee code ⁦(ID)⁩",
+      "nationality": "Nationality",
+      "religion": "Religion",
+      "bloodType": "Blood type",
+      "password": "Password",
+      "email": "Email",
+      "phone": "Phone",
+      "hireDate": "Hire date",
+      "academicRank": "Academic rank",
+      "monthlyLeaves": "Monthly leaves",
+      "extraHour": "Extra hour",
+      "classes": "Classes in charge",
+      "baseDay": "Base day",
+      "salary": "Salary",
+      "bonus": "Earned bonus",
+      "workHours": "Work hours",
+      "deduction": "Deduction",
+      "contractEndDate": "Contract end date",
+      "qualification": "Qualification",
+      "university": "University",
+      "languages": "Additional languages",
+      "gpa": "GPA",
+      "certificates": "Certificates",
+      "experienceYears": "Years of experience",
+      "certificatesFile": "Professional certificates",
+      "qualificationFile": "Qualification file",
+      "department": "Department"
+    },
+    "list": {
+      "title": "Employee list",
+      "addEmployee": "Add employee",
+      "add": "Add",
+      "import": "Import",
+      "searchPlaceholder": "Search a employee",
+      "columns": {
+        "name": "Name",
+        "employeeCode": "Employee ID",
+        "jobType": "Job type",
+        "email": "Email",
+        "gender": "Gender",
+        "permissions": "Employee permissions",
+        "actions": "Actions"
+      },
+      "actions": {
+        "edit": "Edit",
+        "view": "View",
+        "permissions": "Permissions"
+      },
+      "empty": "No employee",
+      "loading": "Loading...",
+      "rowsPerPage": "Rows per page",
+      "page": "Page",
+      "previous": "Previous",
+      "next": "Next",
+      "noticeAll": "Send a notice to all employees",
+      "jobTypes": {
+        "manager": "Managers",
+        "hr": "Human resources",
+        "affairs": "Affairs",
+        "accountant": "Accountants"
+      }
+    },
+    "profile": {
+      "title": "Employee data",
+      "loading": "Loading the employee...",
+      "notFound": "No employee with this id",
+      "edit": "Edit",
+      "actions": {
+        "notify": "Send a notice to the employee",
+        "edit": "Edit employee data",
+        "import": "Import",
+        "add": "Add",
+        "permissions": "Permissions"
+      },
+      "cards": {
+        "personal": "Personal data :",
+        "job": "Job data :",
+        "academic": "Academic data :"
+      }
+    },
+    "edit": {
+      "title": "Edit employee data",
+      "loading": "Loading the employee...",
+      "notFound": "No employee with this id",
+      "confirm": "Confirm",
+      "cancel": "Cancel",
+      "saved": "Saved",
+      "errors": {
+        "required": "This field is required",
+        "saveFailed": "Could not save, try again"
+      },
+      "saveAll": "Save changes",
+      "cancelAll": "Cancel",
+      "cards": {
+        "personal": "Personal data :",
+        "job": "Job data :",
+        "academic": "Academic data :"
+      }
+    },
+    "add": {
+      "title": "Add a new employee:",
+      "close": "Close",
+      "confirm": "Confirm",
+      "cancel": "Cancel",
+      "saved": "Saved",
+      "errors": {
+        "required": "This field is required",
+        "saveFailed": "Could not save, try again"
+      },
+      "cards": {
+        "personal": "Personal data :",
+        "job": "Job data :",
+        "academic": "Academic data :"
+      }
+    },
+    "notice": {
+      "title": "Send a notice to the employee:",
+      "close": "Close",
+      "placeholder": "Write the notice content.",
+      "send": "Send",
+      "cancel": "Cancel",
+      "empty": "Write the notice first",
+      "failed": "Could not send the notice, try again"
+    },
+    "noticeAll": {
+      "title": "Send a notice to all employee:",
+      "close": "Close",
+      "placeholder": "Write the notice content.",
+      "send": "Send",
+      "cancel": "Cancel",
+      "empty": "Write the notice content first",
+      "failed": "The notice could not be sent, try again"
+    },
+    "permissions": {
+      "title": "Employee permissions",
+      "section": "Section",
+      "edit": "Edit",
+      "view": "View",
+      "selectAll": "Select all",
+      "save": "Save",
+      "cancel": "Cancel",
+      "saved": "Permissions saved",
+      "loading": "Loading...",
+      "editCard": "Edit employee data",
+      "rows": {
+        "studentsBasic": "Students' basic data",
+        "studentsAcademic": "Academic data",
+        "enrollment": "Enrollment and registration",
+        "teacherPersonal": "Teacher's personal data",
+        "employeePersonal": "Employee's personal data",
+        "classrooms": "Classrooms",
+        "examsResults": "Exam dates and results"
+      }
+    }
+  },
+  "Schedule": {
+    "actions": {
+      "add": "Add",
+      "import": "Import"
+    },
+    "calendar": {
+      "addLesson": "Add a lesson",
+      "previousMonth": "Previous month",
+      "nextMonth": "Next month"
+    },
+    "filters": {
+      "stage": "Stage",
+      "grade": "Grade",
+      "classLabel": "Choose or type the class",
+      "classPlaceholder": "e.g. Class 51",
+      "subjectLabel": "Choose or type the subject",
+      "subjectPlaceholder": "e.g. Arabic",
+      "periodLabel": "Choose or type the period",
+      "periodPlaceholder": "e.g. Period 1",
+      "teacherLabel": "Choose or type the teacher",
+      "teacherPlaceholder": "e.g. Mohamed Ali",
+      "confirm": "Confirm"
+    },
+    "dayPeriods": {
+      "title": "Today's lessons :",
+      "empty": "No lessons today"
+    },
+    "grid": {
+      "caption": "Weekly lesson schedule",
+      "break": "Break",
+      "period": "Period {order} ({time})"
+    },
+    "days": {
+      "saturday": "Saturday",
+      "sunday": "Sunday",
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday"
+    },
+    "loading": "Loading the schedule..."
+  },
+  "Exams": {
+    "actions": {
+      "add": "Add",
+      "import": "Import",
+      "addExam": "Add exam",
+      "addRevision": "Add revision"
+    },
+    "calendar": {
+      "addExam": "Add an exam",
+      "previousMonth": "Previous month",
+      "nextMonth": "Next month"
+    },
+    "filters": {
+      "stage": "Stage",
+      "grade": "Grade",
+      "classLabel": "Choose or type the class",
+      "classPlaceholder": "e.g. Class 51",
+      "subjectLabel": "Choose or type the subject",
+      "subjectPlaceholder": "e.g. Arabic",
+      "from": "From",
+      "to": "To",
+      "invigilatorLabel": "Choose or type the invigilator",
+      "invigilatorPlaceholder": "e.g. Mohamed Ali",
+      "confirm": "Confirm"
+    },
+    "dayExams": {
+      "title": "Today's exams :",
+      "empty": "No exams today",
+      "exam": "Exam",
+      "revision": "Revision"
+    },
+    "grid": {
+      "caption": "Weekly exams and revisions",
+      "break": "Break",
+      "period": "Period {order} ({time})"
+    },
+    "days": {
+      "saturday": "Saturday",
+      "sunday": "Sunday",
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday"
+    },
+    "loading": "Loading the exams schedule..."
+  },
+  "Settings": {
+    "tabs": {
+      "profile": "Profile",
+      "performance": "Performance",
+      "security": "Security"
+    },
+    "card": {
+      "languages": "Languages"
+    },
+    "fields": {
+      "fullName": "Your name",
+      "username": "Username",
+      "nationalId": "(ID)",
+      "email": "Email",
+      "password": "Password",
+      "passwordHint": "A saved password cannot be shown here",
+      "birthDate": "Date of birth",
+      "phone": "Phone number",
+      "address": "Address",
+      "country": "Country",
+      "save": "Save changes",
+      "cancel": "Cancel"
+    },
+    "errors": {
+      "required": "This field is required",
+      "email": "Enter a valid email",
+      "phone": "Enter a valid phone number",
+      "saveFailed": "Could not save the changes"
+    },
+    "loading": "Loading the profile..."
   }
 }

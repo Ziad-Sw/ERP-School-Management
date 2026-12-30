@@ -1,102 +1,994 @@
 {
-  "HomePage": {
-    "title": "مرحبًا بك في نظام إدارة المدرسة"
-  },
-  "Home": {
-    "title": "نظام إدارة المدرسة",
-    "subtitle": "التطبيق شغال — ابدأ التنفيذ من موديول تسجيل الدخول"
-  },
   "Login": {
-    "topBar": "سجل الدخول",
-    "welcome": "أهلاً بك في نظام School-Management للإدارة المدرسية",
-    "title": "تسجيل الدخول",
-    "subtitle": "الدخول مخصص لإدارة المدرسة والمشرفين المعتمدين",
-    "subtitleLine1": "الدخول مخصص لإدارة المدرسة",
-    "subtitleLine2": "والمشرفين المعتمدين",
-    "passwordPlaceholder": "كلمة السر",
-    "forgotPassword": "نسيت كلمة السر؟",
-    "loginButton": "تسجيل الدخول",
-    "loggingIn": "جاري تسجيل الدخول...",
-    "heroTitle": "نظام الإدارة المدرسية – School-Management",
-    "heroSubtitle": "لوحة تحكم لإدارة ومتابعة العمليات المدرسية",
-    "heroDescription": "نظام مركزي يساعدك على إدارة ومراقبة وتنظيم جميع العمليات المدرسية من مكان واحد.",
-
-    "quickDemoLogin": "دخول تجريبي سريع",
-
-    "passwordRequired": "يرجى إدخال كلمة السر",
-    "invalidCredentials": "بيانات الدخول غير صحيحة. يرجى التحقق والمحاولة مرة أخرى.",
-    "lockedButton": "حساب مقفل ({seconds} ثانية)",
-
-    "forgotPasswordTitle": "استرجاع كلمة السر",
-    "forgotPasswordDescription": "أدخل رقم الهاتف المرتبط بحسابك لإرسال كود التحقق",
-    "phonePlaceholder": "رقم الهاتف",
-    "phoneRequired": "يرجى إدخال رقم الهاتف",
-    "phoneInvalid": "رقم الهاتف يجب أن يحتوي على أرقام فقط",
-    "phoneNotFound": "رقم الهاتف غير مسجل في النظام",
-    "sendCodeButton": "إرسال كود التحقق",
-    "sendingCode": "جاري الإرسال...",
-    "backToLogin": "العودة لتسجيل الدخول",
-
-    "verifyCodeTitle": "كود التحقق",
-    "verifyCodeDescription": "تم إرسال كود التحقق إلى رقم {phone}",
-    "codeIncomplete": "يرجى إدخال كود التحقق كاملاً",
-    "invalidCode": "كود التحقق غير صحيح أو منتهي الصلاحية",
-    "verifyButton": "تحقق",
-    "verifying": "جاري التحقق...",
-    "resendCode": "إعادة إرسال الكود",
-    "resendCodeTimer": "إعادة الإرسال بعد {seconds} ثانية",
-    "resendFailed": "فشل إعادة إرسال الكود",
-
-    "resetPasswordTitle": "إنشاء كلمة سر جديدة",
-    "resetPasswordDescription": "أدخل كلمة السر الجديدة وتأكيدها",
-    "newPasswordPlaceholder": "كلمة السر الجديدة",
-    "confirmPasswordPlaceholder": "تأكيد كلمة السر الجديدة",
-    "passwordMinLength": "كلمة السر يجب أن تكون 8 أحرف على الأقل",
-    "confirmPasswordRequired": "يرجى تأكيد كلمة السر",
-    "passwordsDoNotMatch": "كلمتا السر غير متطابقتين",
-    "resetPasswordButton": "حفظ كلمة السر الجديدة",
-    "resettingPassword": "جاري الحفظ...",
-    "resetFailed": "فشل إعادة تعيين كلمة السر",
-    "resetSuccessTitle": "تم تغيير كلمة السر",
-    "resetSuccessDescription": "سيتم توجيهك إلى شاشة الدخول الآن",
-
-    "firstTimeLoginTitle": "أهلاً بك لأول مرة",
-    "firstTimeLoginDescription": "مرحباً {name}، لنبدأ بإعداد بيانات مدرستك",
-    "firstTimeLoginHint": "هذه الخطوة تظهر مرة واحدة فقط. ستقوم بإدخال بيانات المدرسة الأساسية لإكمال تهيئة النظام.",
-    "continueToOnboarding": "متابعة إعداد المدرسة",
-
-    "onboardingTitle": "بيانات المدرسة",
-    "onboardingDescription": "أدخل البيانات الأساسية للمدرسة لإكمال الإعداد",
-    "schoolNamePlaceholder": "اسم المدرسة",
-    "schoolTypePlaceholder": "نوع المدرسة (حكومي / أهلي / دولي)",
-    "schoolAddressPlaceholder": "عنوان المدرسة",
-    "schoolPhonePlaceholder": "هاتف المدرسة",
-    "schoolEmailPlaceholder": "بريد المدرسة الإلكتروني",
-    "schoolNameRequired": "يرجى إدخال اسم المدرسة",
-    "schoolTypeRequired": "يرجى إدخال نوع المدرسة",
-    "schoolAddressRequired": "يرجى إدخال عنوان المدرسة",
-    "schoolPhoneRequired": "يرجى إدخال هاتف المدرسة",
-    "schoolEmailInvalid": "البريد الإلكتروني غير صحيح",
-    "userNotFound": "لم يتم العثور على بيانات المستخدم",
-    "onboardingFailed": "فشل حفظ بيانات المدرسة",
-    "savingSchool": "جاري الحفظ...",
-    "completeOnboarding": "إكمال الإعداد",
-
-    "offlineTitle": "لا يوجد اتصال بالإنترنت",
-    "offlineDescription": "يرجى التحقق من اتصالك بالإنترنت ثم إعادة المحاولة",
-    "retryButton": "إعادة المحاولة",
-
-    "loadingText": "جاري التحميل...",
-
-    "createAccount": "انشاء حساب",
-    "alreadyHaveAccount": "ليس لديك حساب؟",
-    "loginWithMyAccount": "تسجيل الدخول بحسابي",
-    "signupTitle": "إنشاء حساب جديد",
-    "signupDescription": "أنشئ حسابك للبدء في استخدام النظام",
-    "namePlaceholder": "الاسم الكامل",
-    "nameRequired": "يرجى إدخال الاسم",
-    "confirmPasswordPlaceholderSignup": "تأكيد كلمة السر",
-    "signupButton": "إنشاء الحساب",
-    "signingUp": "جاري إنشاء الحساب..."
+    "common": {
+      "loading": "جاري التحميل...",
+      "back": "رجوع"
+    },
+    "hero": {
+      "greeting": "أهلاً بك في نظام School-Management",
+      "titleLine1": "نظام الإدارة المدرسية",
+      "titleLine2": "School-Management",
+      "description": "لوحة تحكم واحدة لإدارة ومتابعة العمليات المدرسية: الطلاب، المدرسون، الجدول الدراسي، والامتحانات."
+    },
+    "demo": {
+      "label": "للتجربة: رقم الهاتف: {phone} / كلمة السر: {password}",
+      "button": "دخول تجريبي سريع"
+    },
+    "login": {
+      "title": "تسجيل الدخول",
+      "subtitleLine1": "الدخول مخصص لإدارة المدرسة",
+      "subtitleLine2": "والمشرفين المعتمدين",
+      "phonePlaceholder": "أدخل رقم الهاتف الخاص بك",
+      "passwordPlaceholder": "أدخل كلمة السر",
+      "forgotPassword": "نسيت كلمة السر؟",
+      "submit": "تسجيل الدخول",
+      "submitting": "جاري تسجيل الدخول...",
+      "footerQuestion": "ليس لديك حساب؟",
+      "footerLink": "إنشاء حساب"
+    },
+    "signup": {
+      "title": "إنشاء حساب",
+      "subtitleLine1": "أنشئ حسابك للبدء في استخدام",
+      "subtitleLine2": "نظام الإدارة المدرسية",
+      "phonePlaceholder": "أدخل رقم الهاتف الخاص بك",
+      "passwordPlaceholder": "أدخل كلمة السر",
+      "confirmPlaceholder": "أدخل تأكيد كلمة السر",
+      "submit": "إنشاء حساب",
+      "submitting": "جاري إنشاء الحساب...",
+      "footerQuestion": "لديك حساب؟",
+      "footerLink": "تسجيل الدخول بحسابي"
+    },
+    "forgot": {
+      "title": "استعادة كلمة السر",
+      "subtitleLine1": "أدخل رقم الهاتف المرتبط بحسابك",
+      "subtitleLine2": "لإرسال كود التحقق",
+      "phonePlaceholder": "أدخل رقم الهاتف الخاص بك",
+      "submit": "تأكيد رقم الهاتف",
+      "submitting": "جاري الإرسال...",
+      "phoneNotFound": "رقم الهاتف ليس لديه حساب مسجل!"
+    },
+    "otp": {
+      "title": "إدخال كود التحقق",
+      "subtitle": "أدخل الكود المكوّن من 6 أرقام المرسل إلى",
+      "submit": "تأكيد",
+      "verifying": "جاري التحقق...",
+      "resendPrefix": "يمكنك إعادة إرسال كود آخر بعد",
+      "resend": "إرسال كود آخر",
+      "invalidCode": "كود غير صحيح!"
+    },
+    "reset": {
+      "title": "إنشاء كلمة سر جديدة",
+      "subtitleLine1": "أدخل كلمة السر الجديدة",
+      "subtitleLine2": "وأكدها للمتابعة",
+      "passwordPlaceholder": "أدخل كلمة السر الجديدة",
+      "confirmPlaceholder": "أدخل تأكيد كلمة السر الجديدة",
+      "submit": "تأكيد",
+      "submitting": "جاري الحفظ..."
+    },
+    "errors": {
+      "phoneRequired": "يرجى إدخال رقم الهاتف",
+      "phoneInvalid": "رقم الهاتف يجب أن يكون 11 رقمًا ويبدأ بـ 01",
+      "passwordRequired": "يرجى إدخال كلمة السر",
+      "passwordMin": "كلمة السر يجب أن تكون 8 أحرف على الأقل",
+      "confirmRequired": "يرجى تأكيد كلمة السر",
+      "passwordsMismatch": "كلمتا السر غير متطابقتين",
+      "codeRequired": "يرجى إدخال الكود كاملاً",
+      "invalidCredentials": "بيانات الدخول غير صحيحة. يرجى التحقق والمحاولة مرة أخرى.",
+      "locked": "محاولات كثيرة. يمكنك المحاولة بعد {seconds} ثانية",
+      "generic": "حدث خطأ. يرجى المحاولة مرة أخرى"
+    },
+    "onboarding": {
+      "title": "إعداد هيكل المباني والمساحات:",
+      "subtitle": "يرجى إدخال هذه البيانات ويمكنك تعديلها في وقت لاحق!",
+      "confirm": "تأكيد",
+      "saving": "جاري الحفظ...",
+      "save": "حفظ",
+      "cancel": "إلغاء",
+      "building": {
+        "title": "إعداد المباني",
+        "subtitle": "أضف المباني الموجودة في المدرسة",
+        "add": "إضافة مبنى جديد",
+        "name": "اسم المبنى",
+        "code": "كود المبنى",
+        "floors": "عدد الأدوار",
+        "classrooms": "عدد الفصول",
+        "area": "المساحة الإجمالية (م²)"
+      },
+      "room": {
+        "title": "إعداد الغرف والمرافق",
+        "subtitle": "أضف الغرف والمرافق وحدد تجهيزات كل غرفة",
+        "add": "إضافة غرفة جديدة",
+        "name": "اسم الغرفة",
+        "type": "نوع الغرفة",
+        "building": "المبنى",
+        "floor": "الدور",
+        "capacity": "السعة القصوى",
+        "area": "المساحة (م²)",
+        "helper": "أضف التجهيزات المتاحة في هذه الغرفة",
+        "equipment": "التجهيزات",
+        "equipmentSmartBoard": "سبورة ذكية",
+        "equipmentAc": "تكييف",
+        "equipmentProjector": "جهاز عرض",
+        "equipmentInternet": "جهاز إنترنت",
+        "equipmentOther": "شيء آخر",
+        "typeClassroom": "فصل دراسي",
+        "typeLab": "معمل",
+        "typeOffice": "مكتب إداري",
+        "typeFacility": "مرفق"
+      },
+      "gate": {
+        "title": "إعداد البوابات والمخارج",
+        "subtitle": "أضف بوابات المدرسة والمخارج وحدد المسؤول عن كل بوابة",
+        "add": "إضافة بوابة جديدة",
+        "name": "اسم البوابة",
+        "type": "نوع البوابة",
+        "location": "الموقع الجغرافي",
+        "supervisor": "المراقب المسؤول",
+        "helper": "أدخل إحداثيات الموقع أو اسمه الوصفي",
+        "typeMain": "بوابة رئيسية",
+        "typeEmergency": "مخرج طوارئ",
+        "typeService": "بوابة خدمية"
+      },
+      "assembly": {
+        "title": "إعداد نقاط التجمع",
+        "subtitle": "أضف نقاط التجمع الآمنة في المدرسة",
+        "add": "إضافة نقطة تجمع",
+        "name": "اسم النقطة",
+        "location": "الموقع",
+        "capacity": "السعة الاستيعابية"
+      }
+    }
+  },
+  "Dashboard": {
+    "nav": {
+      "mainSection": "القائمة الرئيسية",
+      "otherSection": "أخرى",
+      "dashboard": "لوحة التحكم",
+      "students": "الطلاب",
+      "teachers": "المدرسين",
+      "employees": "الموظفين",
+      "schedule": "الجدول الدراسي",
+      "exams": "الامتحانات والمراجعات",
+      "settings": "الإعدادات",
+      "logout": "تسجيل الخروج"
+    },
+    "header": {
+      "searchPlaceholder": "ابحث عن طالب أو مدرس أو موظف",
+      "notifications": "الإشعارات",
+      "guest": "زائر",
+      "admin": "مدير النظام",
+      "supervisor": "مشرف معتمد"
+    },
+    "title": "وحدة التحكم",
+    "subtitle": "نظرة سريعة على حالة المدرسة اليوم",
+    "loadError": "تعذّر تحميل بيانات وحدة التحكم. يرجى إعادة المحاولة.",
+    "kpi": {
+      "meetings": "طلبات الاجتماعات",
+      "students": "جميع الطلاب",
+      "earnings": "الأرباح",
+      "sinceLastMonth": "مقارنة بالشهر الماضي"
+    },
+    "chart": {
+      "title": "النشاط الأسبوعي",
+      "subtitle": "حسب اليوم والجنس",
+      "empty": "لا توجد بيانات كافية لعرض الرسم البياني بعد",
+      "male": "طالب",
+      "female": "طالبة",
+      "days": {
+        "sat": "السبت",
+        "sun": "الأحد",
+        "mon": "الاثنين",
+        "tue": "الثلاثاء",
+        "wed": "الأربعاء",
+        "thu": "الخميس",
+        "fri": "الجمعة"
+      }
+    },
+    "performance": {
+      "staff": {
+        "title": "الموظفين",
+        "description": "أداء الموظفين هذا الشهر"
+      },
+      "teachers": {
+        "title": "المدرسين",
+        "description": "تفاعل المعلمين على التطبيق"
+      }
+    },
+    "quickActions": {
+      "title": "إجراءات سريعة",
+      "importData": "استيراد",
+      "appPassword": "إنشاء كلمة سر للتطبيقات",
+      "addStudent": "اضافة طالب",
+      "sendNotification": "إرسال إشعار لجميع المستخدمين",
+      "importDone": "تم تحميل بيانات الملف على لوحة التحكم",
+      "importFailed": "تعذر استيراد الملف، تأكد من صيغة ملف Excel",
+      "exportData": "تصدير",
+      "importInvalid": "الملف لا يطابق الأعمدة المتوقعة، نزّل ملف التصدير واملأه بنفس الأعمدة",
+      "exportDone": "تم تنزيل ملف Excel ببيانات لوحة التحكم",
+      "exportUnavailable": "لا توجد بيانات لتصديرها بعد"
+    },
+    "meetingRequestsTitle": "طلبات الاجتماعات",
+    "meetingRequestsEmpty": "لا توجد طلبات اجتماعات حالياً",
+    "meetingRequest": {
+      "new": "جديد",
+      "grade": "الصف",
+      "time": "الوقت",
+      "student": "الطالب",
+      "date": "الموعد",
+      "reasonLabel": "سبب الاجتماع:",
+      "reject": "رفض",
+      "accept": "قبول"
+    },
+    "notifications": {
+      "title": "الإشعارات",
+      "close": "إغلاق",
+      "loading": "جاري التحميل...",
+      "empty": "لا توجد إشعارات"
+    },
+    "appPassword": {
+      "title": "إنشاء كلمة سر للتطبيقات -School-Management",
+      "close": "إغلاق",
+      "types": {
+        "mobile": "تطبيق جوال",
+        "webParent": "تطبيق ويب (أب)",
+        "webMother": "تطبيق ويب (أم)",
+        "teachers": "تطبيق مدرسين",
+        "employees": "تطبيق موظفين"
+      },
+      "classNumbersPlaceholder": "أرقام الفصول الخاصة بالتطبيقات",
+      "passwordLabel": "كلمة السر:",
+      "regenerate": "توليد كلمة سر جديدة",
+      "save": "الشفاء",
+      "cancel": "إلغاء"
+    },
+    "sendNotification": {
+      "title": "إرسال إشعار لجميع المستخدمين",
+      "subtitle": "سيصل الإشعار لكل مستخدمي التطبيق",
+      "titlePlaceholder": "عنوان الإشعار",
+      "bodyPlaceholder": "نص الإشعار",
+      "submit": "إرسال",
+      "sending": "جاري الإرسال...",
+      "cancel": "إلغاء",
+      "close": "إغلاق",
+      "required": "يرجى إدخال العنوان والنص",
+      "failed": "تعذّر إرسال الإشعار. يرجى المحاولة مرة أخرى."
+    },
+    "notificationsPage": {
+      "title": "الإشعارات",
+      "empty": "لا توجد طلبات في هذا التصنيف",
+      "filters": {
+        "all": "الكل",
+        "new": "الجديد",
+        "accepted": "المقبول",
+        "rejected": "المرفوض"
+      }
+    }
+  },
+  "Students": {
+    "addTitle": "إضافة طالب جديد",
+    "close": "إغلاق",
+    "next": "تالية",
+    "confirm": "تأكيد",
+    "save": "حفظ الطالب",
+    "cancel": "إلغاء",
+    "sections": {
+      "student": "بيانات الطالب",
+      "guardian": "بيانات ولي الأمر",
+      "health": "البيانات الصحية"
+    },
+    "genders": {
+      "male": "ذكر",
+      "female": "أنثى"
+    },
+    "educationLevels": {
+      "primary": "المرحلة الابتدائية",
+      "preparatory": "المرحلة الإعدادية",
+      "secondary": "المرحلة الثانوية"
+    },
+    "fields": {
+      "fullName": "اسم الطالب",
+      "birthDate": "تاريخ الميلاد",
+      "gender": "الجنس",
+      "email": "البريد الإلكتروني",
+      "nationalId": "الرقم القومي للطالب",
+      "studentCode": "رقم التعريف (ID)",
+      "schoolCode": "كود الطالب",
+      "religion": "الديانة",
+      "address": "محل الإقامة",
+      "educationLevel": "المرحلة الدراسية",
+      "nationality": "الجنسية",
+      "fatherName": "اسم الأب",
+      "fatherEmail": "البريد الإلكتروني",
+      "fatherNationalId": "الرقم القومي للأب",
+      "fatherPhone": "رقم هاتف الأب",
+      "fatherNationality": "جنسية الأب",
+      "motherName": "اسم الأم",
+      "motherNationalId": "الرقم القومي للأم",
+      "motherPhone": "رقم هاتف الأم",
+      "motherEmail": "البريد الإلكتروني",
+      "motherNationality": "جنسية الأم",
+      "motherAddress": "محل الإقامة",
+      "chronicIllness": "مرض مزمن",
+      "height": "الطول",
+      "weight": "الوزن",
+      "bloodType": "فصيلة الدم",
+      "allergy": "الحساسية",
+      "dailyMedication": "أدوية يومية",
+      "doctorName": "اسم الطبيب",
+      "doctorPhone": "رقم الطبيب المعالج",
+      "hospital": "المستشفى"
+    },
+    "errors": {
+      "required": "هذا الحقل مطلوب",
+      "email": "أدخل بريد إلكتروني صحيح",
+      "nationalId": "الرقم القومي يجب أن يكون 14 رقم",
+      "phone": "أدخل رقم هاتف صحيح",
+      "saveFailed": "تعذر حفظ بيانات الطالب، حاول مرة أخرى"
+    },
+    "list": {
+      "title": "قائمة الطلاب",
+      "add": "إضافة",
+      "import": "استيراد",
+      "searchPlaceholder": "ابحث عن طالب",
+      "stage": "المرحلة",
+      "columns": {
+        "name": "الاسم",
+        "studentCode": "ID الطالب",
+        "grade": "الصف الدراسي",
+        "classRoom": "الفصل",
+        "email": "البريد الإلكتروني",
+        "gender": "الجنس",
+        "actions": "عمل",
+        "status": "حالة القيد"
+      },
+      "actions": {
+        "edit": "تعديل",
+        "view": "رؤية"
+      },
+      "status": {
+        "active": "نشط",
+        "suspended": "موقوف"
+      },
+      "stages": {
+        "primary": "الابتدائي",
+        "preparatory": "الاعدادي",
+        "secondary": "الثانوي"
+      },
+      "empty": "لا يوجد طلاب",
+      "loading": "جار التحميل...",
+      "rowsPerPage": "عدد الصفوف",
+      "page": "الصفحة",
+      "importError": "تعذر استيراد الملف. تأكد من الأعمدة المطلوبة.",
+      "previous": "السابق",
+      "next": "التالي",
+      "addStudent": "إضافة طالب"
+    },
+    "profile": {
+      "title": "بيانات الطالب",
+      "loading": "جارٍ تحميل بيانات الطالب...",
+      "notFound": "لا يوجد طالب بهذا الرقم",
+      "edit": "تعديل",
+      "actions": {
+        "notify": "إرسال إشعار للطالب و ولي الامر",
+        "edit": "تعديل بيانات الطالب",
+        "import": "استيراد",
+        "add": "إضافة"
+      },
+      "cards": {
+        "student": "بيانات الطالب :",
+        "guardian": "بيانات ولي الأمر :",
+        "health": "البيانات الصحية :",
+        "academic": "البيانات الأكاديمية :"
+      },
+      "genders": {
+        "male": "ذكر",
+        "female": "أنثى"
+      },
+      "fields": {
+        "fullName": "اسم الطالب",
+        "birthDate": "تاريخ الميلاد",
+        "gender": "الجنس",
+        "email": "البريد الالكتروني",
+        "nationalId": "الرقم القومي للطالب",
+        "studentCode": "الرقم التعريفي(ID)",
+        "egyptianNumber": "الرقم المصري للسوريا",
+        "religion": "الديانة",
+        "address": "محل الاقامة",
+        "educationLevel": "المرحلة الدراسية",
+        "nationality": "الجنسية",
+        "fatherName": "اسم الأب",
+        "fatherEmail": "البريد الالكتروني للأب",
+        "fatherNationalId": "الرقم القومي للأب",
+        "fatherPhone": "رقم هاتف الأب",
+        "relation": "صلة القرابة",
+        "fatherNationality": "جنسية الأب",
+        "motherName": "اسم الأم",
+        "motherEmail": "البريد الالكتروني للأم",
+        "motherNationalId": "الرقم القومي للأم",
+        "motherPhone": "رقم هاتف الأم",
+        "motherNationality": "جنسية الأم",
+        "weight": "الوزن",
+        "height": "الطول",
+        "chronicIllness": "مرض مزمن",
+        "dailyMedication": "علاج يومي",
+        "bloodType": "فصيلة الدم",
+        "allergy": "الحساسية",
+        "hospital": "المستشفى",
+        "doctorName": "الطبيب المعالج",
+        "doctorPhone": "رقم الطبيب المعالج",
+        "subjectsAndGrades": "المواد والدرجات",
+        "percentage": "النسبة المئوية",
+        "level": "المستوى الأكاديمي",
+        "studyYears": "سنوات الدراسة"
+      }
+    },
+    "edit": {
+      "title": "تعديل بيانات الطالب",
+      "save": "حفظ التعديل",
+      "cancel": "إلغاء",
+      "saved": "تم حفظ التعديل",
+      "failed": "تعذر حفظ التعديل",
+      "loading": "جارٍ تحميل بيانات الطالب...",
+      "notFound": "لا يوجد طالب بهذا الرقم",
+      "student": "بيانات الطالب :",
+      "guardian": "بيانات ولي الأمر :",
+      "health": "البيانات الصحية :",
+      "academic": "البيانات الدراسية :"
+    },
+    "enrollment": {
+      "title": "إدارة القيد والتسجيل",
+      "subtitle": "{name} - {grade}",
+      "loading": "جارٍ تحميل بيانات القيد...",
+      "notFound": "لا يوجد قيد لهذا الطالب",
+      "actions": {
+        "add": "إضافة",
+        "import": "استيراد"
+      },
+      "available": "الإجراءات المتاحة",
+      "buttons": {
+        "edit": "تعديل بيانات القيد",
+        "payment": "تسجيل دفعة مالية",
+        "print": "طباعة بيانات القيد",
+        "stop": "إيقاف القيد"
+      },
+      "paymentPending": "تسجيل الدفعات سيتاح عند بناء قسم المالية.",
+      "history": {
+        "title": "سجل القيد",
+        "columns": {
+          "grade": "الصف",
+          "year": "السنة الدراسية",
+          "status": "حالة القيد",
+          "absence": "عدد ايام الغياب"
+        },
+        "empty": "لا يوجد سجل قيد"
+      },
+      "summary": {
+        "title": "ملخص القيد",
+        "number": "رقم القيد",
+        "type": "نوع القيد",
+        "officer": "الموظف المسؤول عن القيد",
+        "status": "حالة القيد",
+        "date": "تاريخ القيد"
+      },
+      "exceptions": {
+        "title": "الاستثناءات والقرارات الإدارية",
+        "discounts": "الخصومات",
+        "deviceDiscount": "خصم الأجهزة",
+        "excellenceDiscount": "خصم التفوق الأكاديمي",
+        "exemptions": "الإعفاءات",
+        "suspension": "تعليق القيد",
+        "notes": "الملاحظات الإدارية"
+      },
+      "track": {
+        "title": "المسار الدراسي الزمني",
+        "joinYear": "سنة الالتحاق بالمدرسة",
+        "currentYear": "السنة الدراسية الحالية",
+        "currentGrade": "الصف والمرحلة الحالية",
+        "graduationYear": "سنة التخرج المتوقعة",
+        "remainingYears": "عدد السنوات المتبقية"
+      },
+      "fees": {
+        "title": "ملخص المصروفات الدراسية",
+        "total": "إجمالي المصروفات الدراسية",
+        "paid": "المبلغ المدفوع",
+        "remaining": "المبلغ المتبقي",
+        "paymentStatus": "حالة السداد",
+        "lastPayment": "تاريخ آخر دفعة",
+        "nextDue": "موعد الاستحقاق القادم",
+        "currency": "جنية مصري",
+        "statuses": {
+          "paid": "مسدد",
+          "partial": "سداد جزئي",
+          "unpaid": "غير مسدد"
+        }
+      },
+      "stopDialog": {
+        "title": "هل انت متأكد من ايقاف القيد لهذا الطالب ؟",
+        "body": "عند إيقاف القيد سيتم إيقاف خدمة الدخول للمدرسين والارسال اشعار للطلاب بذلك الأمر.",
+        "confirm": "ايقاف القيد",
+        "cancel": "إلغاء",
+        "failed": "تعذر إيقاف القيد، حاول مرة أخرى"
+      },
+      "notice": {
+        "title": "إرسال إشعار للطالب و ولي الامر",
+        "placeholder": "اكتب محتوي الاشعار...",
+        "send": "إرسال",
+        "cancel": "إلغاء",
+        "close": "إغلاق",
+        "failed": "تعذر إرسال الإشعار، حاول مرة أخرى",
+        "empty": "اكتب محتوى الإشعار أولاً"
+      },
+      "importError": "تعذر استيراد الملف، حاول مرة أخرى"
+    },
+    "enrollmentEdit": {
+      "title": "تعديل القيد والتسجيل",
+      "loading": "جارٍ تحميل بيانات القيد...",
+      "notFound": "لا يوجد قيد لهذا الطالب",
+      "save": "حفظ التعديل",
+      "cancel": "إلغاء",
+      "saved": "تم حفظ التعديل",
+      "failed": "تعذر حفظ التعديل",
+      "cards": {
+        "record": "سجل القيد",
+        "summary": "ملخص القيد",
+        "exceptions": "الاستثناءات والقرارات الإدارية",
+        "track": "المسار الدراسي الزمني"
+      },
+      "groups": {
+        "discounts": "الخصومات",
+        "exemptions": "الإعفاءات",
+        "notes": "الملاحظات الإدارية"
+      },
+      "fields": {
+        "grade": "الصف",
+        "year": "السنة الدراسية",
+        "number": "رقم القيد",
+        "date": "تاريخ القيد",
+        "type": "نوع القيد",
+        "officer": "الموظف المسؤول عن القيد",
+        "deviceDiscount": "خصم الأجهزة",
+        "excellenceDiscount": "خصم التفوق الأكاديمي",
+        "exemptions": "الإعفاءات",
+        "notes": "الملاحظات الإدارية",
+        "joinYear": "سنة الالتحاق بالمدرسة",
+        "currentGrade": "الصف والمرحلة الحالية",
+        "remainingYears": "عدد السنوات المتبقية",
+        "currentYear": "السنة الدراسية الحالية",
+        "graduationYear": "سنة التخرج المتوقعة"
+      }
+    },
+    "notice": {
+      "title": "إرسال إشعار للطلاب و ولي الامر",
+      "close": "إغلاق",
+      "placeholder": "اكتب عنوان الاشعار...",
+      "send": "إرسال",
+      "cancel": "إلغاء",
+      "empty": "اكتب عنوان الاشعار أولاً",
+      "failed": "تعذر إرسال الإشعار، حاول مرة أخرى"
+    }
+  },
+  "Teachers": {
+    "genders": {
+      "male": "ذكر",
+      "female": "أنثى"
+    },
+    "cards": {
+      "personal": "البيانات الشخصية :",
+      "job": "البيانات الوظيفية :",
+      "academic": "البيانات العلمية :"
+    },
+    "fields": {
+      "fullName": "اسم المعلم",
+      "birthDate": "تاريخ الميلاد",
+      "gender": "الجنس",
+      "subject": "عمل المادة",
+      "nationalId": "رقم الهوية",
+      "teacherCode": "الرقم التعريفي (ID)",
+      "nationality": "الجنسية",
+      "religion": "الديانة",
+      "bloodType": "فصيلة الدم",
+      "email": "البريد الإلكتروني",
+      "phone": "رقم الهاتف",
+      "hireDate": "تاريخ التعيين",
+      "academicRank": "الدرجة العلمية عليا",
+      "monthlyLeaves": "الاجازات الشهرية",
+      "extraHour": "الساعة الاضافية",
+      "classes": "الصفوف المسئول عنها",
+      "baseDay": "اليوم الاساسي",
+      "salary": "الراتب",
+      "bonus": "العلاوة المستحق عنها",
+      "workHours": "عدد ساعات العمل",
+      "deduction": "الخصم",
+      "contractEndDate": "تاريخ انتهاء التعيين",
+      "qualification": "المؤهل",
+      "university": "اسم الجامعة",
+      "languages": "اللغات الإضافية",
+      "gpa": "التقدير التراكمي",
+      "certificates": "الشهادات",
+      "experienceYears": "عدد سنوات الخبرة",
+      "certificatesFile": "الشهادات المهنية المدرجة",
+      "qualificationFile": "ارفاق ملف (المؤهل)"
+    },
+    "list": {
+      "title": "قائمة المدرسين",
+      "addTeacher": "إضافة مدرس",
+      "add": "إضافة",
+      "import": "استيراد",
+      "searchPlaceholder": "ابحث عن مدرس",
+      "columns": {
+        "name": "الاسم",
+        "teacherCode": "المدرس ID",
+        "subjects": "المواد",
+        "specialization": "التخصص",
+        "email": "البريد الإلكتروني",
+        "gender": "الجنس",
+        "actions": "عمل"
+      },
+      "actions": {
+        "edit": "تعديل",
+        "view": "رؤية"
+      },
+      "empty": "لا يوجد مدرسون",
+      "loading": "جار التحميل...",
+      "rowsPerPage": "عدد الصفوف",
+      "page": "الصفحة",
+      "previous": "السابق",
+      "next": "التالي",
+      "noticeAll": "إرسال إشعار لجميع المدرسين"
+    },
+    "profile": {
+      "title": "بيانات المدرس",
+      "loading": "جارٍ تحميل بيانات المدرس...",
+      "notFound": "لا يوجد مدرس بهذا الرقم",
+      "edit": "تعديل",
+      "actions": {
+        "notify": "إرسال إشعار للمدرس",
+        "edit": "تعديل بيانات المدرس",
+        "import": "استيراد",
+        "add": "إضافة"
+      },
+      "cards": {
+        "personal": "البيانات الشخصية :",
+        "job": "البيانات الوظيفية :",
+        "academic": "البيانات العلمية :"
+      }
+    },
+    "edit": {
+      "title": "تعديل بيانات المدرس",
+      "loading": "جارٍ تحميل بيانات المدرس...",
+      "notFound": "لا يوجد مدرس بهذا الرقم",
+      "confirm": "تأكيد",
+      "cancel": "إلغاء",
+      "saved": "تم الحفظ",
+      "errors": {
+        "required": "هذا الحقل مطلوب",
+        "saveFailed": "تعذر حفظ البيانات، حاول مرة أخرى"
+      },
+      "saveAll": "حفظ التعديل",
+      "cancelAll": "إلغاء",
+      "cards": {
+        "personal": "البيانات الشخصية :",
+        "job": "البيانات الوظيفية :",
+        "academic": "البيانات العلمية :"
+      }
+    },
+    "add": {
+      "title": "إضافة مُدرس جديد:",
+      "close": "إغلاق",
+      "confirm": "تأكيد",
+      "cancel": "إلغاء",
+      "saved": "تم الحفظ",
+      "errors": {
+        "required": "هذا الحقل مطلوب",
+        "saveFailed": "تعذر حفظ البيانات، حاول مرة أخرى"
+      }
+    },
+    "notice": {
+      "title": "إرسال إشعار للمدرس:",
+      "close": "إغلاق",
+      "placeholder": "اكتب محتوى الإشعار.",
+      "send": "إرسال",
+      "cancel": "إلغاء",
+      "empty": "اكتب محتوى الإشعار أولاً",
+      "failed": "تعذر إرسال الإشعار، حاول مرة أخرى"
+    },
+    "noticeAll": {
+      "title": "إرسال إشعار لجميع المدرسين:",
+      "close": "إغلاق",
+      "placeholder": "اكتب محتوى الإشعار.",
+      "send": "إرسال",
+      "cancel": "إلغاء",
+      "empty": "اكتب محتوى الإشعار أولاً",
+      "failed": "تعذر إرسال الإشعار، حاول مرة أخرى"
+    }
+  },
+  "Employees": {
+    "genders": {
+      "male": "ذكر",
+      "female": "أنثى"
+    },
+    "cards": {
+      "personal": "البيانات الشخصية :",
+      "job": "البيانات الوظيفية :",
+      "academic": "البيانات العلمية :"
+    },
+    "fields": {
+      "fullName": "اسم الموظف",
+      "birthDate": "تاريخ الميلاد",
+      "gender": "الجنس",
+      "nationalId": "رقم الهوية",
+      "employeeCode": "الرقم التعريفي ⁦(ID)⁩",
+      "nationality": "الجنسية",
+      "religion": "الديانة",
+      "bloodType": "فصيلة الدم",
+      "password": "كلمة السر",
+      "email": "البريد الإلكتروني",
+      "phone": "رقم الهاتف",
+      "hireDate": "تاريخ التعيين",
+      "academicRank": "الدرجة العلمية عليا",
+      "monthlyLeaves": "الاجازات الشهرية",
+      "extraHour": "الساعة الاضافية",
+      "classes": "الصفوف المسئول عنها",
+      "baseDay": "اليوم الاساسي",
+      "salary": "الراتب",
+      "bonus": "العلاوة المستحق عنها",
+      "workHours": "عدد ساعات العمل",
+      "deduction": "الخصم",
+      "contractEndDate": "تاريخ انتهاء التعيين",
+      "qualification": "المؤهل",
+      "university": "اسم الجامعة",
+      "languages": "اللغات الإضافية",
+      "gpa": "التقدير التراكمي",
+      "certificates": "الشهادات",
+      "experienceYears": "عدد سنوات الخبرة",
+      "certificatesFile": "الشهادات المهنية المدرجة",
+      "qualificationFile": "ارفاق ملف (المؤهل)",
+      "department": "القسم"
+    },
+    "list": {
+      "title": "قائمة الموظفين",
+      "addEmployee": "إضافة موظف",
+      "add": "إضافة",
+      "import": "استيراد",
+      "searchPlaceholder": "ابحث عن موظف",
+      "columns": {
+        "name": "الاسم",
+        "employeeCode": "الموظف ID",
+        "jobType": "نوع الوظيفة",
+        "email": "البريد الإلكتروني",
+        "gender": "الجنس",
+        "permissions": "صلاحيات الموظف",
+        "actions": "عمل"
+      },
+      "actions": {
+        "edit": "تعديل",
+        "view": "رؤية",
+        "permissions": "الصلاحيات"
+      },
+      "empty": "لا يوجد موظفون",
+      "loading": "جار التحميل...",
+      "rowsPerPage": "عدد الصفوف",
+      "page": "الصفحة",
+      "previous": "السابق",
+      "next": "التالي",
+      "noticeAll": "إرسال إشعار لجميع الموظفين",
+      "jobTypes": {
+        "manager": "المديرين",
+        "hr": "الموارد البشرية",
+        "affairs": "الشؤون",
+        "accountant": "المحاسبين"
+      }
+    },
+    "profile": {
+      "title": "بيانات الموظف",
+      "loading": "جارٍ تحميل بيانات الموظف...",
+      "notFound": "لا يوجد موظف بهذا الرقم",
+      "edit": "تعديل",
+      "actions": {
+        "notify": "إرسال إشعار للموظف",
+        "edit": "تعديل بيانات الموظف",
+        "import": "استيراد",
+        "add": "إضافة",
+        "permissions": "الصلاحيات"
+      },
+      "cards": {
+        "personal": "البيانات الشخصية :",
+        "job": "البيانات الوظيفية :",
+        "academic": "البيانات العلمية :"
+      }
+    },
+    "edit": {
+      "title": "تعديل بيانات الموظف",
+      "loading": "جارٍ تحميل بيانات الموظف...",
+      "notFound": "لا يوجد موظف بهذا الرقم",
+      "confirm": "تأكيد",
+      "cancel": "إلغاء",
+      "saved": "تم الحفظ",
+      "errors": {
+        "required": "هذا الحقل مطلوب",
+        "saveFailed": "تعذر حفظ البيانات، حاول مرة أخرى"
+      },
+      "saveAll": "حفظ التعديل",
+      "cancelAll": "إلغاء",
+      "cards": {
+        "personal": "البيانات الشخصية :",
+        "job": "البيانات الوظيفية :",
+        "academic": "البيانات العلمية :"
+      }
+    },
+    "add": {
+      "title": "إضافة مُوظف جديد:",
+      "close": "إغلاق",
+      "confirm": "تأكيد",
+      "cancel": "إلغاء",
+      "saved": "تم الحفظ",
+      "errors": {
+        "required": "هذا الحقل مطلوب",
+        "saveFailed": "تعذر حفظ البيانات، حاول مرة أخرى"
+      },
+      "cards": {
+        "personal": "البيانات الشخصية :",
+        "job": "البيانات الوظيفية :",
+        "academic": "البيانات العلمية :"
+      }
+    },
+    "notice": {
+      "title": "إرسال إشعار للموظف:",
+      "close": "إغلاق",
+      "placeholder": "اكتب محتوى الإشعار.",
+      "send": "إرسال",
+      "cancel": "إلغاء",
+      "empty": "اكتب محتوى الإشعار أولاً",
+      "failed": "تعذر إرسال الإشعار، حاول مرة أخرى"
+    },
+    "noticeAll": {
+      "title": "إرسال إشعار لجميع الموظفين:",
+      "close": "إغلاق",
+      "placeholder": "اكتب محتوى الإشعار.",
+      "send": "إرسال",
+      "cancel": "إلغاء",
+      "empty": "اكتب محتوى الإشعار أولاً",
+      "failed": "تعذر إرسال الإشعار، حاول مرة أخرى"
+    },
+    "permissions": {
+      "title": "صلاحيات الموظف :",
+      "section": "القسم",
+      "edit": "تعديل",
+      "view": "رؤية",
+      "selectAll": "تحديد الكل",
+      "save": "حفظ",
+      "cancel": "إلغاء",
+      "saved": "تم حفظ الصلاحيات",
+      "loading": "جار التحميل...",
+      "editCard": "تعديل بيانات الموظف",
+      "rows": {
+        "studentsBasic": "البيانات الأساسية للطلاب",
+        "studentsAcademic": "البيانات الأكاديمية",
+        "enrollment": "التسجيل و القيد",
+        "teacherPersonal": "البيانات الشخصية للمعلم",
+        "employeePersonal": "البيانات الشخصية للموظف",
+        "classrooms": "الفصول الدراسية",
+        "examsResults": "مواعيد الاختبارات و النتائج"
+      }
+    }
+  },
+  "Schedule": {
+    "actions": {
+      "add": "اضافة",
+      "import": "استيراد"
+    },
+    "calendar": {
+      "addLesson": "اضف حصة",
+      "previousMonth": "الشهر السابق",
+      "nextMonth": "الشهر التالي"
+    },
+    "filters": {
+      "stage": "المرحلة",
+      "grade": "الصف",
+      "classLabel": "اختر او اكتب الفصل",
+      "classPlaceholder": "مثال: فصل 51",
+      "subjectLabel": "اختر او اكتب المادة",
+      "subjectPlaceholder": "مثال: لغة عربية",
+      "periodLabel": "اختر او اكتب الحصة",
+      "periodPlaceholder": "مثال: الحصة 1",
+      "teacherLabel": "اختر او اكتب المدرس",
+      "teacherPlaceholder": "مثال: محمد علي",
+      "confirm": "تأكيد"
+    },
+    "dayPeriods": {
+      "title": "حصص اليوم :",
+      "empty": "لا توجد حصص اليوم"
+    },
+    "grid": {
+      "caption": "جدول الحصص الأسبوعي",
+      "break": "فسحة",
+      "period": "الحصة {order} ({time})"
+    },
+    "days": {
+      "saturday": "السبت",
+      "sunday": "الاحد",
+      "monday": "الأثنين",
+      "tuesday": "الثلاثاء",
+      "wednesday": "الأربعاء",
+      "thursday": "الخميس"
+    },
+    "loading": "جارٍ تحميل الجدول الدراسي..."
+  },
+  "Exams": {
+    "actions": {
+      "add": "اضافة",
+      "import": "استيراد",
+      "addExam": "اضف امتحان",
+      "addRevision": "اضف مراجعة"
+    },
+    "calendar": {
+      "addExam": "اضف امتحان",
+      "previousMonth": "الشهر السابق",
+      "nextMonth": "الشهر التالي"
+    },
+    "filters": {
+      "stage": "المرحلة",
+      "grade": "الصف",
+      "classLabel": "اختر او اكتب الفصل",
+      "classPlaceholder": "مثال: فصل 51",
+      "subjectLabel": "اختر او اكتب المادة",
+      "subjectPlaceholder": "مثال: لغة عربية",
+      "from": "من",
+      "to": "الى",
+      "invigilatorLabel": "اختر او اكتب المراقب",
+      "invigilatorPlaceholder": "مثال: محمد علي",
+      "confirm": "تأكيد"
+    },
+    "dayExams": {
+      "title": "امتحانات اليوم :",
+      "empty": "لا توجد امتحانات اليوم",
+      "exam": "امتحان",
+      "revision": "مراجعة"
+    },
+    "grid": {
+      "caption": "جدول الامتحانات و المراجعات الأسبوعي",
+      "break": "فسحة",
+      "period": "الحصة {order} ({time})"
+    },
+    "days": {
+      "saturday": "السبت",
+      "sunday": "الاحد",
+      "monday": "الأثنين",
+      "tuesday": "الثلاثاء",
+      "wednesday": "الأربعاء",
+      "thursday": "الخميس"
+    },
+    "loading": "جارٍ تحميل جدول الامتحانات..."
+  },
+  "Settings": {
+    "tabs": {
+      "profile": "الملف الشخصى",
+      "performance": "الاداء",
+      "security": "الامان"
+    },
+    "card": {
+      "languages": "اللغات"
+    },
+    "fields": {
+      "fullName": "اسمك",
+      "username": "اسم المستخدم",
+      "nationalId": "(ID)",
+      "email": "البريد الالكترونى",
+      "password": "كلمة السر",
+      "passwordHint": "لا يمكن عرض كلمة السر المحفوظة",
+      "birthDate": "تاريخ الميلاد",
+      "phone": "رقم الهاتف",
+      "address": "العنوان",
+      "country": "البلد",
+      "save": "حفظ التعديلات",
+      "cancel": "الغاء"
+    },
+    "errors": {
+      "required": "هذا الحقل مطلوب",
+      "email": "بريد الكترونى غير صحيح",
+      "phone": "رقم هاتف غير صحيح",
+      "saveFailed": "تعذر حفظ التعديلات"
+    },
+    "loading": "جارٍ تحميل الملف الشخصى..."
   }
 }

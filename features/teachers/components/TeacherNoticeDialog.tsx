@@ -1,0 +1,86 @@
+'use client';
+
+import { Send, X } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import { useState } from 'react';
+
+import { Button } from '@/components/ui/Button';
+
+import { useSendTeacherNotice } from '../hooks/useSendTeacherNotice';
+
+export interface TeacherNoticeDialogProps {
+  teacherId: string;
+  onClose: () => void;
+}
+
+/** The notice dialog behind بيانات المدرس's إرسال إشعار للمدرس button. */
+export function TeacherNoticeDialog({ teacherId, onClose }: TeacherNoticeDialogProps) {
+  const t = useTranslations('Teachers.notice');
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const send = useSendTeacherNotice(teacherId);
+
+  function handleSend() {
+    if (!message.trim()) {
+      setError(t('empty'));
+      return;
+    }
+    setError(null);
+    send.mutate(
+      { message: message.trim() },
+      { onSuccess: onClose, onError: () => setError(t('failed')) }
+    );
+  }
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={t('title')}
+      className="w-full max-w-[590px] rounded-lg-2 border border-stroke bg-white p-6 shadow-card"
+    >
+      <div className="flex items-center justify-between gap-4">
+        <h2 className="text-lg font-bold text-text-color">{t('title')}</h2>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label={t('close')}
+          className="flex h-6 w-6 items-center justify-center rounded-sm text-gray transition-colors hover:text-text-color"
+        >
+          <X size={18} aria-hidden="true" />
+        </button>
+      </div>
+
+      <label className="mt-5 block">
+        <span className="sr-only">{t('title')}</span>
+        <textarea
+          value={message}
+          rows={4}
+          placeholder={t('placeholder')}
+          onChange={(event) => {
+            setMessage(event.target.value);
+            setError(null);
+          }}
+          className="w-full resize-none rounded-md border border-form-box-border bg-input-field-fill px-4 py-3 text-sm leading-6 text-text-color placeholder:text-gray focus:outline-none"
+        />
+      </label>
+
+      {error ? <p className="mt-2 text-sm text-error-500">{error}</p> : null}
+
+      <div className="mt-5 flex items-center justify-end gap-2">
+        <Button variant="outline" size="small" iconLeft={<X size={16} />} onClick={onClose}>
+          {t('cancel')}
+        </Button>
+        <Button
+          variant="primary"
+          size="small"
+          iconLeft={<Send size={16} />}
+          onClick={handleSend}
+          loading={send.isPending}
+        >
+          {t('send')}
+        </Button>
+      </div>
+    </div>
+  );
+}

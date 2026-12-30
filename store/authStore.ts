@@ -6,6 +6,7 @@ type User = {
   name: string;
   role: string;
   schoolId: string;
+  isOnboarded: boolean;
 };
 
 type AuthState = {
@@ -13,6 +14,7 @@ type AuthState = {
   token: string | null;
   isAuthenticated: boolean;
   setAuth: (user: User, token: string) => void;
+  setOnboarded: () => void;
   clearAuth: () => void;
 };
 
@@ -24,6 +26,10 @@ export const useAuthStore = create<AuthState>()(
       isAuthenticated: false,
       setAuth: (user, token) =>
         set({ user, token, isAuthenticated: true }),
+      setOnboarded: () =>
+        set((state) => ({
+          user: state.user ? { ...state.user, isOnboarded: true } : null,
+        })),
       clearAuth: () =>
         set({ user: null, token: null, isAuthenticated: false }),
     }),
