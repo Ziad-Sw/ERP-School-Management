@@ -620,7 +620,8 @@
       "rowsPerPage": "Rows per page",
       "page": "Page",
       "previous": "Previous",
-      "next": "Next"
+      "next": "Next",
+      "noticeAll": "Send a notice to all teachers"
     },
     "profile": {
       "title": "Teacher data",
@@ -644,7 +645,9 @@
       "errors": {
         "required": "This field is required",
         "saveFailed": "Could not save, try again"
-      }
+      },
+      "saveAll": "Save changes",
+      "cancelAll": "Cancel"
     },
     "add": {
       "title": "Add a new teacher:",
@@ -665,6 +668,15 @@
       "cancel": "Cancel",
       "empty": "Write the notice first",
       "failed": "Could not send the notice, try again"
+    },
+    "noticeAll": {
+      "title": "Send a notice to all teachers:",
+      "close": "Close",
+      "placeholder": "Write the notice content.",
+      "send": "Send",
+      "cancel": "Cancel",
+      "empty": "Write the notice content first",
+      "failed": "The notice could not be sent, try again"
     }
   }
 }

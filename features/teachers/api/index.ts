@@ -136,3 +136,12 @@ export async function sendTeacherNotice(
   });
   return res.data;
 }
+
+/** Frame إرسال إشعار لجميع المدرسين: one notice to every teacher on the list. */
+export async function sendAllTeachersNotice(message: string): Promise<{ ok: true }> {
+  const res = await apiClient<ApiEnvelope<{ ok: true }>>('/teachers/notices', {
+    method: 'POST',
+    body: { message },
+  });
+  return res.data;
+}

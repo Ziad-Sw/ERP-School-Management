@@ -1,6 +1,6 @@
 'use client';
 
-import { ChevronLeft, ChevronRight, CirclePlus, FileUp, Plus, Search } from 'lucide-react';
+import { ChevronLeft, ChevronRight, CirclePlus, FileUp, Plus, Search, Send } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
@@ -9,6 +9,7 @@ import { useAuthHydrated } from '@/hooks/useAuthHydrated';
 import { useRouter } from '@/lib/i18n/navigation';
 import { useAuthStore } from '@/store/authStore';
 
+import { AllTeachersNoticeDialog } from '../components/AllTeachersNoticeDialog';
 import { TeachersTable } from '../components/TeachersTable';
 import { useTeachers } from '../hooks/useTeachers';
 import type { TeacherListItem } from '../types';
@@ -25,6 +26,7 @@ export function TeachersPage() {
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(100);
+  const [noticeOpen, setNoticeOpen] = useState(false);
 
   const teachers = useTeachers({ search, page, pageSize });
 
@@ -54,14 +56,24 @@ export function TeachersPage() {
       </header>
 
       <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
-        <Button
-          variant="primary"
-          size="small"
-          iconLeft={<CirclePlus size={18} />}
-          onClick={() => router.push('/teachers/new')}
-        >
-          {t('addTeacher')}
-        </Button>
+        <span className="flex flex-wrap items-center gap-2">
+          <Button
+            variant="primary"
+            size="small"
+            iconLeft={<Send size={18} />}
+            onClick={() => setNoticeOpen(true)}
+          >
+            {t('noticeAll')}
+          </Button>
+          <Button
+            variant="primary"
+            size="small"
+            iconLeft={<CirclePlus size={18} />}
+            onClick={() => router.push('/teachers/new')}
+          >
+            {t('addTeacher')}
+          </Button>
+        </span>
 
         <span className="flex items-center gap-2">
           <Button variant="outline" size="small" iconLeft={<FileUp size={18} />}>
@@ -161,6 +173,11 @@ export function TeachersPage() {
           </button>
         </nav>
       </section>
+      {noticeOpen ? (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+          <AllTeachersNoticeDialog onClose={() => setNoticeOpen(false)} />
+        </div>
+      ) : null}
     </div>
   );
 }

@@ -1,8 +1,10 @@
 'use client';
 
+import { Save, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
+import { Button } from '@/components/ui/Button';
 import { useAuthHydrated } from '@/hooks/useAuthHydrated';
 import { useRouter } from '@/lib/i18n/navigation';
 import { useAuthStore } from '@/store/authStore';
@@ -73,6 +75,36 @@ export function TeacherEditPage({ teacherId }: { teacherId: string }) {
     setError(null);
   }
 
+  /** Frame footer: one save across the three cards, then back to the profile. */
+  function handleSaveAll() {
+    if (!values) return;
+    if (!values.fullName.trim() || !values.email.trim()) {
+      setError({ card: 'personal', message: t('errors.required') });
+      return;
+    }
+
+    setError(null);
+    setSavingCard('personal');
+    update.mutate(
+      {
+        ...toUpdateTeacherInput('personal', values),
+        ...toUpdateTeacherInput('job', values),
+        ...toUpdateTeacherInput('academic', values),
+      },
+      {
+        onSuccess: (profile) => {
+          setValues(toTeacherFormValues(profile));
+          setSavingCard(null);
+          router.push(`/teachers/${teacherId}`);
+        },
+        onError: () => {
+          setSavingCard(null);
+          setError({ card: 'personal', message: t('errors.saveFailed') });
+        },
+      }
+    );
+  }
+
   function handleConfirm(card: TeacherCardKey) {
     if (!values) return;
     if (card === 'personal') {
@@ -119,6 +151,26 @@ export function TeacherEditPage({ teacherId }: { teacherId: string }) {
           <TeacherCardFieldsEditable card={card} values={values} onChange={handleChange} />
         </TeacherFormCard>
       ))}
+
+      <div className="flex items-center justify-end gap-2">
+        <Button
+          variant="outline"
+          size="small"
+          iconLeft={<X size={16} />}
+          onClick={() => router.push(`/teachers/${teacherId}`)}
+        >
+          {t('cancelAll')}
+        </Button>
+        <Button
+          variant="primary"
+          size="small"
+          iconLeft={<Save size={16} />}
+          onClick={handleSaveAll}
+          loading={savingCard === 'personal'}
+        >
+          {t('saveAll')}
+        </Button>
+      </div>
     </div>
   );
 }

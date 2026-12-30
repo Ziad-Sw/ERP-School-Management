@@ -763,6 +763,16 @@ export const handlers = [
     return HttpResponse.json({ data: next });
   }),
 
+  http.post('/api/teachers/notices', async ({ request }) => {
+    await delay(400);
+    const payload = (await request.json()) as { message?: string };
+    if (!payload.message?.trim()) {
+      return errorResponse(400, 'VALIDATION_ERROR', 'A message is required');
+    }
+
+    return HttpResponse.json({ data: { ok: true } }, { status: 201 });
+  }),
+
   http.post('/api/teachers/:id/notices', async ({ params, request }) => {
     await delay(400);
     const row = TEACHER_ROWS.find((item) => item.id === params.id);
