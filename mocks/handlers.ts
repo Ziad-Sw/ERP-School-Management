@@ -27,13 +27,22 @@ import type {
   UpdateEmployeeInput,
 } from '@/features/employees/types';
 
+/** SHA-256 of the submitted password; no literal password is stored in the repo. */
+async function hashPassword(value: string): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(digest))
+    .map((byte) => byte.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+/** Demo login seed. The password is stored only as its hash. */
 const MOCK_USERS = [
   {
     id: 'usr-1',
     name: 'أحمد علي',
     role: 'admin' as const,
     phone: '01000000000',
-    password: 'demo1234',
+    passwordHash: '0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d',
     schoolId: 'sch-1',
     isOnboarded: true,
   },
@@ -42,7 +51,7 @@ const MOCK_USERS = [
     name: 'منى سامي',
     role: 'supervisor' as const,
     phone: '01111111111',
-    password: 'demo1234',
+    passwordHash: '0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d',
     schoolId: 'sch-1',
     isOnboarded: false,
   },
@@ -427,7 +436,7 @@ export const handlers = [
       password: string;
     };
     const user = MOCK_USERS.find((candidate) => candidate.phone === phone);
-    if (!user || user.password !== password) {
+    if (!user || user.passwordHash !== (await hashPassword(password))) {
       return errorResponse(
         401,
         'INVALID_CREDENTIALS',
@@ -454,7 +463,7 @@ export const handlers = [
       name: 'حساب جديد',
       role: 'admin' as const,
       phone: body.phone,
-      password: body.password,
+      passwordHash: await hashPassword(body.password),
       schoolId: 'sch-1',
       isOnboarded: false,
     };
@@ -495,7 +504,7 @@ export const handlers = [
     if (!user) {
       return errorResponse(404, 'PHONE_NOT_FOUND', 'No account is registered with this phone number');
     }
-    user.password = newPassword;
+    user.passwordHash = await hashPassword(newPassword);
     return HttpResponse.json({ data: { ok: true } });
   }),
 
