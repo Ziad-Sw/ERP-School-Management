@@ -185,7 +185,7 @@ export function TeacherEditPage({ teacherId }: { teacherId: string }) {
         <Button
           variant="outline"
           size="small"
-          iconLeft={<X size={16} />}
+          iconLeft={<X />}
           onClick={() => router.push(`/teachers/${teacherId}`)}
         >
           {t('cancelAll')}
@@ -193,7 +193,7 @@ export function TeacherEditPage({ teacherId }: { teacherId: string }) {
         <Button
           variant="primary"
           size="small"
-          iconLeft={<Save size={16} />}
+          iconLeft={<Save />}
           onClick={handleSaveAll}
           loading={savingCard === 'personal'}
         >

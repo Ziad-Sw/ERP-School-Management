@@ -89,16 +89,16 @@ export function TeachersTable({
                   onClick={() => onEdit(teacher)}
                   className="flex flex-col items-center gap-0.5 text-brand-500 transition-colors hover:text-brand-600"
                 >
-                  <Pencil size={16} aria-hidden="true" />
-                  <span className="text-[0.5rem]">{t('actions.edit')}</span>
+                  <Pencil aria-hidden="true" />
+                  <span className="text-xs">{t('actions.edit')}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => onView(teacher)}
                   className="flex flex-col items-center gap-0.5 text-gray transition-colors hover:text-text-color"
                 >
-                  <Eye size={16} aria-hidden="true" />
-                  <span className="text-[0.5rem]">{t('actions.view')}</span>
+                  <Eye aria-hidden="true" />
+                  <span className="text-xs">{t('actions.view')}</span>
                 </button>
               </span>
             </td>

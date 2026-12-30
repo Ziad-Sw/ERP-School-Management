@@ -70,7 +70,7 @@ export function EmployeePermissionsPage({ employeeId }: { employeeId: string }) 
                 onClick={() => router.push(`/employees/${employeeId}/edit`)}
                 className="absolute bottom-1 end-1 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-brand-500 text-white"
               >
-                <Pencil size={14} />
+                <Pencil />
               </button>
             </span>
             <p className="text-lg font-bold text-text-color">{employee.employeeName}</p>

@@ -108,7 +108,7 @@ export function StudentEnrollmentPage({ studentId }: { studentId: string }) {
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-start gap-3">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-alpha-brand-16 text-brand-500">
-            <ClipboardList size={22} aria-hidden="true" />
+            <ClipboardList aria-hidden="true" />
           </span>
           <div className="text-start">
             <h1 className="text-[1.6rem] font-bold text-text-color">{t('title')}</h1>
@@ -122,7 +122,7 @@ export function StudentEnrollmentPage({ studentId }: { studentId: string }) {
           <Button
             variant="outline"
             size="small"
-            iconLeft={<FileUp size={18} />}
+            iconLeft={<FileUp />}
             onClick={() => fileInput.current?.click()}
           >
             {t('actions.import')}
@@ -130,7 +130,7 @@ export function StudentEnrollmentPage({ studentId }: { studentId: string }) {
           <Button
             variant="outline"
             size="small"
-            iconLeft={<Plus size={18} />}
+            iconLeft={<Plus />}
             onClick={() => router.push('/students/new')}
           >
             {t('actions.add')}
@@ -152,13 +152,13 @@ export function StudentEnrollmentPage({ studentId }: { studentId: string }) {
 
       {importError ? <p className="text-sm text-error-500">{importError}</p> : null}
 
-      <EnrollmentCard title={t('available')} icon={<Info size={16} aria-hidden="true" />}>
+      <EnrollmentCard title={t('available')} icon={<Info aria-hidden="true" />}>
         <div className="grid gap-4 md:grid-cols-2">
           <Button
             variant="primary"
             size="medium"
             fullWidth
-            iconLeft={<Pencil size={18} />}
+            iconLeft={<Pencil />}
             onClick={() => router.push(`/students/${studentId}/enrollment/edit`)}
           >
             {t('buttons.edit')}
@@ -167,7 +167,7 @@ export function StudentEnrollmentPage({ studentId }: { studentId: string }) {
             variant="success"
             size="medium"
             fullWidth
-            iconLeft={<Wallet size={18} />}
+            iconLeft={<Wallet />}
             onClick={() => setPaymentNote(true)}
           >
             {t('buttons.payment')}
@@ -176,7 +176,7 @@ export function StudentEnrollmentPage({ studentId }: { studentId: string }) {
             variant="danger"
             size="medium"
             fullWidth
-            iconLeft={<CircleStop size={18} />}
+            iconLeft={<CircleStop />}
             onClick={() => setStopOpen(true)}
             disabled={isSuspended}
           >
@@ -186,7 +186,7 @@ export function StudentEnrollmentPage({ studentId }: { studentId: string }) {
             variant="info"
             size="medium"
             fullWidth
-            iconLeft={<Printer size={18} />}
+            iconLeft={<Printer />}
             onClick={() => window.print()}
           >
             {t('buttons.print')}
@@ -195,34 +195,34 @@ export function StudentEnrollmentPage({ studentId }: { studentId: string }) {
         {paymentNote ? <p className="mt-4 text-sm text-gray">{t('paymentPending')}</p> : null}
       </EnrollmentCard>
 
-      <EnrollmentCard title={t('history.title')} icon={<ClipboardList size={16} aria-hidden="true" />}>
+      <EnrollmentCard title={t('history.title')} icon={<ClipboardList aria-hidden="true" />}>
         <EnrollmentHistoryTable rows={historyRows} />
       </EnrollmentCard>
 
-      <EnrollmentCard title={t('summary.title')} icon={<Hash size={16} aria-hidden="true" />}>
+      <EnrollmentCard title={t('summary.title')} icon={<Hash aria-hidden="true" />}>
         <div className="grid gap-4 md:grid-cols-2">
-          <ProfileField icon={<Hash size={18} />} label={t('summary.number')} value={record.summary.enrollmentNumber} />
+          <ProfileField icon={<Hash />} label={t('summary.number')} value={record.summary.enrollmentNumber} />
           <ProfileField
-            icon={<ShieldCheck size={18} />}
+            icon={<ShieldCheck />}
             label={t('summary.status')}
             valueNode={
               <EnrollmentStatusPill status={record.summary.status} label={tList(`status.${record.summary.status}`)} />
             }
           />
-          <ProfileField icon={<Layers size={18} />} label={t('summary.type')} value={record.summary.type} />
-          <ProfileField icon={<CalendarDays size={18} />} label={t('summary.date')} value={record.summary.date} />
-          <ProfileField icon={<User size={18} />} label={t('summary.officer')} value={record.summary.officer} />
+          <ProfileField icon={<Layers />} label={t('summary.type')} value={record.summary.type} />
+          <ProfileField icon={<CalendarDays />} label={t('summary.date')} value={record.summary.date} />
+          <ProfileField icon={<User />} label={t('summary.officer')} value={record.summary.officer} />
         </div>
       </EnrollmentCard>
 
       <EnrollmentCard
         title={t('exceptions.title')}
-        icon={<ShieldCheck size={16} aria-hidden="true" />}
+        icon={<ShieldCheck aria-hidden="true" />}
       >
         <div className="grid gap-4 md:grid-cols-2">
           <div className="space-y-4 rounded-md border border-form-box-border p-4">
             <p className="flex items-center gap-2 text-sm font-bold text-text-color">
-              <Percent size={16} aria-hidden="true" className="text-brand-500" />
+              <Percent aria-hidden="true" className="text-brand-500" />
               {t('exceptions.discounts')}
             </p>
             <EnrollmentStat label={t('exceptions.deviceDiscount')} value={record.exceptions.deviceDiscount} />
@@ -233,21 +233,21 @@ export function StudentEnrollmentPage({ studentId }: { studentId: string }) {
           </div>
           <div className="space-y-4 rounded-md border border-form-box-border p-4">
             <p className="flex items-center gap-2 text-sm font-bold text-text-color">
-              <ShieldCheck size={16} aria-hidden="true" className="text-brand-500" />
+              <ShieldCheck aria-hidden="true" className="text-brand-500" />
               {t('exceptions.exemptions')}
             </p>
             <EnrollmentStat label={t('exceptions.exemptions')} value={record.exceptions.exemptions} />
           </div>
           <div className="space-y-4 rounded-md border border-form-box-border p-4">
             <p className="flex items-center gap-2 text-sm font-bold text-text-color">
-              <Pencil size={16} aria-hidden="true" className="text-brand-500" />
+              <Pencil aria-hidden="true" className="text-brand-500" />
               {t('exceptions.notes')}
             </p>
             <EnrollmentStat label={t('exceptions.notes')} value={record.exceptions.notes} />
           </div>
           <div className="space-y-4 rounded-md border border-form-box-border p-4">
             <p className="flex items-center gap-2 text-sm font-bold text-text-color">
-              <CircleStop size={16} aria-hidden="true" className="text-brand-500" />
+              <CircleStop aria-hidden="true" className="text-brand-500" />
               {t('exceptions.suspension')}
             </p>
             <EnrollmentStat label={t('exceptions.suspension')} value={record.exceptions.suspension} />
@@ -255,31 +255,31 @@ export function StudentEnrollmentPage({ studentId }: { studentId: string }) {
         </div>
       </EnrollmentCard>
 
-      <EnrollmentCard title={t('track.title')} icon={<CalendarDays size={16} aria-hidden="true" />}>
+      <EnrollmentCard title={t('track.title')} icon={<CalendarDays aria-hidden="true" />}>
         <div className="grid gap-4 md:grid-cols-2">
-          <ProfileField icon={<CalendarDays size={18} />} label={t('track.joinYear')} value={record.track.joinYear} />
-          <ProfileField icon={<CalendarDays size={18} />} label={t('track.currentYear')} value={record.track.currentYear} />
-          <ProfileField icon={<Layers size={18} />} label={t('track.currentGrade')} value={record.track.currentGrade} />
+          <ProfileField icon={<CalendarDays />} label={t('track.joinYear')} value={record.track.joinYear} />
+          <ProfileField icon={<CalendarDays />} label={t('track.currentYear')} value={record.track.currentYear} />
+          <ProfileField icon={<Layers />} label={t('track.currentGrade')} value={record.track.currentGrade} />
           <ProfileField
-            icon={<CalendarDays size={18} />}
+            icon={<CalendarDays />}
             label={t('track.graduationYear')}
             value={record.track.graduationYear}
           />
           <ProfileField
-            icon={<CalendarDays size={18} />}
+            icon={<CalendarDays />}
             label={t('track.remainingYears')}
             value={record.track.remainingYears}
           />
         </div>
       </EnrollmentCard>
 
-      <EnrollmentCard title={t('fees.title')} icon={<Wallet size={16} aria-hidden="true" />}>
+      <EnrollmentCard title={t('fees.title')} icon={<Wallet aria-hidden="true" />}>
         <div className="grid gap-4">
-          <ProfileField icon={<Wallet size={18} />} label={t('fees.total')} value={amount(record.fees.total)} />
-          <ProfileField icon={<Wallet size={18} />} label={t('fees.paid')} value={amount(record.fees.paid)} />
-          <ProfileField icon={<Wallet size={18} />} label={t('fees.remaining')} value={amount(record.fees.remaining)} />
+          <ProfileField icon={<Wallet />} label={t('fees.total')} value={amount(record.fees.total)} />
+          <ProfileField icon={<Wallet />} label={t('fees.paid')} value={amount(record.fees.paid)} />
+          <ProfileField icon={<Wallet />} label={t('fees.remaining')} value={amount(record.fees.remaining)} />
           <ProfileField
-            icon={<ShieldCheck size={18} />}
+            icon={<ShieldCheck />}
             label={t('fees.paymentStatus')}
             valueNode={
               <span
@@ -293,11 +293,11 @@ export function StudentEnrollmentPage({ studentId }: { studentId: string }) {
             }
           />
           <ProfileField
-            icon={<CalendarDays size={18} />}
+            icon={<CalendarDays />}
             label={t('fees.lastPayment')}
             value={record.fees.lastPaymentDate}
           />
-          <ProfileField icon={<CalendarDays size={18} />} label={t('fees.nextDue')} value={record.fees.nextDueDate} />
+          <ProfileField icon={<CalendarDays />} label={t('fees.nextDue')} value={record.fees.nextDueDate} />
         </div>
       </EnrollmentCard>
 

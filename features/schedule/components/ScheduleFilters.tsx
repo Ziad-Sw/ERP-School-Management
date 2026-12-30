@@ -92,7 +92,6 @@ export function ScheduleFilters({
               ))}
             </select>
             <ChevronDown
-              size={16}
               aria-hidden="true"
               className="pointer-events-none absolute end-2 top-1/2 -translate-y-1/2 text-gray"
             />
@@ -118,7 +117,6 @@ export function ScheduleFilters({
               ))}
             </select>
             <ChevronDown
-              size={16}
               aria-hidden="true"
               className="pointer-events-none absolute end-2 top-1/2 -translate-y-1/2 text-gray"
             />
@@ -147,7 +145,6 @@ export function ScheduleFilters({
                 ))}
               </select>
               <ChevronDown
-                size={16}
                 aria-hidden="true"
                 className="pointer-events-none absolute end-2 top-1/2 -translate-y-1/2 text-gray"
               />
@@ -176,7 +173,7 @@ export function ScheduleFilters({
         disabled={disabled || needsSlot}
         className="mt-4 flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-secondary-500 text-sm font-bold text-text-color-a-button transition-colors hover:bg-secondary-600 disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {disabled ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : null}
+        {disabled ? <Loader2 className="animate-spin" aria-hidden="true" /> : null}
         {disabled ? t('saving') : isEditing ? t('saveEdit') : t('confirm')}
       </button>
 

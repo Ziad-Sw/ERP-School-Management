@@ -34,7 +34,7 @@ export function AuthCard({ children, backHref, className }: AuthCardProps) {
           aria-label={t('back')}
           className="absolute end-[6.05rem] top-8 inline-flex h-6 w-6 items-center justify-center text-text-color transition-opacity hover:opacity-70"
         >
-          {isRtl ? <ArrowRight size={22} /> : <ArrowLeft size={22} />}
+          {isRtl ? <ArrowRight /> : <ArrowLeft />}
         </Link>
       )}
       {children}

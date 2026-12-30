@@ -58,6 +58,10 @@ export function MonthCalendar({
   onSelectDay?: (date: Date) => void;
 }) {
   const locale = useLocale();
+  // «Next month» sits at the inline-end and «previous» at the inline-start; the glyph
+  // follows the reading direction so each arrow points the way the month moves.
+  const NextIcon = locale === 'ar' ? ChevronLeft : ChevronRight;
+  const PreviousIcon = locale === 'ar' ? ChevronRight : ChevronLeft;
   const today = new Date();
   const [visible, setVisible] = useState({ year: today.getFullYear(), month: today.getMonth() });
 
@@ -83,7 +87,7 @@ export function MonthCalendar({
           onClick={() => shift(1)}
           className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-text-color hover:bg-alpha-brand-16"
         >
-          <ChevronRight size={18} aria-hidden="true" />
+          <NextIcon aria-hidden="true" />
         </button>
         <p className="text-base font-bold text-text-color">{monthLabel}</p>
         <button
@@ -92,7 +96,7 @@ export function MonthCalendar({
           onClick={() => shift(-1)}
           className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-text-color hover:bg-alpha-brand-16"
         >
-          <ChevronLeft size={18} aria-hidden="true" />
+          <PreviousIcon aria-hidden="true" />
         </button>
       </header>
 

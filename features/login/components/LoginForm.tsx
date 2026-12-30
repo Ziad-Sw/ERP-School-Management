@@ -118,7 +118,7 @@ export function LoginForm() {
           inputMode="tel"
           autoComplete="tel"
           maxLength={11}
-          icon={<Smartphone size={18} />}
+          icon={<Smartphone />}
           error={errors.phone?.message}
         />
         <AuthInput
@@ -128,7 +128,7 @@ export function LoginForm() {
           placeholder={t('login.passwordPlaceholder')}
           type="password"
           autoComplete="current-password"
-          icon={<Lock size={18} />}
+          icon={<Lock />}
           error={errors.password?.message}
         />
 

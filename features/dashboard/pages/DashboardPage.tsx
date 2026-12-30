@@ -74,17 +74,17 @@ export function DashboardPage() {
               value={number.format(data.earnings.amount)}
               changePercent={data.earnings.changePercent}
               changeLabel={t('kpi.sinceLastMonth')}
-              icon={<Wallet size={22} />}
+              icon={<Wallet className="icon-xl" />}
             />
             <KpiCard
               label={t('kpi.students')}
               value={number.format(data.totalStudents)}
-              icon={<GraduationCap size={22} />}
+              icon={<GraduationCap className="icon-xl" />}
             />
             <KpiCard
               label={t('kpi.meetings')}
               value={number.format(data.meetingRequests)}
-              icon={<CalendarClock size={22} />}
+              icon={<CalendarClock className="icon-xl" />}
             />
           </section>
 

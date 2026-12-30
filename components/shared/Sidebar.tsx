@@ -61,7 +61,7 @@ export function Sidebar({
           title={t(item.key)}
           onClick={onClose}
         >
-          <Icon size={20} aria-hidden="true" className="shrink-0" />
+          <Icon aria-hidden="true" className="icon-lg shrink-0" />
           <span className="whitespace-nowrap md:hidden lg:inline">{t(item.key)}</span>
         </Link>
       </li>
@@ -87,7 +87,7 @@ export function Sidebar({
         title={t('logout')}
         className="flex items-center gap-3 rounded-sm px-4 py-3 text-base text-error-500 transition-colors hover:bg-alpha-brand-16"
       >
-        <LogOut size={20} aria-hidden="true" className="shrink-0" />
+        <LogOut aria-hidden="true" className="shrink-0" />
         <span className="truncate md:hidden lg:inline">{t('logout')}</span>
       </button>
     </>

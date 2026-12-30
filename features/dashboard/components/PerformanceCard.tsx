@@ -42,12 +42,11 @@ export function PerformanceCard({
       />
 
       <div className="relative flex h-full flex-col justify-between gap-4">
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex items-center justify-between gap-4">
           <h3 className="text-start text-[1.6rem] font-medium leading-tight">{title}</h3>
           <Chevron
-            size={24}
             aria-hidden="true"
-            className="shrink-0 transition-transform duration-200 group-hover:scale-110"
+            className="icon-xl shrink-0 transition-transform duration-200 group-hover:scale-110"
           />
         </div>
 

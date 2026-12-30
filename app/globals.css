@@ -156,3 +156,58 @@ body {
   color: var(--color-text-color);
   font-family: var(--font-tajawal), sans-serif;
 }
+/*
+ * Icon scale.
+ * Every icon in the app is a lucide svg. Its size comes from one of these
+ * steps, written in rem so it follows the root cut, and each step is set
+ * against the text the icon sits beside rather than against a pixel guess:
+ *
+ *   --icon-sm   9.5px   inline with a caption, a table header, a small button
+ *   --icon-md  11.2px   the default: a field, a button, a row action, body text
+ *   --icon-lg  12.9px   a rail item, a card heading, a dialog's close control
+ *   --icon-xl    18px   a display icon that is the subject of its block
+ *   --icon-2xl   27px   a single confirmation mark
+ *
+ * A size passed as an svg attribute is overridden here, so the scale holds
+ * across the app; a component that needs another step says so with an
+ * .icon-* class or a utility class.
+ */
+:root {
+  --icon-sm: 0.85rem;
+  --icon-md: 1rem;
+  --icon-lg: 1.15rem;
+  --icon-xl: 1.6rem;
+  --icon-2xl: 2.4rem;
+}
+
+@layer base {
+  svg.lucide {
+    inline-size: var(--icon-md);
+    block-size: var(--icon-md);
+    flex: none;
+    vertical-align: middle;
+  }
+}
+
+@layer components {
+  .icon-sm {
+    inline-size: var(--icon-sm);
+    block-size: var(--icon-sm);
+  }
+  .icon-md {
+    inline-size: var(--icon-md);
+    block-size: var(--icon-md);
+  }
+  .icon-lg {
+    inline-size: var(--icon-lg);
+    block-size: var(--icon-lg);
+  }
+  .icon-xl {
+    inline-size: var(--icon-xl);
+    block-size: var(--icon-xl);
+  }
+  .icon-2xl {
+    inline-size: var(--icon-2xl);
+    block-size: var(--icon-2xl);
+  }
+}

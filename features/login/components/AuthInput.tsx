@@ -1,7 +1,7 @@
 'use client';
 
 import { Eye, EyeOff } from 'lucide-react';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { cn } from '@/lib/utils';
@@ -28,8 +28,13 @@ type AuthInputProps = {
 /**
  * Auth field. `pill` is the login card field (54px, radius 27, 1px stroke);
  * `boxed` is the school-setup field (68px, radius 8, 2px border, label above).
- * Icons sit on the inline-start edge, the password toggle on the inline-end
- * edge, so both mirror with the document direction.
+ *
+ * The leading icon and the password toggle share one 1.9rem box inset 0.6rem
+ * from each edge, so the two sit on the field's vertical centre, mirror with
+ * the document direction, and leave the text the same gap on both sides. Both
+ * are drawn at --icon-md, the same step the field's own text sits against.
+ * The box is lifted by 0.1rem because the placeholder's ink sits a hair below
+ * the geometric centre in both scripts, so the glyphs read level with it.
  */
 export function AuthInput({
   id,
@@ -50,6 +55,7 @@ export function AuthInput({
   className,
 }: AuthInputProps) {
   const locale = useLocale();
+  const t = useTranslations('Login');
   const dir = locale === 'ar' ? 'rtl' : 'ltr';
   const [revealed, setRevealed] = useState(false);
   const isPassword = type === 'password';
@@ -93,13 +99,13 @@ export function AuthInput({
               : isPill
                 ? 'border-stroke focus:border-brand-500'
                 : 'border-form-input-border focus:border-brand-300',
-            icon && 'ps-12',
-            isPassword && 'pe-12',
+            icon && 'ps-[2.75rem]',
+            isPassword && 'pe-[2.75rem]',
             'text-start'
           )}
         />
         {icon && (
-          <span className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-gray">
+          <span className="pointer-events-none absolute start-[0.6rem] top-[calc(50%+0.1rem)] flex h-[1.9rem] w-[1.9rem] -translate-y-1/2 items-center justify-center text-gray">
             {icon}
           </span>
         )}
@@ -107,11 +113,11 @@ export function AuthInput({
           <button
             type="button"
             onClick={() => setRevealed((v) => !v)}
-            tabIndex={-1}
-            aria-label={revealed ? 'hide password' : 'show password'}
-            className="absolute end-4 top-1/2 -translate-y-1/2 text-gray transition-opacity hover:opacity-70"
+            aria-label={revealed ? t('common.hidePassword') : t('common.showPassword')}
+            aria-pressed={revealed}
+            className="absolute end-[0.6rem] top-[calc(50%+0.1rem)] flex h-[1.9rem] w-[1.9rem] -translate-y-1/2 items-center justify-center rounded-full text-gray transition-colors hover:bg-alpha-brand-16"
           >
-            {revealed ? <EyeOff size={18} /> : <Eye size={18} />}
+            {revealed ? <EyeOff /> : <Eye />}
           </button>
         )}
       </div>

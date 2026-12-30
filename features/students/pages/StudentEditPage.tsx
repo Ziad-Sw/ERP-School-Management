@@ -211,7 +211,7 @@ export function StudentEditPage({ studentId }: { studentId: string }) {
         <Button
           variant="outline"
           size="small"
-          iconLeft={<FileUp size={18} />}
+          iconLeft={<FileUp />}
           onClick={() => router.push('/students')}
         >
           {tProfile('actions.import')}
@@ -219,7 +219,7 @@ export function StudentEditPage({ studentId }: { studentId: string }) {
         <Button
           variant="outline"
           size="small"
-          iconLeft={<Plus size={18} />}
+          iconLeft={<Plus />}
           onClick={() => router.push('/students/new')}
         >
           {tProfile('actions.add')}
@@ -238,19 +238,19 @@ export function StudentEditPage({ studentId }: { studentId: string }) {
         error={statusOf('student') === 'error' ? t('failed') : null}
       >
         <EditField
-          icon={<User size={18} />}
+          icon={<User />}
           label={tProfile('fields.fullName')}
           value={draft.fullName}
           onChange={setField('fullName')}
         />
         <EditField
-          icon={<CalendarDays size={18} />}
+          icon={<CalendarDays />}
           label={tProfile('fields.birthDate')}
           value={draft.birthDate}
           onChange={setField('birthDate')}
         />
         <EditField
-          icon={<User size={18} />}
+          icon={<User />}
           label={tProfile('fields.gender')}
           value={draft.gender}
           onChange={(value) =>
@@ -262,50 +262,50 @@ export function StudentEditPage({ studentId }: { studentId: string }) {
           ]}
         />
         <EditField
-          icon={<Mail size={18} />}
+          icon={<Mail />}
           label={tProfile('fields.email')}
           value={draft.email}
           onChange={setField('email')}
           type="email"
         />
         <EditField
-          icon={<CreditCard size={18} />}
+          icon={<CreditCard />}
           label={tProfile('fields.nationalId')}
           value={draft.nationalId}
           onChange={setField('nationalId')}
         />
         <EditField
-          icon={<Hash size={18} />}
+          icon={<Hash />}
           label={tProfile('fields.studentCode')}
           value={draft.studentCode}
           onChange={setField('studentCode')}
         />
         <EditField
-          icon={<CreditCard size={18} />}
+          icon={<CreditCard />}
           label={tProfile('fields.egyptianNumber')}
           value={draft.egyptianNumber}
           onChange={setField('egyptianNumber')}
         />
         <EditField
-          icon={<Heart size={18} />}
+          icon={<Heart />}
           label={tProfile('fields.religion')}
           value={draft.religion}
           onChange={setField('religion')}
         />
         <EditField
-          icon={<MapPin size={18} />}
+          icon={<MapPin />}
           label={tProfile('fields.address')}
           value={draft.address}
           onChange={setField('address')}
         />
         <EditField
-          icon={<BookOpen size={18} />}
+          icon={<BookOpen />}
           label={tProfile('fields.educationLevel')}
           value={draft.educationLevel}
           onChange={setField('educationLevel')}
         />
         <EditField
-          icon={<Flag size={18} />}
+          icon={<Flag />}
           label={tProfile('fields.nationality')}
           value={draft.nationality}
           onChange={setField('nationality')}
@@ -324,71 +324,71 @@ export function StudentEditPage({ studentId }: { studentId: string }) {
         error={statusOf('guardian') === 'error' ? t('failed') : null}
       >
         <EditField
-          icon={<User size={18} />}
+          icon={<User />}
           label={tProfile('fields.fatherName')}
           value={draft.fatherName}
           onChange={setField('fatherName')}
         />
         <EditField
-          icon={<Mail size={18} />}
+          icon={<Mail />}
           label={tProfile('fields.fatherEmail')}
           value={draft.fatherEmail}
           onChange={setField('fatherEmail')}
           type="email"
         />
         <EditField
-          icon={<CreditCard size={18} />}
+          icon={<CreditCard />}
           label={tProfile('fields.fatherNationalId')}
           value={draft.fatherNationalId}
           onChange={setField('fatherNationalId')}
         />
         <EditField
-          icon={<Phone size={18} />}
+          icon={<Phone />}
           label={tProfile('fields.fatherPhone')}
           value={draft.fatherPhone}
           onChange={setField('fatherPhone')}
           type="tel"
         />
         <EditField
-          icon={<Link2 size={18} />}
+          icon={<Link2 />}
           label={tProfile('fields.relation')}
           value={draft.fatherRelation}
           onChange={setField('fatherRelation')}
         />
         <EditField
-          icon={<Flag size={18} />}
+          icon={<Flag />}
           label={tProfile('fields.fatherNationality')}
           value={draft.fatherNationality}
           onChange={setField('fatherNationality')}
         />
         <EditField
-          icon={<User size={18} />}
+          icon={<User />}
           label={tProfile('fields.motherName')}
           value={draft.motherName}
           onChange={setField('motherName')}
         />
         <EditField
-          icon={<Mail size={18} />}
+          icon={<Mail />}
           label={tProfile('fields.motherEmail')}
           value={draft.motherEmail}
           onChange={setField('motherEmail')}
           type="email"
         />
         <EditField
-          icon={<CreditCard size={18} />}
+          icon={<CreditCard />}
           label={tProfile('fields.motherNationalId')}
           value={draft.motherNationalId}
           onChange={setField('motherNationalId')}
         />
         <EditField
-          icon={<Phone size={18} />}
+          icon={<Phone />}
           label={tProfile('fields.motherPhone')}
           value={draft.motherPhone}
           onChange={setField('motherPhone')}
           type="tel"
         />
         <EditField
-          icon={<Flag size={18} />}
+          icon={<Flag />}
           label={tProfile('fields.motherNationality')}
           value={draft.motherNationality}
           onChange={setField('motherNationality')}
@@ -407,55 +407,55 @@ export function StudentEditPage({ studentId }: { studentId: string }) {
         error={statusOf('health') === 'error' ? t('failed') : null}
       >
         <EditField
-          icon={<Heart size={18} />}
+          icon={<Heart />}
           label={tProfile('fields.weight')}
           value={draft.weight}
           onChange={setField('weight')}
         />
         <EditField
-          icon={<Hash size={18} />}
+          icon={<Hash />}
           label={tProfile('fields.height')}
           value={draft.height}
           onChange={setField('height')}
         />
         <EditField
-          icon={<AlertCircle size={18} />}
+          icon={<AlertCircle />}
           label={tProfile('fields.chronicIllness')}
           value={draft.chronicIllness}
           onChange={setField('chronicIllness')}
         />
         <EditField
-          icon={<Pill size={18} />}
+          icon={<Pill />}
           label={tProfile('fields.dailyMedication')}
           value={draft.dailyMedication}
           onChange={setField('dailyMedication')}
         />
         <EditField
-          icon={<Droplet size={18} />}
+          icon={<Droplet />}
           label={tProfile('fields.bloodType')}
           value={draft.bloodType}
           onChange={setField('bloodType')}
         />
         <EditField
-          icon={<AlertCircle size={18} />}
+          icon={<AlertCircle />}
           label={tProfile('fields.allergy')}
           value={draft.allergy}
           onChange={setField('allergy')}
         />
         <EditField
-          icon={<Building2 size={18} />}
+          icon={<Building2 />}
           label={tProfile('fields.hospital')}
           value={draft.hospital}
           onChange={setField('hospital')}
         />
         <EditField
-          icon={<Stethoscope size={18} />}
+          icon={<Stethoscope />}
           label={tProfile('fields.doctorName')}
           value={draft.doctorName}
           onChange={setField('doctorName')}
         />
         <EditField
-          icon={<Phone size={18} />}
+          icon={<Phone />}
           label={tProfile('fields.doctorPhone')}
           value={draft.doctorPhone}
           onChange={setField('doctorPhone')}
@@ -473,25 +473,25 @@ export function StudentEditPage({ studentId }: { studentId: string }) {
         saveDisabled
       >
         <EditField
-          icon={<List size={18} />}
+          icon={<List />}
           label={tProfile('fields.subjectsAndGrades')}
           value=""
           waiting
         />
         <EditField
-          icon={<Percent size={18} />}
+          icon={<Percent />}
           label={tProfile('fields.percentage')}
           value=""
           waiting
         />
         <EditField
-          icon={<GraduationCap size={18} />}
+          icon={<GraduationCap />}
           label={tProfile('fields.level')}
           value=""
           waiting
         />
         <EditField
-          icon={<CalendarDays size={18} />}
+          icon={<CalendarDays />}
           label={tProfile('fields.studyYears')}
           value=""
           waiting

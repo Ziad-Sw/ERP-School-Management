@@ -77,7 +77,7 @@ export function SignupForm() {
           inputMode="tel"
           autoComplete="tel"
           maxLength={11}
-          icon={<Smartphone size={18} />}
+          icon={<Smartphone />}
           error={errors.phone?.message}
         />
         <AuthInput
@@ -87,7 +87,7 @@ export function SignupForm() {
           placeholder={t('signup.passwordPlaceholder')}
           type="password"
           autoComplete="new-password"
-          icon={<Lock size={18} />}
+          icon={<Lock />}
           error={errors.password?.message}
         />
         <AuthInput
@@ -97,7 +97,7 @@ export function SignupForm() {
           placeholder={t('signup.confirmPlaceholder')}
           type="password"
           autoComplete="new-password"
-          icon={<Lock size={18} />}
+          icon={<Lock />}
           error={errors.confirmPassword?.message}
         />
 

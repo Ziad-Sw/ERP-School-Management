@@ -229,7 +229,7 @@ export function ExamFilters({
         disabled={disabled || needsSlot}
         className="mt-4 h-10 w-full cursor-pointer rounded-md bg-secondary-500 text-sm font-bold text-text-color-a-button transition-colors hover:bg-secondary-600 disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {disabled ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : null}
+        {disabled ? <Loader2 className="animate-spin" aria-hidden="true" /> : null}
         {disabled ? t('saving') : isEditing ? t('saveEdit') : t('confirm')}
       </button>
 

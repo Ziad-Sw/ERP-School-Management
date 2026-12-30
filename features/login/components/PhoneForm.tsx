@@ -86,7 +86,7 @@ export function PhoneForm() {
           inputMode="tel"
           autoComplete="tel"
           maxLength={11}
-          icon={<Smartphone size={18} />}
+          icon={<Smartphone />}
           error={errors.phone?.message ?? phoneError}
         />
 

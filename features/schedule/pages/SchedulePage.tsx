@@ -238,10 +238,10 @@ export function SchedulePage() {
 
         <div className="flex w-full shrink-0 flex-col gap-3 lg:w-[15rem]">
           <div className="flex items-center justify-end gap-2">
-            <Button variant="outline" size="small" iconLeft={<Plus size={16} />}>
+            <Button variant="outline" size="small" iconLeft={<Plus />}>
               {t('actions.add')}
             </Button>
-            <Button variant="outline" size="small" iconLeft={<FileUp size={16} />}>
+            <Button variant="outline" size="small" iconLeft={<FileUp />}>
               {t('actions.import')}
             </Button>
           </div>

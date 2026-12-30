@@ -2,7 +2,9 @@
   "Login": {
     "common": {
       "loading": "Loading...",
-      "back": "Back"
+      "back": "Back",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password"
     },
     "hero": {
       "greeting": "Welcome to School-Management",
@@ -1065,7 +1067,9 @@
       "country": "Country",
       "save": "Save changes",
       "cancel": "Cancel",
-      "saving": "Saving..."
+      "saving": "Saving...",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password"
     },
     "errors": {
       "required": "This field is required",

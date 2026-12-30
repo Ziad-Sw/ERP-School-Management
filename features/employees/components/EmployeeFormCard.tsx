@@ -38,13 +38,13 @@ export function EmployeeFormCard({
       <div className="mt-5 flex flex-wrap items-center justify-end gap-2">
         {error ? <p className="me-auto text-sm text-error-500">{error}</p> : null}
         {saved && !error ? <p className="me-auto text-sm text-brand-500">{savedLabel}</p> : null}
-        <Button variant="outline" size="small" iconLeft={<X size={16} />} onClick={onCancel}>
+        <Button variant="outline" size="small" iconLeft={<X />} onClick={onCancel}>
           {cancelLabel}
         </Button>
         <Button
           variant="primary"
           size="small"
-          iconLeft={<Save size={16} />}
+          iconLeft={<Save />}
           onClick={onConfirm}
           loading={saving}
         >

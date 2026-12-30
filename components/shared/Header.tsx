@@ -25,25 +25,23 @@ export function Header({ onOpenMenu }: { onOpenMenu?: () => void } = {}) {
         aria-label={t('openMenu')}
         className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg-2 bg-input-field-fill text-text-color md:hidden"
       >
-        <Menu size={20} aria-hidden="true" />
+        <Menu aria-hidden="true" />
       </button>
 
       <div className="relative w-full max-w-[21rem]">
         <Search
-          size={18}
           aria-hidden="true"
-          className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-gray"
+          className="pointer-events-none absolute start-[0.6rem] top-[calc(50%+0.1rem)] -translate-y-1/2 text-gray"
         />
         <SlidersHorizontal
-          size={18}
           aria-hidden="true"
-          className="pointer-events-none absolute end-4 top-1/2 -translate-y-1/2 text-gray"
+          className="pointer-events-none absolute end-[0.6rem] top-[calc(50%+0.1rem)] -translate-y-1/2 text-gray"
         />
         <input
           type="search"
           placeholder={t('searchPlaceholder')}
           aria-label={t('searchPlaceholder')}
-          className="h-12 w-full rounded-lg-2 border border-stroke bg-input-field-fill ps-11 pe-11 text-start text-sm text-text-color placeholder:text-auth-placeholder focus:border-brand-500 focus:outline-none"
+          className="h-12 w-full rounded-lg-2 border border-stroke bg-input-field-fill ps-[2.5rem] pe-[2.5rem] text-start text-sm text-text-color placeholder:text-auth-placeholder focus:border-brand-500 focus:outline-none"
         />
       </div>
 
@@ -53,7 +51,7 @@ export function Header({ onOpenMenu }: { onOpenMenu?: () => void } = {}) {
           aria-label={t('notifications')}
           className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-text-color transition-colors hover:bg-alpha-brand-16"
         >
-          <Bell size={20} aria-hidden="true" />
+          <Bell aria-hidden="true" />
         </Link>
 
         <span className="text-start">

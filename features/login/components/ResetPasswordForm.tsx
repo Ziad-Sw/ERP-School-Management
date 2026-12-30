@@ -90,7 +90,7 @@ export function ResetPasswordForm() {
           placeholder={t('reset.passwordPlaceholder')}
           type="password"
           autoComplete="new-password"
-          icon={<Lock size={18} />}
+          icon={<Lock />}
           error={errors.newPassword?.message}
         />
         <AuthInput
@@ -100,7 +100,7 @@ export function ResetPasswordForm() {
           placeholder={t('reset.confirmPlaceholder')}
           type="password"
           autoComplete="new-password"
-          icon={<Lock size={18} />}
+          icon={<Lock />}
           error={errors.confirmPassword?.message}
         />
 

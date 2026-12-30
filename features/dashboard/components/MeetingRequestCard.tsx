@@ -14,10 +14,10 @@ export function MeetingRequestCard({ request }: { request: MeetingRequest }) {
   const update = useUpdateMeetingRequest();
 
   const details = [
-    { icon: <GraduationCap size={16} />, label: t('grade'), value: request.grade },
-    { icon: <CalendarClock size={16} />, label: t('time'), value: request.time },
-    { icon: <User size={16} />, label: t('student'), value: request.studentName },
-    { icon: <Users size={16} />, label: t('date'), value: request.date },
+    { icon: <GraduationCap />, label: t('grade'), value: request.grade },
+    { icon: <CalendarClock />, label: t('time'), value: request.time },
+    { icon: <User />, label: t('student'), value: request.studentName },
+    { icon: <Users />, label: t('date'), value: request.date },
   ];
 
   return (

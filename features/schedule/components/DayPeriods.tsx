@@ -14,7 +14,7 @@ export function DayPeriods({ lessons, className }: { lessons: DayLesson[]; class
   return (
     <section className={cn('rounded-lg-2 border border-form-box-border bg-white p-4', className)}>
       <header className="mb-3 flex items-center justify-between">
-        <ListFilter size={18} aria-hidden="true" className="text-text-color" />
+        <ListFilter aria-hidden="true" className="text-text-color" />
         <h2 className="text-sm font-bold text-text-color">{t('title')}</h2>
       </header>
 

@@ -104,7 +104,7 @@ export function StudentEnrollmentEditPage({ studentId }: { studentId: string }) 
     <div className="flex-1 space-y-6 px-4 pb-10 sm:px-6 lg:px-8 lg:pb-12">
       <header className="flex items-start gap-3">
         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-alpha-brand-16 text-brand-500">
-          <ClipboardList size={22} aria-hidden="true" />
+          <ClipboardList aria-hidden="true" />
         </span>
         <div className="text-start">
           <h1 className="text-[1.6rem] font-bold text-text-color">{t('title')}</h1>
@@ -137,7 +137,7 @@ export function StudentEnrollmentEditPage({ studentId }: { studentId: string }) 
       <EditCard title={t('cards.exceptions')} columns={2} {...cardProps('exceptions')}>
         <div className="space-y-4 rounded-md border border-form-box-border p-4">
           <p className="flex items-center gap-2 text-sm font-bold text-text-color">
-            <Percent size={16} aria-hidden="true" className="text-brand-500" />
+            <Percent aria-hidden="true" className="text-brand-500" />
             {t('groups.discounts')}
           </p>
           <EnrollmentInput
@@ -153,7 +153,7 @@ export function StudentEnrollmentEditPage({ studentId }: { studentId: string }) 
         </div>
         <div className="space-y-4 rounded-md border border-form-box-border p-4">
           <p className="flex items-center gap-2 text-sm font-bold text-text-color">
-            <ShieldCheck size={16} aria-hidden="true" className="text-brand-500" />
+            <ShieldCheck aria-hidden="true" className="text-brand-500" />
             {t('groups.exemptions')}
           </p>
           <EnrollmentInput
@@ -164,7 +164,7 @@ export function StudentEnrollmentEditPage({ studentId }: { studentId: string }) 
         </div>
         <div className="space-y-4 rounded-md border border-form-box-border p-4">
           <p className="flex items-center gap-2 text-sm font-bold text-text-color">
-            <Pencil size={16} aria-hidden="true" className="text-brand-500" />
+            <Pencil aria-hidden="true" className="text-brand-500" />
             {t('groups.notes')}
           </p>
           <EnrollmentInput

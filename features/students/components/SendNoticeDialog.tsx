@@ -52,7 +52,7 @@ export function SendNoticeDialog({ studentId, onClose }: SendNoticeDialogProps) 
           aria-label={t('close')}
           className="absolute end-0 flex h-6 w-6 items-center justify-center rounded-sm text-gray transition-colors hover:text-text-color"
         >
-          <X size={18} aria-hidden="true" />
+          <X aria-hidden="true" />
         </button>
       </div>
 
@@ -80,13 +80,13 @@ export function SendNoticeDialog({ studentId, onClose }: SendNoticeDialogProps) 
       )}
 
       <div className="mt-5 flex items-center justify-end gap-2">
-        <Button variant="outline" size="small" iconLeft={<X size={16} />} onClick={onClose}>
+        <Button variant="outline" size="small" iconLeft={<X />} onClick={onClose}>
           {t('cancel')}
         </Button>
         <Button
           variant="primary"
           size="small"
-          iconLeft={<Send size={16} />}
+          iconLeft={<Send />}
           onClick={handleSend}
           loading={send.isPending}
         >

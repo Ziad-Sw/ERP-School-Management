@@ -23,7 +23,7 @@ export function ProfileCard({ profile }: { profile: AdminProfile }) {
           {profile.fullName.slice(0, 1)}
         </span>
         <span className="absolute bottom-1 end-0 flex h-8 w-8 items-center justify-center rounded-full bg-brand-500 text-text-color-a-button">
-          <Camera size={16} aria-hidden="true" />
+          <Camera aria-hidden="true" />
         </span>
       </div>
 
@@ -34,7 +34,7 @@ export function ProfileCard({ profile }: { profile: AdminProfile }) {
 
       <section className="w-full rounded-lg-2 border border-form-box-border bg-white p-3">
         <header className="mb-2 flex items-center justify-between">
-          <Globe size={16} aria-hidden="true" className="text-brand-500" />
+          <Globe aria-hidden="true" className="text-brand-500" />
           <h2 className="text-sm font-bold text-text-color">{t('languages')}</h2>
         </header>
 
@@ -48,7 +48,7 @@ export function ProfileCard({ profile }: { profile: AdminProfile }) {
               )}
             >
               {language.active ? (
-                <Check size={14} aria-hidden="true" className="text-brand-500" />
+                <Check aria-hidden="true" className="text-brand-500" />
               ) : (
                 <span className="h-3.5 w-3.5" aria-hidden="true" />
               )}

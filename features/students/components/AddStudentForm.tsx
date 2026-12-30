@@ -305,7 +305,7 @@ export function AddStudentForm({ onClose }: { onClose?: () => void } = {}) {
           aria-label={t('close')}
           className="text-gray transition-colors hover:text-text-color"
         >
-          <X size={22} />
+          <X />
         </button>
       </div>
 
@@ -317,30 +317,30 @@ export function AddStudentForm({ onClose }: { onClose?: () => void } = {}) {
           scrollToId('section-guardian');
         }}
       >
-        <Field control={control} name="fullName" label={t('fields.fullName')} icon={<User size={18} />} />
-        <Field control={control} name="schoolCode" label={t('fields.schoolCode')} icon={<Hash size={18} />} />
+        <Field control={control} name="fullName" label={t('fields.fullName')} icon={<User />} />
+        <Field control={control} name="schoolCode" label={t('fields.schoolCode')} icon={<Hash />} />
         <Field
           control={control}
           name="birthDate"
           label={t('fields.birthDate')}
-          icon={<CalendarDays size={18} />}
+          icon={<CalendarDays />}
         />
         <SelectField control={control} name="gender" label={t('fields.gender')} options={genderOptions} />
-        <Field control={control} name="email" label={t('fields.email')} icon={<Mail size={18} />} />
+        <Field control={control} name="email" label={t('fields.email')} icon={<Mail />} />
         <Field
           control={control}
           name="nationalId"
           label={t('fields.nationalId')}
-          icon={<CreditCard size={18} />}
+          icon={<CreditCard />}
         />
         <Field
           control={control}
           name="studentCode"
           label={t('fields.studentCode')}
-          icon={<Hash size={18} />}
+          icon={<Hash />}
         />
-        <Field control={control} name="religion" label={t('fields.religion')} icon={<Globe size={18} />} />
-        <Field control={control} name="address" label={t('fields.address')} icon={<MapPin size={18} />} />
+        <Field control={control} name="religion" label={t('fields.religion')} icon={<Globe />} />
+        <Field control={control} name="address" label={t('fields.address')} icon={<MapPin />} />
         <SelectField
           control={control}
           name="educationLevel"
@@ -351,7 +351,7 @@ export function AddStudentForm({ onClose }: { onClose?: () => void } = {}) {
           control={control}
           name="nationality"
           label={t('fields.nationality')}
-          icon={<Globe size={18} />}
+          icon={<Globe />}
         />
       </Section>
 
@@ -368,61 +368,61 @@ export function AddStudentForm({ onClose }: { onClose?: () => void } = {}) {
             control={control}
             name="fatherName"
             label={t('fields.fatherName')}
-            icon={<User size={18} />}
+            icon={<User />}
           />
           <Field
             control={control}
             name="fatherEmail"
             label={t('fields.fatherEmail')}
-            icon={<Mail size={18} />}
+            icon={<Mail />}
           />
           <Field
             control={control}
             name="motherNationalId"
             label={t('fields.motherNationalId')}
-            icon={<CreditCard size={18} />}
+            icon={<CreditCard />}
           />
           <Field
             control={control}
             name="fatherPhone"
             label={t('fields.fatherPhone')}
-            icon={<Phone size={18} />}
+            icon={<Phone />}
           />
           <Field
             control={control}
             name="motherAddress"
             label={t('fields.motherAddress')}
-            icon={<MapPin size={18} />}
+            icon={<MapPin />}
           />
           <Field
             control={control}
             name="motherNationality"
             label={t('fields.motherNationality')}
-            icon={<Globe size={18} />}
+            icon={<Globe />}
           />
           <Field
             control={control}
             name="fatherNationalId"
             label={t('fields.fatherNationalId')}
-            icon={<CreditCard size={18} />}
+            icon={<CreditCard />}
           />
           <Field
             control={control}
             name="motherName"
             label={t('fields.motherName')}
-            icon={<Users size={18} />}
+            icon={<Users />}
           />
           <Field
             control={control}
             name="motherEmail"
             label={t('fields.motherEmail')}
-            icon={<Mail size={18} />}
+            icon={<Mail />}
           />
           <Field
             control={control}
             name="fatherNationality"
             label={t('fields.fatherNationality')}
-            icon={<Globe size={18} />}
+            icon={<Globe />}
           />
         </Section>
       </div>
@@ -440,45 +440,45 @@ export function AddStudentForm({ onClose }: { onClose?: () => void } = {}) {
             control={control}
             name="chronicIllness"
             label={t('fields.chronicIllness')}
-            icon={<HeartPulse size={18} />}
+            icon={<HeartPulse />}
           />
-          <Field control={control} name="height" label={t('fields.height')} icon={<Ruler size={18} />} />
-          <Field control={control} name="weight" label={t('fields.weight')} icon={<Weight size={18} />} />
+          <Field control={control} name="height" label={t('fields.height')} icon={<Ruler />} />
+          <Field control={control} name="weight" label={t('fields.weight')} icon={<Weight />} />
           <Field
             control={control}
             name="bloodType"
             label={t('fields.bloodType')}
-            icon={<Droplets size={18} />}
+            icon={<Droplets />}
           />
           <Field
             control={control}
             name="allergy"
             label={t('fields.allergy')}
-            icon={<AlertCircle size={18} />}
+            icon={<AlertCircle />}
           />
           <Field
             control={control}
             name="dailyMedication"
             label={t('fields.dailyMedication')}
-            icon={<Pill size={18} />}
+            icon={<Pill />}
           />
           <Field
             control={control}
             name="doctorName"
             label={t('fields.doctorName')}
-            icon={<Stethoscope size={18} />}
+            icon={<Stethoscope />}
           />
           <Field
             control={control}
             name="doctorPhone"
             label={t('fields.doctorPhone')}
-            icon={<Phone size={18} />}
+            icon={<Phone />}
           />
           <Field
             control={control}
             name="hospital"
             label={t('fields.hospital')}
-            icon={<Building2 size={18} />}
+            icon={<Building2 />}
           />
         </Section>
       </div>

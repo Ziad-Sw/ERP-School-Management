@@ -42,7 +42,7 @@ export function SendNotificationModal({ onClose }: { onClose: () => void }) {
           aria-label={t('close')}
           className="absolute start-4 top-4 text-gray transition-opacity hover:opacity-70"
         >
-          <X size={20} />
+          <X />
         </button>
 
         <h2 id="send-notification-title" className="text-center text-xl font-bold text-text-color">

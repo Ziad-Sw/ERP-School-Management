@@ -1,6 +1,7 @@
 'use client';
 
-import { ChevronLeft, Pencil } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Pencil } from 'lucide-react';
+import { useLocale } from 'next-intl';
 import type { ReactNode } from 'react';
 
 import { Button } from '@/components/ui/Button';
@@ -17,6 +18,10 @@ export interface ProfileFieldProps {
 
 /** One read-only label/value box, measured from frames 3-19969 and 3-20200. */
 export function ProfileField({ icon, label, value, valueNode, onOpen }: ProfileFieldProps) {
+  const locale = useLocale();
+  // A row that opens points outwards: towards the inline-end of the reading direction.
+  const OpenIcon = locale === 'ar' ? ChevronLeft : ChevronRight;
+
   const content = (
     <>
       <span className="text-brand-500">{icon}</span>
@@ -26,7 +31,9 @@ export function ProfileField({ icon, label, value, valueNode, onOpen }: ProfileF
       ) : (
         value !== undefined && <span className="ms-auto text-sm text-gray">{value}</span>
       )}
-      {onOpen && <ChevronLeft size={16} aria-hidden="true" className="ms-auto text-gray" />}
+      {onOpen && (
+        <OpenIcon aria-hidden="true" className="ms-auto text-gray" />
+      )}
     </>
   );
 
@@ -63,7 +70,7 @@ export function ProfileCard({ title, editLabel, onEdit, children }: ProfileCardP
       <h2 className="mb-5 text-start text-xl font-bold text-text-color">{title}</h2>
       <div className="grid gap-4 lg:grid-cols-2 xl:grid-cols-3">{children}</div>
       <div className="mt-5 flex justify-end">
-        <Button variant="outline" size="small" iconLeft={<Pencil size={16} />} onClick={onEdit}>
+        <Button variant="outline" size="small" iconLeft={<Pencil />} onClick={onEdit}>
           {editLabel}
         </Button>
       </div>

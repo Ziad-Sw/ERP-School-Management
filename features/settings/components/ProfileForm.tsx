@@ -90,6 +90,8 @@ export function ProfileForm({
           placeholder="********"
           onChange={() => {}}
           showPasswordToggle
+          showPasswordLabel={t('fields.showPassword')}
+          hidePasswordLabel={t('fields.hidePassword')}
         />
       </label>
     );

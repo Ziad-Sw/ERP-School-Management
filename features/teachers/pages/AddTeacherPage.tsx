@@ -116,7 +116,7 @@ export function AddTeacherPage() {
           aria-label={t('close')}
           className="mt-2 flex h-8 w-8 items-center justify-center rounded-sm text-gray transition-colors hover:text-text-color"
         >
-          <X size={22} aria-hidden="true" />
+          <X aria-hidden="true" />
         </button>
       </header>
 

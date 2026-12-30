@@ -1,5 +1,7 @@
 'use client';
 
+import { Eye, EyeOff } from 'lucide-react';
+import { useLocale } from 'next-intl';
 import { forwardRef, useState } from 'react';
 
 import { cn } from '@/lib/utils';
@@ -20,9 +22,17 @@ export type InputProps = {
   required?: boolean;
   dir?: 'rtl' | 'ltr';
   showPasswordToggle?: boolean;
+  showPasswordLabel?: string;
+  hidePasswordLabel?: string;
   onBlur?: () => void;
 };
 
+/**
+ * The dashboard field. The leading icon and the password toggle share one 2rem
+ * box inset 0.55rem from the field's inline edge, so both sit on its vertical
+ * centre and mirror with the document direction; the text keeps the same gap
+ * from either. Text direction follows the document unless `dir` says otherwise.
+ */
 export const Input = forwardRef<HTMLInputElement, InputProps>(
   function Input(
     {
@@ -37,12 +47,17 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       id,
       autoComplete,
       required = false,
-      dir = 'rtl',
+      dir,
       showPasswordToggle = false,
+      showPasswordLabel = 'Show password',
+      hidePasswordLabel = 'Hide password',
       onBlur,
     },
     ref
   ) {
+    const locale = useLocale();
+    const resolvedDir = dir ?? (locale === 'ar' ? 'rtl' : 'ltr');
+
     const [isFocused, setIsFocused] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
 
@@ -61,6 +76,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       stateClass = 'text-brand-500';
     }
 
+    const controlBox =
+      'absolute top-1/2 flex h-[2rem] w-[2rem] -translate-y-1/2 items-center justify-center';
+
     return (
       <div className="w-full">
         <div className="relative">
@@ -75,46 +93,45 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             disabled={disabled}
             required={required}
             autoComplete={autoComplete}
-            dir={dir}
+            dir={resolvedDir}
             onFocus={() => setIsFocused(true)}
             onBlur={() => {
               setIsFocused(false);
               onBlur?.();
             }}
             className={cn(
-              'w-full h-14 pr-12 pl-4 rounded-2xl bg-input-field-fill border',
+              'h-14 w-full rounded-2xl border bg-input-field-fill text-start',
+              'placeholder:text-gray focus:outline-none disabled:opacity-50',
               borderClass,
               stateClass,
-              'placeholder:text-gray focus:outline-none disabled:opacity-50'
+              icon ? (isToggleable ? 'ps-4 pe-[2.9rem]' : 'ps-[2.9rem] pe-4') : 'px-4'
             )}
           />
-          {icon &&
-            (isToggleable ? (
-              <button
-                type="button"
-                onClick={() => setShowPassword((v) => !v)}
-                tabIndex={-1}
-                aria-label={showPassword ? 'إخفاء كلمة السر' : 'إظهار كلمة السر'}
-                className={cn(
-                  'absolute right-4 top-1/2 -translate-y-1/2',
-                  stateClass
-                )}
-              >
-                {icon}
-              </button>
-            ) : (
-              <span
-                className={cn(
-                  'absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none',
-                  stateClass
-                )}
-              >
-                {icon}
-              </span>
-            ))}
+          {isToggleable && (
+            <button
+              type="button"
+              onClick={() => setShowPassword((v) => !v)}
+              aria-label={showPassword ? hidePasswordLabel : showPasswordLabel}
+              aria-pressed={showPassword}
+              className={cn(
+                controlBox,
+                'end-[0.55rem] rounded-full transition-colors hover:bg-alpha-brand-16',
+                stateClass
+              )}
+            >
+              {icon ?? (showPassword ? <EyeOff /> : <Eye />)}
+            </button>
+          )}
+          {icon && !isToggleable && (
+            <span
+              className={cn(controlBox, 'pointer-events-none start-[0.55rem]', stateClass)}
+            >
+              {icon}
+            </span>
+          )}
         </div>
         {hasError && (
-          <p className="mt-1 text-sm text-error-500 text-right">{error}</p>
+          <p className="mt-1 text-end text-sm text-error-500">{error}</p>
         )}
       </div>
     );

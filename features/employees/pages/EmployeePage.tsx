@@ -13,7 +13,7 @@ import {
   UserCog,
   Users,
 } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
 import { Button } from '@/components/ui/Button';
@@ -32,15 +32,20 @@ const PAGE_SIZES = [10, 25, 50, 100];
 
 /** Illustration slot of each filter card; the artboard uses drawn people groups. */
 const JOB_TYPE_ILLUSTRATIONS: Record<EmployeeJobType, React.ReactNode> = {
-  manager: <Users size={30} className="text-brand-500" />,
-  hr: <UserCog size={30} className="text-brand-500" />,
-  affairs: <Building2 size={30} className="text-brand-500" />,
-  accountant: <Calculator size={30} className="text-brand-500" />,
+  manager: <Users className="icon-xl text-brand-500" />,
+  hr: <UserCog className="icon-xl text-brand-500" />,
+  affairs: <Building2 className="icon-xl text-brand-500" />,
+  accountant: <Calculator className="icon-xl text-brand-500" />,
 };
 
 /** Frame قائمة الموظفين: title, the action row, the search row, the table and the pager. */
 export function EmployeePage() {
   const t = useTranslations('Employees.list');
+  const locale = useLocale();
+  // The pager keeps its buttons in place and flips the glyph, so «previous» always points
+  // to the start of the reading direction.
+  const PreviousIcon = locale === 'ar' ? ChevronRight : ChevronLeft;
+  const NextIcon = locale === 'ar' ? ChevronLeft : ChevronRight;
   const router = useRouter();
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const hydrated = useAuthHydrated();
@@ -86,7 +91,7 @@ export function EmployeePage() {
           <Button
             variant="primary"
             size="small"
-            iconLeft={<Send size={18} />}
+            iconLeft={<Send />}
             onClick={() => setNoticeOpen(true)}
           >
             {t('noticeAll')}
@@ -94,7 +99,7 @@ export function EmployeePage() {
           <Button
             variant="primary"
             size="small"
-            iconLeft={<CirclePlus size={18} />}
+            iconLeft={<CirclePlus />}
             onClick={() => router.push('/employees/new')}
           >
             {t('addEmployee')}
@@ -102,13 +107,13 @@ export function EmployeePage() {
         </span>
 
         <span className="flex items-center gap-2">
-          <Button variant="outline" size="small" iconLeft={<FileUp size={18} />}>
+          <Button variant="outline" size="small" iconLeft={<FileUp />}>
             {t('import')}
           </Button>
           <Button
             variant="outline"
             size="small"
-            iconLeft={<Plus size={18} />}
+            iconLeft={<Plus />}
             onClick={() => router.push('/employees/new')}
           >
             {t('add')}
@@ -151,7 +156,6 @@ export function EmployeePage() {
 
           <div className="relative w-full max-w-[16rem]">
             <Search
-              size={18}
               aria-hidden="true"
               className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-gray"
             />
@@ -191,7 +195,7 @@ export function EmployeePage() {
             onClick={() => setPage((current) => Math.max(1, current - 1))}
             className="flex h-8 w-8 items-center justify-center rounded-full text-text-color disabled:opacity-40"
           >
-            <ChevronRight size={18} aria-hidden="true" />
+            <PreviousIcon aria-hidden="true" />
           </button>
 
           {Array.from({ length: totalPages }, (_, index) => index + 1).map((number) => (
@@ -217,7 +221,7 @@ export function EmployeePage() {
             onClick={() => setPage((current) => Math.min(totalPages, current + 1))}
             className="flex h-8 w-8 items-center justify-center rounded-full text-text-color disabled:opacity-40"
           >
-            <ChevronLeft size={18} aria-hidden="true" />
+            <NextIcon aria-hidden="true" />
           </button>
         </nav>
       </section>

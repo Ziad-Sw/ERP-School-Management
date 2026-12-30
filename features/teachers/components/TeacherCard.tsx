@@ -21,7 +21,7 @@ export function TeacherCard({ title, children, editLabel, onEdit }: TeacherCardP
       <div className="grid gap-4 lg:grid-cols-2 xl:grid-cols-3">{children}</div>
       {editLabel && onEdit ? (
         <div className="mt-5 flex justify-end">
-          <Button variant="outline" size="small" iconLeft={<Pencil size={16} />} onClick={onEdit}>
+          <Button variant="outline" size="small" iconLeft={<Pencil />} onClick={onEdit}>
             {editLabel}
           </Button>
         </div>

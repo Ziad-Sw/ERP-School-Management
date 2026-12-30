@@ -33,13 +33,13 @@ export function StopEnrollmentDialog({
         <p className="mt-3 text-sm leading-6 text-gray">{t('body')}</p>
         {error ? <p className="mt-3 text-sm text-error-500">{error}</p> : null}
         <div className="mt-6 flex items-center justify-end gap-2">
-          <Button variant="outline" size="small" iconLeft={<X size={16} />} onClick={onClose}>
+          <Button variant="outline" size="small" iconLeft={<X />} onClick={onClose}>
             {t('cancel')}
           </Button>
           <Button
             variant="danger"
             size="small"
-            iconLeft={<CircleStop size={16} />}
+            iconLeft={<CircleStop />}
             onClick={onConfirm}
             loading={stopping}
           >

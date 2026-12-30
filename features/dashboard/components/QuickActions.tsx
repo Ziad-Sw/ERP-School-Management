@@ -43,7 +43,7 @@ export function QuickActions({
           <Button
             variant="primary"
             size="small"
-            iconLeft={<BellPlus size={16} />}
+            iconLeft={<BellPlus />}
             onClick={() => onAction('sendNotification')}
           >
             {t('sendNotification')}
@@ -51,7 +51,7 @@ export function QuickActions({
           <Button
             variant="primary"
             size="small"
-            iconLeft={<UserPlus size={16} />}
+            iconLeft={<UserPlus />}
             onClick={() => onAction('addStudent')}
           >
             {t('addStudent')}
@@ -59,7 +59,7 @@ export function QuickActions({
           <Button
             variant="outline"
             size="small"
-            iconLeft={<KeyRound size={16} />}
+            iconLeft={<KeyRound />}
             onClick={() => onAction('appPassword')}
           >
             {t('appPassword')}
@@ -70,7 +70,7 @@ export function QuickActions({
           <Button
             variant="outline"
             size="small"
-            iconLeft={<Download size={16} />}
+            iconLeft={<Download />}
             loading={isImporting}
             onClick={() => fileInputRef.current?.click()}
           >
@@ -79,7 +79,7 @@ export function QuickActions({
           <Button
             variant="outline"
             size="small"
-            iconLeft={<Upload size={16} />}
+            iconLeft={<Upload />}
             onClick={exportWorkbook}
           >
             {t('exportData')}

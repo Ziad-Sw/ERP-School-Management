@@ -2,7 +2,9 @@
   "Login": {
     "common": {
       "loading": "جاري التحميل...",
-      "back": "رجوع"
+      "back": "رجوع",
+      "showPassword": "إظهار كلمة السر",
+      "hidePassword": "إخفاء كلمة السر"
     },
     "hero": {
       "greeting": "أهلاً بك في نظام School-Management",
@@ -1065,7 +1067,9 @@
       "country": "البلد",
       "save": "حفظ التعديلات",
       "cancel": "الغاء",
-      "saving": "جارٍ الحفظ..."
+      "saving": "جارٍ الحفظ...",
+      "showPassword": "إظهار كلمة السر",
+      "hidePassword": "إخفاء كلمة السر"
     },
     "errors": {
       "required": "هذا الحقل مطلوب",

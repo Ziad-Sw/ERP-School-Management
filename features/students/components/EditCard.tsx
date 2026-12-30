@@ -1,6 +1,7 @@
 'use client';
 
-import { ChevronLeft, Save, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Save, X } from 'lucide-react';
+import { useLocale } from 'next-intl';
 import type { ReactNode } from 'react';
 
 import { Button } from '@/components/ui/Button';
@@ -34,6 +35,10 @@ export function EditField({
   waiting = false,
   type = 'text',
 }: EditFieldProps) {
+  const locale = useLocale();
+  // A row that opens points outwards: towards the inline-end of the reading direction.
+  const OpenIcon = locale === 'ar' ? ChevronLeft : ChevronRight;
+
   const labelNode = (
     <>
       <span className="text-brand-500">{icon}</span>
@@ -54,7 +59,7 @@ export function EditField({
         )}
       >
         {labelNode}
-        <ChevronLeft size={16} aria-hidden="true" className="ms-auto text-gray" />
+        <OpenIcon aria-hidden="true" className="ms-auto text-gray" />
       </button>
     );
   }
@@ -141,13 +146,13 @@ export function EditCard({
       <div className="mt-5 flex flex-wrap items-center justify-end gap-2">
         {error ? <p className="me-auto text-sm text-error-500">{error}</p> : null}
         {saved && !error ? <p className="me-auto text-sm text-brand-500">{savedLabel}</p> : null}
-        <Button variant="outline" size="small" iconLeft={<X size={16} />} onClick={onCancel}>
+        <Button variant="outline" size="small" iconLeft={<X />} onClick={onCancel}>
           {cancelLabel}
         </Button>
         <Button
           variant="primary"
           size="small"
-          iconLeft={<Save size={16} />}
+          iconLeft={<Save />}
           onClick={onSave}
           disabled={saveDisabled}
           loading={saving}

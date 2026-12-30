@@ -14,7 +14,7 @@ export function ExamList({ exams, className }: { exams: DayExam[]; className?: s
   return (
     <section className={cn('rounded-lg-2 border border-form-box-border bg-white p-4', className)}>
       <header className="mb-3 flex items-center justify-between">
-        <ListFilter size={18} aria-hidden="true" className="text-text-color" />
+        <ListFilter aria-hidden="true" className="text-text-color" />
         <h2 className="text-sm font-bold text-text-color">{t('title')}</h2>
       </header>
 
@@ -27,7 +27,7 @@ export function ExamList({ exams, className }: { exams: DayExam[]; className?: s
               <span className="flex min-w-0 items-center gap-1.5 text-start text-text-color">
                 <span
                   className={cn(
-                    'rounded px-1 py-0.5 text-[0.5rem]',
+                    'rounded px-1 py-0.5 text-xs',
                     exam.kind === 'exam'
                       ? 'bg-alpha-brand-16 text-text-color'
                       : 'bg-otp-error-fill text-text-color'

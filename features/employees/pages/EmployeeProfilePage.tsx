@@ -61,20 +61,20 @@ export function EmployeeProfilePage({ employeeId }: { employeeId: string }) {
         <Button
           variant="primary"
           size="small"
-          iconLeft={<Bell size={18} />}
+          iconLeft={<Bell />}
           onClick={() => setNoticeOpen(true)}
         >
           {t('actions.notify')}
         </Button>
 
         <span className="flex flex-wrap items-center gap-2">
-          <Button variant="outline" size="small" iconLeft={<Pencil size={18} />} onClick={editHref}>
+          <Button variant="outline" size="small" iconLeft={<Pencil />} onClick={editHref}>
             {t('actions.edit')}
           </Button>
           <Button
             variant="outline"
             size="small"
-            iconLeft={<ShieldCheck size={18} />}
+            iconLeft={<ShieldCheck />}
             onClick={() => router.push(`/employees/${profile.id}/permissions`)}
           >
             {t('actions.permissions')}
@@ -82,7 +82,7 @@ export function EmployeeProfilePage({ employeeId }: { employeeId: string }) {
           <Button
             variant="outline"
             size="small"
-            iconLeft={<FileUp size={18} />}
+            iconLeft={<FileUp />}
             onClick={() => router.push('/employees')}
           >
             {t('actions.import')}
@@ -90,7 +90,7 @@ export function EmployeeProfilePage({ employeeId }: { employeeId: string }) {
           <Button
             variant="outline"
             size="small"
-            iconLeft={<Plus size={18} />}
+            iconLeft={<Plus />}
             onClick={() => router.push('/employees/new')}
           >
             {t('actions.add')}
