@@ -1,0 +1,150 @@
+'use client';
+
+import { FileUp, Plus } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import { useEffect, useState } from 'react';
+
+import { MonthCalendar } from '@/components/shared/MonthCalendar';
+import { ScheduleGrid } from '@/components/shared/ScheduleGrid';
+import { Button } from '@/components/ui/Button';
+import { SCHEDULE_DAYS } from '@/features/schedule/types';
+import { useAuthHydrated } from '@/hooks/useAuthHydrated';
+import { useRouter } from '@/lib/i18n/navigation';
+import { useAuthStore } from '@/store/authStore';
+
+import { ExamFilters } from '../components/ExamFilters';
+import type { ExamDraft } from '../components/ExamFilters';
+import { ExamList } from '../components/ExamList';
+import { useCreateExam, useExams } from '../hooks/useExams';
+
+const EMPTY_DRAFT: ExamDraft = {
+  kind: 'exam',
+  stage: '',
+  grade: '',
+  className: '',
+  subject: '',
+  invigilator: '',
+  startsAt: '09:00',
+  endsAt: '10:30',
+};
+
+/**
+ * Frame جدول وضع مواعيد الامتحانات و المراجعات (3-18154): the month calendar, the
+ * اضف امتحان / اضف مراجعة block and امتحانات اليوم in the inline end column, the
+ * week grid beside them.
+ */
+export function ExamsPage() {
+  const t = useTranslations('Exams');
+  const router = useRouter();
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const hydrated = useAuthHydrated();
+  const exams = useExams();
+  const createExam = useCreateExam();
+  const [draft, setDraft] = useState<ExamDraft>(EMPTY_DRAFT);
+
+  useEffect(() => {
+    if (hydrated && !isAuthenticated) router.replace('/login');
+  }, [hydrated, isAuthenticated, router]);
+
+  if (exams.isLoading || !exams.data) {
+    return (
+      <div className="flex-1 px-8 pb-12">
+        <p className="py-16 text-center text-sm text-gray">{t('loading')}</p>
+      </div>
+    );
+  }
+
+  const data = exams.data;
+
+  const columns = [
+    { id: 'break', label: t('grid.break') },
+    ...data.periods.map((period) => ({
+      id: period.id,
+      label: t('grid.period', { order: period.order, time: period.time }),
+    })),
+  ];
+
+  const rows = SCHEDULE_DAYS.map((day) => ({ id: day, label: t(`days.${day}`) }));
+
+  const cells = data.exams.map((exam) => ({
+    columnId: exam.periodId,
+    rowId: exam.day,
+    label: exam.subject,
+    sublabel: `${exam.className} · ${exam.startsAt}-${exam.endsAt}`,
+    tone: exam.kind,
+  }));
+
+  function handleConfirm() {
+    const period = data.periods.find((candidate) => candidate.order === 1) ?? data.periods[0];
+    createExam.mutate({
+      kind: draft.kind,
+      className: draft.className,
+      subject: draft.subject,
+      invigilator: draft.invigilator,
+      day: 'saturday',
+      periodId: period.id,
+      startsAt: draft.startsAt,
+      endsAt: draft.endsAt,
+    });
+  }
+
+  return (
+    <div className="flex-1 px-8 pb-12">
+      <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
+        <ScheduleGrid columns={columns} rows={rows} cells={cells} caption={t('grid.caption')} />
+
+        <div className="flex w-full shrink-0 flex-col gap-3 lg:w-[240px]">
+          <div className="flex items-center justify-end gap-2">
+            <Button variant="outline" size="small" iconLeft={<Plus size={16} />}>
+              {t('actions.add')}
+            </Button>
+            <Button variant="outline" size="small" iconLeft={<FileUp size={16} />}>
+              {t('actions.import')}
+            </Button>
+          </div>
+
+          <MonthCalendar
+            caption={t('calendar.addExam')}
+            previousLabel={t('calendar.previousMonth')}
+            nextLabel={t('calendar.nextMonth')}
+          />
+
+          <div className="flex items-center justify-center gap-2">
+            <button
+              type="button"
+              onClick={() => setDraft((current) => ({ ...current, kind: 'exam' }))}
+              className={`cursor-pointer rounded-full px-4 py-1.5 text-xs ${
+                draft.kind === 'exam'
+                  ? 'bg-brand-500 text-text-color-a-button'
+                  : 'bg-otp-error-fill text-text-color'
+              }`}
+            >
+              {t('actions.addExam')}
+            </button>
+            <button
+              type="button"
+              onClick={() => setDraft((current) => ({ ...current, kind: 'revision' }))}
+              className={`cursor-pointer rounded-full px-4 py-1.5 text-xs ${
+                draft.kind === 'revision'
+                  ? 'bg-brand-500 text-text-color-a-button'
+                  : 'bg-otp-error-fill text-text-color'
+              }`}
+            >
+              {t('actions.addRevision')}
+            </button>
+          </div>
+
+          <ExamFilters
+            filters={data.filters}
+            value={draft}
+            onChange={(field, next) => setDraft((current) => ({ ...current, [field]: next }))}
+            onConfirm={handleConfirm}
+            disabled={createExam.isPending}
+          />
+
+          <ExamList exams={data.dayExams} />
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,7 +1,7 @@
 'use client';
 
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale } from 'next-intl';
 import { useState } from 'react';
 
 import { cn } from '@/lib/utils';
@@ -39,9 +39,16 @@ function buildMonth(year: number, month: number): CalendarCell[] {
   return cells;
 }
 
-/** The month card of الجدول الدراسي: month header, weekday row, day grid. */
-export function ScheduleCalendar() {
-  const t = useTranslations('Schedule.calendar');
+/** The month card both الجدول الدراسي and الامتحانات show: header, weekday row, day grid. */
+export function MonthCalendar({
+  caption,
+  previousLabel,
+  nextLabel,
+}: {
+  caption: string;
+  previousLabel: string;
+  nextLabel: string;
+}) {
   const locale = useLocale();
   const today = new Date();
   const [visible, setVisible] = useState({ year: today.getFullYear(), month: today.getMonth() });
@@ -64,7 +71,7 @@ export function ScheduleCalendar() {
       <header className="mb-3 flex items-center justify-between">
         <button
           type="button"
-          aria-label={t('nextMonth')}
+          aria-label={nextLabel}
           onClick={() => shift(1)}
           className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-text-color hover:bg-alpha-brand-16"
         >
@@ -73,7 +80,7 @@ export function ScheduleCalendar() {
         <p className="text-base font-bold text-text-color">{monthLabel}</p>
         <button
           type="button"
-          aria-label={t('previousMonth')}
+          aria-label={previousLabel}
           onClick={() => shift(-1)}
           className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-text-color hover:bg-alpha-brand-16"
         >
@@ -104,7 +111,7 @@ export function ScheduleCalendar() {
         ))}
       </div>
 
-      <p className="mt-4 text-start text-sm font-bold text-text-color">{t('addLesson')}</p>
+      <p className="mt-4 text-start text-sm font-bold text-text-color">{caption}</p>
     </section>
   );
 }

@@ -17,6 +17,8 @@ export type ScheduleGridCell = {
   rowId: string;
   label?: string;
   sublabel?: string;
+  /** Draws the entry as a filled exam pill instead of plain text. */
+  tone?: 'exam' | 'revision';
 };
 
 /**
@@ -35,8 +37,8 @@ export function ScheduleGrid({
   cells: ScheduleGridCell[];
   caption: string;
 }) {
-  const cellFor = (columnId: string, rowId: string) =>
-    cells.find((cell) => cell.columnId === columnId && cell.rowId === rowId);
+  const cellsFor = (columnId: string, rowId: string) =>
+    cells.filter((cell) => cell.columnId === columnId && cell.rowId === rowId);
 
   return (
     <div className="min-w-0 flex-1 overflow-auto rounded-lg-2 border border-form-box-border bg-white">
@@ -61,7 +63,7 @@ export function ScheduleGrid({
           {rows.map((row) => (
             <tr key={row.id}>
               {columns.map((column, index) => {
-                const cell = cellFor(column.id, row.id);
+                const entries = cellsFor(column.id, row.id);
                 const isDayColumn = index === columns.length - 1;
 
                 return (
@@ -74,10 +76,27 @@ export function ScheduleGrid({
                         : 'text-start text-sm text-gray'
                     )}
                   >
-                    {isDayColumn ? row.label : cell?.label}
-                    {!isDayColumn && cell?.sublabel ? (
-                      <span className="block text-xs text-gray">{cell.sublabel}</span>
-                    ) : null}
+                    {isDayColumn ? (
+                      row.label
+                    ) : (
+                      <div className="flex flex-col gap-1">
+                        {entries.map((entry, entryIndex) => (
+                          <div
+                            key={`${entry.label}-${entryIndex}`}
+                            className={cn(
+                              'rounded-md px-1.5 py-1',
+                              entry.tone === 'exam' && 'bg-alpha-brand-16',
+                              entry.tone === 'revision' && 'bg-otp-error-fill'
+                            )}
+                          >
+                            <span className="block text-sm text-text-color">{entry.label}</span>
+                            {entry.sublabel ? (
+                              <span className="block text-xs text-gray">{entry.sublabel}</span>
+                            ) : null}
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </td>
                 );
               })}

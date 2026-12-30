@@ -16,6 +16,7 @@ import type {
   UpdateTeacherInput,
 } from '@/features/teachers/types';
 import { EMPLOYEE_JOB_TYPES, EMPLOYEE_PERMISSION_KEYS } from '@/features/employees/types';
+import type { CreateExamInput, DayExam, ExamEntry, ExamsBoard } from '@/features/exams/types';
 import type {
   CreateLessonInput,
   DayLesson,
@@ -287,6 +288,22 @@ const DAY_LESSONS: DayLesson[] = [
   { id: 'dl-5', subject: 'العلوم', period: 'الحصة الخامسة', time: periodClock(5) },
   { id: 'dl-6', subject: 'مهارات مهنية', period: 'الحصة السادسة', time: periodClock(6) },
   { id: 'dl-7', subject: 'لغة فرنسية', period: 'الحصة السابعة', time: periodClock(7) },
+];
+
+const EXAM_ENTRIES: ExamEntry[] = [
+  { id: 'ex-1', kind: 'exam', day: 'saturday', periodId: 'p1', subject: 'الرياضيات', className: 'فصل 51', invigilator: 'محمد علي', startsAt: '08:00', endsAt: '09:30' },
+  { id: 'ex-2', kind: 'revision', day: 'sunday', periodId: 'p2', subject: 'اللغة العربية', className: 'فصل 52', invigilator: 'سامي عبد الرحمن', startsAt: '08:50', endsAt: '10:20' },
+  { id: 'ex-3', kind: 'exam', day: 'monday', periodId: 'p3', subject: 'العلوم', className: 'فصل 51', invigilator: 'هالة منصور', startsAt: '09:40', endsAt: '11:10' },
+  { id: 'ex-4', kind: 'revision', day: 'tuesday', periodId: 'p1', subject: 'الحاسب الآلي', className: 'فصل 53', invigilator: 'رامي شوقي', startsAt: '08:00', endsAt: '09:30' },
+  { id: 'ex-5', kind: 'exam', day: 'wednesday', periodId: 'p4', subject: 'الدين', className: 'فصل 52', invigilator: 'نيفين صابر', startsAt: '10:30', endsAt: '12:00' },
+  { id: 'ex-6', kind: 'exam', day: 'thursday', periodId: 'p2', subject: 'لغة فرنسية', className: 'فصل 53', invigilator: 'مريم فؤاد', startsAt: '08:50', endsAt: '10:20' },
+];
+
+const DAY_EXAMS: DayExam[] = [
+  { id: 'de-1', kind: 'exam', subject: 'الرياضيات', className: 'فصل 51', time: '08:00 AM' },
+  { id: 'de-2', kind: 'revision', subject: 'اللغة العربية', className: 'فصل 52', time: '08:50 AM' },
+  { id: 'de-3', kind: 'exam', subject: 'العلوم', className: 'فصل 51', time: '09:40 AM' },
+  { id: 'de-4', kind: 'revision', subject: 'الحاسب الآلي', className: 'فصل 53', time: '10:30 AM' },
 ];
 
 const SCHEDULE_FILTERS = {
@@ -1159,4 +1176,44 @@ export const handlers = [
 
     return HttpResponse.json({ data: { ok: true } }, { status: 201 });
   }),
+  http.get('/api/exams', async () => {
+    await delay(400);
+    const payload: ExamsBoard = {
+      periods: SCHEDULE_PERIODS,
+      exams: EXAM_ENTRIES,
+      dayExams: DAY_EXAMS,
+      filters: SCHEDULE_FILTERS,
+    };
+    return HttpResponse.json({ data: payload });
+  }),
+
+  http.post('/api/exams', async ({ request }) => {
+    await delay(400);
+    const body = (await request.json()) as Partial<CreateExamInput>;
+    const fields: Record<string, string> = {};
+
+    if (body.kind !== 'exam' && body.kind !== 'revision') fields.kind = 'Unknown kind';
+    if (!body.className?.trim()) fields.className = 'Required';
+    if (!body.subject?.trim()) fields.subject = 'Required';
+    if (!body.invigilator?.trim()) fields.invigilator = 'Required';
+    if (!body.day || !SCHEDULE_DAYS.includes(body.day)) fields.day = 'Unknown day';
+    if (!body.periodId || !SCHEDULE_PERIODS.some((period) => period.id === body.periodId)) {
+      fields.periodId = 'Unknown period';
+    }
+    if (!body.startsAt?.trim()) fields.startsAt = 'Required';
+    if (!body.endsAt?.trim()) fields.endsAt = 'Required';
+    if (body.startsAt && body.endsAt && body.endsAt <= body.startsAt) {
+      fields.endsAt = 'Must be after the start';
+    }
+
+    if (Object.keys(fields).length > 0) {
+      return HttpResponse.json(
+        { message: 'Validation failed', code: 'VALIDATION_ERROR', fields },
+        { status: 422 }
+      );
+    }
+
+    return HttpResponse.json({ data: DAY_EXAMS }, { status: 201 });
+  }),
+
 ];

@@ -913,5 +913,51 @@
       "thursday": "Thursday"
     },
     "loading": "Loading the schedule..."
+  },
+  "Exams": {
+    "actions": {
+      "add": "Add",
+      "import": "Import",
+      "addExam": "Add exam",
+      "addRevision": "Add revision"
+    },
+    "calendar": {
+      "addExam": "Add an exam",
+      "previousMonth": "Previous month",
+      "nextMonth": "Next month"
+    },
+    "filters": {
+      "stage": "Stage",
+      "grade": "Grade",
+      "classLabel": "Choose or type the class",
+      "classPlaceholder": "e.g. Class 51",
+      "subjectLabel": "Choose or type the subject",
+      "subjectPlaceholder": "e.g. Arabic",
+      "from": "From",
+      "to": "To",
+      "invigilatorLabel": "Choose or type the invigilator",
+      "invigilatorPlaceholder": "e.g. Mohamed Ali",
+      "confirm": "Confirm"
+    },
+    "dayExams": {
+      "title": "Today's exams :",
+      "empty": "No exams today",
+      "exam": "Exam",
+      "revision": "Revision"
+    },
+    "grid": {
+      "caption": "Weekly exams and revisions",
+      "break": "Break",
+      "period": "Period {order} ({time})"
+    },
+    "days": {
+      "saturday": "Saturday",
+      "sunday": "Sunday",
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday"
+    },
+    "loading": "Loading the exams schedule..."
   }
 }

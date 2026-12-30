@@ -5,13 +5,13 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
 import { Button } from '@/components/ui/Button';
+import { MonthCalendar } from '@/components/shared/MonthCalendar';
 import { ScheduleGrid } from '@/components/shared/ScheduleGrid';
 import { useAuthHydrated } from '@/hooks/useAuthHydrated';
 import { useRouter } from '@/lib/i18n/navigation';
 import { useAuthStore } from '@/store/authStore';
 
 import { DayPeriods } from '../components/DayPeriods';
-import { ScheduleCalendar } from '../components/ScheduleCalendar';
 import { ScheduleFilters } from '../components/ScheduleFilters';
 import type { LessonDraft } from '../components/ScheduleFilters';
 import { useCreateLesson, useSchedule } from '../hooks/useSchedule';
@@ -97,7 +97,11 @@ export function SchedulePage() {
             </Button>
           </div>
 
-          <ScheduleCalendar />
+          <MonthCalendar
+            caption={t('calendar.addLesson')}
+            previousLabel={t('calendar.previousMonth')}
+            nextLabel={t('calendar.nextMonth')}
+          />
 
           <ScheduleFilters
             filters={data.filters}

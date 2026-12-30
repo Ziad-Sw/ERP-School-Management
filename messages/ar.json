@@ -913,5 +913,51 @@
       "thursday": "الخميس"
     },
     "loading": "جارٍ تحميل الجدول الدراسي..."
+  },
+  "Exams": {
+    "actions": {
+      "add": "اضافة",
+      "import": "استيراد",
+      "addExam": "اضف امتحان",
+      "addRevision": "اضف مراجعة"
+    },
+    "calendar": {
+      "addExam": "اضف امتحان",
+      "previousMonth": "الشهر السابق",
+      "nextMonth": "الشهر التالي"
+    },
+    "filters": {
+      "stage": "المرحلة",
+      "grade": "الصف",
+      "classLabel": "اختر او اكتب الفصل",
+      "classPlaceholder": "مثال: فصل 51",
+      "subjectLabel": "اختر او اكتب المادة",
+      "subjectPlaceholder": "مثال: لغة عربية",
+      "from": "من",
+      "to": "الى",
+      "invigilatorLabel": "اختر او اكتب المراقب",
+      "invigilatorPlaceholder": "مثال: محمد علي",
+      "confirm": "تأكيد"
+    },
+    "dayExams": {
+      "title": "امتحانات اليوم :",
+      "empty": "لا توجد امتحانات اليوم",
+      "exam": "امتحان",
+      "revision": "مراجعة"
+    },
+    "grid": {
+      "caption": "جدول الامتحانات و المراجعات الأسبوعي",
+      "break": "فسحة",
+      "period": "الحصة {order} ({time})"
+    },
+    "days": {
+      "saturday": "السبت",
+      "sunday": "الاحد",
+      "monday": "الأثنين",
+      "tuesday": "الثلاثاء",
+      "wednesday": "الأربعاء",
+      "thursday": "الخميس"
+    },
+    "loading": "جارٍ تحميل جدول الامتحانات..."
   }
 }
