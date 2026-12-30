@@ -147,7 +147,6 @@
         "added": "Assembly point added."
       },
       "skip": "Skip",
-      "close": "Close",
       "errors": {
         "required": "This field is required"
       }
