@@ -267,14 +267,26 @@ const SCHEDULE_LESSONS: ScheduleLesson[] = [
   { id: 'ls-8', day: 'thursday', periodId: 'p2', subject: 'الرياضيات', teacher: 'محمد علي', className: 'فصل 52' },
 ];
 
+/**
+ * حصص اليوم runs on the same 50-minute cadence the grid's period times follow, so the
+ * clock is derived from the lesson order instead of being retyped on every row.
+ */
+const periodClock = (order: number): string => {
+  const minutes = 8 * 60 + (order - 1) * 50;
+  const hours24 = Math.floor(minutes / 60);
+  const hours12 = hours24 % 12 === 0 ? 12 : hours24 % 12;
+  const suffix = hours24 < 12 ? 'AM' : 'PM';
+  return `${String(hours12).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')} ${suffix}`;
+};
+
 const DAY_LESSONS: DayLesson[] = [
-  { id: 'dl-1', subject: 'الرياضيات الحصة الاولة', period: 'الحصة 1', time: '2:30 PM' },
-  { id: 'dl-2', subject: 'اللغة العربية الحصة الثانية', period: 'الحصة 2', time: '2:30 PM' },
-  { id: 'dl-3', subject: 'الدين الحصة الثالثة', period: 'الحصة 3', time: '2:30 PM' },
-  { id: 'dl-4', subject: 'الحاسب الالى الحصة الرابعة', period: 'الحصة 4', time: '2:30 PM' },
-  { id: 'dl-5', subject: 'العلوم الحصة الخامسة', period: 'الحصة 5', time: '2:30 PM' },
-  { id: 'dl-6', subject: 'مهارات مهنية الحصة السادسة', period: 'الحصة 6', time: '2:30 PM' },
-  { id: 'dl-7', subject: 'لغة فرنسية الحصة السابعة', period: 'الحصة 7', time: '2:30 PM' },
+  { id: 'dl-1', subject: 'الرياضيات', period: 'الحصة الأولى', time: periodClock(1) },
+  { id: 'dl-2', subject: 'اللغة العربية', period: 'الحصة الثانية', time: periodClock(2) },
+  { id: 'dl-3', subject: 'الدين', period: 'الحصة الثالثة', time: periodClock(3) },
+  { id: 'dl-4', subject: 'الحاسب الآلي', period: 'الحصة الرابعة', time: periodClock(4) },
+  { id: 'dl-5', subject: 'العلوم', period: 'الحصة الخامسة', time: periodClock(5) },
+  { id: 'dl-6', subject: 'مهارات مهنية', period: 'الحصة السادسة', time: periodClock(6) },
+  { id: 'dl-7', subject: 'لغة فرنسية', period: 'الحصة السابعة', time: periodClock(7) },
 ];
 
 const SCHEDULE_FILTERS = {
