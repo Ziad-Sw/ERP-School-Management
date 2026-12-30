@@ -43,6 +43,7 @@ const DEFAULT_VALUES: StudentFormValues = {
   email: '',
   nationalId: '',
   studentCode: '',
+  schoolCode: '',
   religion: '',
   address: '',
   educationLevel: 'primary',
@@ -85,6 +86,7 @@ function createStudentSchema(m: SchemaMessages) {
     email: z.string().min(1, m.required).email(m.email),
     nationalId: z.string().regex(/^\d{14}$/, m.nationalId),
     studentCode: z.string().min(1, m.required),
+    schoolCode: optional,
     religion: optional,
     address: optional,
     educationLevel: z.string().min(1, m.required),
@@ -272,6 +274,7 @@ export function AddStudentForm() {
         onNext={() => scrollToId('section-guardian')}
       >
         <Field control={control} name="fullName" label={t('fields.fullName')} icon={<User size={18} />} />
+        <Field control={control} name="schoolCode" label={t('fields.schoolCode')} icon={<Hash size={18} />} />
         <Field
           control={control}
           name="birthDate"
@@ -328,8 +331,8 @@ export function AddStudentForm() {
           />
           <Field
             control={control}
-            name="fatherNationalId"
-            label={t('fields.fatherNationalId')}
+            name="motherNationalId"
+            label={t('fields.motherNationalId')}
             icon={<CreditCard size={18} />}
           />
           <Field
@@ -340,33 +343,9 @@ export function AddStudentForm() {
           />
           <Field
             control={control}
-            name="fatherNationality"
-            label={t('fields.fatherNationality')}
-            icon={<Globe size={18} />}
-          />
-          <Field
-            control={control}
-            name="motherName"
-            label={t('fields.motherName')}
-            icon={<Users size={18} />}
-          />
-          <Field
-            control={control}
-            name="motherNationalId"
-            label={t('fields.motherNationalId')}
-            icon={<CreditCard size={18} />}
-          />
-          <Field
-            control={control}
-            name="motherPhone"
-            label={t('fields.motherPhone')}
-            icon={<Phone size={18} />}
-          />
-          <Field
-            control={control}
-            name="motherEmail"
-            label={t('fields.motherEmail')}
-            icon={<Mail size={18} />}
+            name="motherAddress"
+            label={t('fields.motherAddress')}
+            icon={<MapPin size={18} />}
           />
           <Field
             control={control}
@@ -376,9 +355,27 @@ export function AddStudentForm() {
           />
           <Field
             control={control}
-            name="motherAddress"
-            label={t('fields.motherAddress')}
-            icon={<MapPin size={18} />}
+            name="fatherNationalId"
+            label={t('fields.fatherNationalId')}
+            icon={<CreditCard size={18} />}
+          />
+          <Field
+            control={control}
+            name="motherName"
+            label={t('fields.motherName')}
+            icon={<Users size={18} />}
+          />
+          <Field
+            control={control}
+            name="motherEmail"
+            label={t('fields.motherEmail')}
+            icon={<Mail size={18} />}
+          />
+          <Field
+            control={control}
+            name="fatherNationality"
+            label={t('fields.fatherNationality')}
+            icon={<Globe size={18} />}
           />
         </Section>
       </div>

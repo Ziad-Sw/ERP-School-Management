@@ -291,6 +291,7 @@
       "email": "البريد الإلكتروني",
       "nationalId": "الرقم القومي للطالب",
       "studentCode": "رقم التعريف (ID)",
+      "schoolCode": "كود الطالب",
       "religion": "الديانة",
       "address": "محل الإقامة",
       "educationLevel": "المرحلة الدراسية",

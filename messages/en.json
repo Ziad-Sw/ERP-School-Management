@@ -291,6 +291,7 @@
       "email": "Email",
       "nationalId": "Student national ID",
       "studentCode": "Student ID",
+      "schoolCode": "Student code",
       "religion": "Religion",
       "address": "Address",
       "educationLevel": "Education level",

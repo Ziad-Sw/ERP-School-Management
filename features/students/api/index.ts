@@ -24,6 +24,7 @@ export function toCreateStudentPayload(values: StudentFormValues): CreateStudent
     email: values.email.trim(),
     nationalId: values.nationalId.trim(),
     studentCode: values.studentCode.trim(),
+    schoolCode: values.schoolCode.trim(),
     religion: values.religion.trim(),
     address: values.address.trim(),
     educationLevel: values.educationLevel.trim(),

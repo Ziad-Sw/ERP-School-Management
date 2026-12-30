@@ -8,6 +8,7 @@ export interface StudentFormValues {
   email: string;
   nationalId: string;
   studentCode: string;
+  schoolCode: string;
   religion: string;
   address: string;
   educationLevel: string;
@@ -63,6 +64,7 @@ export interface CreateStudentPayload {
   email: string;
   nationalId: string;
   studentCode: string;
+  schoolCode: string;
   religion: string;
   address: string;
   educationLevel: string;
