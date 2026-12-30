@@ -39,13 +39,13 @@ export function TeacherNoticeDialog({ teacherId, onClose }: TeacherNoticeDialogP
       aria-label={t('title')}
       className="w-full max-w-[590px] rounded-lg-2 border border-stroke bg-white p-6 shadow-card"
     >
-      <div className="relative flex items-center justify-center">
+      <div className="flex items-center justify-between gap-4">
         <h2 className="text-lg font-bold text-text-color">{t('title')}</h2>
         <button
           type="button"
           onClick={onClose}
           aria-label={t('close')}
-          className="absolute end-0 flex h-6 w-6 items-center justify-center rounded-sm text-gray transition-colors hover:text-text-color"
+          className="flex h-6 w-6 items-center justify-center rounded-sm text-gray transition-colors hover:text-text-color"
         >
           <X size={18} aria-hidden="true" />
         </button>

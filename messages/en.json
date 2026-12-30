@@ -658,9 +658,9 @@
       }
     },
     "notice": {
-      "title": "Send a notice",
+      "title": "Send a notice to the teacher:",
       "close": "Close",
-      "placeholder": "Write the notice",
+      "placeholder": "Write the notice content.",
       "send": "Send",
       "cancel": "Cancel",
       "empty": "Write the notice first",
