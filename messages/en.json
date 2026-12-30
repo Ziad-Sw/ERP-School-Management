@@ -419,6 +419,15 @@
         "level": "Academic level",
         "studyYears": "Study years"
       }
+    },
+    "edit": {
+      "title": "Edit student data",
+      "save": "Save changes",
+      "cancel": "Cancel",
+      "saved": "Saved",
+      "failed": "Could not save",
+      "loading": "Loading student data...",
+      "notFound": "No student with this id"
     }
   }
 }

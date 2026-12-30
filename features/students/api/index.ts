@@ -5,9 +5,11 @@ import type {
   CreateStudentPayload,
   PaginatedStudents,
   Student,
+  StudentEditValues,
   StudentFormValues,
   StudentProfile,
   StudentsQuery,
+  UpdateStudentInput,
 } from '../types';
 
 export function toCreateStudentPayload(values: StudentFormValues): CreateStudentPayload {
@@ -76,5 +78,55 @@ export async function getStudents(query: StudentsQuery = {}): Promise<PaginatedS
 
 export async function getStudent(id: string): Promise<StudentProfile> {
   const res = await apiClient<ApiEnvelope<StudentProfile>>(`/students/${id}`);
+  return res.data;
+}
+
+/** Seeds the edit page's drafts from the profile the page already loaded. */
+export function toEditValues(profile: StudentProfile): StudentEditValues {
+  return {
+    fullName: profile.fullName,
+    birthDate: profile.birthDate,
+    gender: profile.gender,
+    email: profile.email,
+    nationalId: profile.nationalId,
+    studentCode: profile.studentCode,
+    egyptianNumber: profile.egyptianNumber,
+    religion: profile.religion,
+    address: profile.address,
+    educationLevel: profile.educationLevel,
+    nationality: profile.nationality,
+    fatherName: profile.father.name,
+    fatherEmail: profile.father.email,
+    fatherNationalId: profile.father.nationalId,
+    fatherPhone: profile.father.phone,
+    fatherNationality: profile.father.nationality,
+    fatherRelation: profile.father.relation,
+    motherName: profile.mother.name,
+    motherEmail: profile.mother.email,
+    motherNationalId: profile.mother.nationalId,
+    motherPhone: profile.mother.phone,
+    motherNationality: profile.mother.nationality,
+    motherAddress: profile.mother.address ?? '',
+    chronicIllness: profile.health.chronicIllness,
+    height: profile.health.height,
+    weight: profile.health.weight,
+    bloodType: profile.health.bloodType,
+    allergy: profile.health.allergy,
+    dailyMedication: profile.health.dailyMedication,
+    doctorName: profile.health.doctorName,
+    doctorPhone: profile.health.doctorPhone,
+    hospital: profile.health.hospital,
+  };
+}
+
+/** Saves one card of the edit page and returns the refreshed profile. */
+export async function updateStudent(
+  id: string,
+  input: UpdateStudentInput
+): Promise<StudentProfile> {
+  const res = await apiClient<ApiEnvelope<StudentProfile>>(`/students/${id}`, {
+    method: 'PATCH',
+    body: input,
+  });
   return res.data;
 }

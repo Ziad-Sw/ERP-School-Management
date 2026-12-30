@@ -147,3 +147,22 @@ export interface AcademicSummary {
   level: string;
   studyYears: string;
 }
+
+/**
+ * Flat values backing the edit page (frame تعديل بيانات الطالب, node 3-20200).
+ * Same shape as the add form, plus صلة القرابة which only the profile carries.
+ */
+export interface StudentEditValues extends StudentFormValues {
+  fatherRelation: string;
+  egyptianNumber: string;
+}
+
+/** PATCH body sent by the edit page; only the card being saved is included. */
+export interface UpdateStudentInput {
+  student?: Partial<Omit<CreateStudentPayload, 'guardian' | 'health'>> & {
+    egyptianNumber?: string;
+  };
+  father?: Partial<GuardianInfo & { relation: string }>;
+  mother?: Partial<GuardianInfo>;
+  health?: Partial<HealthInfo>;
+}

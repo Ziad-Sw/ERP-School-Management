@@ -2,7 +2,11 @@ import { http, HttpResponse, delay } from 'msw';
 
 import type { ApiErrorBody, AuthSession } from '@/features/login/types';
 import type { MeetingRequest } from '@/features/dashboard/types';
-import type { StudentListItem } from '@/features/students/types';
+import type {
+  StudentListItem,
+  StudentProfile,
+  UpdateStudentInput,
+} from '@/features/students/types';
 
 const MOCK_USERS = [
   {
@@ -116,6 +120,55 @@ function toSession(user: (typeof MOCK_USERS)[number]): AuthSession {
       role: user.role,
       schoolId: user.schoolId,
       isOnboarded: user.isOnboarded,
+    },
+  };
+}
+
+function buildStudentProfile(row: StudentListItem): StudentProfile {
+  return {
+    id: row.id,
+    fullName: row.name,
+    birthDate: '16/5/2007',
+    gender: row.gender,
+    email: row.email,
+    nationalId: '5583256342020',
+    studentCode: row.studentCode,
+    egyptianNumber: '546578',
+    religion: 'مسلمة',
+    address: 'السعودية - الاسكندرية',
+    educationLevel: row.grade,
+    nationality: 'مصرية',
+    father: {
+      name: 'أحمد محمد الشهري',
+      email: 'ahmed@gmail.com',
+      nationalId: '5583256438200',
+      phone: '01200000145',
+      nationality: 'مصرية',
+      relation: 'مستفيد',
+    },
+    mother: {
+      name: 'رحاب أحمد عبدالله',
+      email: 'ahmed@gmail.com',
+      nationalId: '5583256438200',
+      phone: '01200000145',
+      nationality: 'مصرية',
+    },
+    health: {
+      weight: '40 KG',
+      height: '160 CM',
+      chronicIllness: 'لا',
+      dailyMedication: 'لا يوجد',
+      bloodType: 'O+',
+      allergy: 'لا يوجد',
+      hospital: 'الرازي',
+      doctorName: '/ د/ عبدالله محمد',
+      doctorPhone: '01200000145',
+    },
+    academic: {
+      subjectsAndGrades: '',
+      percentage: '',
+      level: '',
+      studyYears: '',
     },
   };
 }
@@ -334,54 +387,51 @@ export const handlers = [
     const row = STUDENT_ROWS.find((item) => item.id === params.id);
     if (!row) return HttpResponse.json({ message: 'Not found' }, { status: 404 });
 
-    return HttpResponse.json({
-      data: {
-        id: row.id,
-        fullName: row.name,
-        birthDate: '16/5/2007',
-        gender: row.gender,
-        email: row.email,
-        nationalId: '5583256342020',
-        studentCode: row.studentCode,
-        egyptianNumber: '546578',
-        religion: 'مسلمة',
-        address: 'السعودية - الاسكندرية',
-        educationLevel: row.grade,
-        nationality: 'مصرية',
-        father: {
-          name: 'أحمد محمد الشهري',
-          email: 'ahmed@gmail.com',
-          nationalId: '5583256438200',
-          phone: '01200000145',
-          nationality: 'مصرية',
-          relation: 'مستفيد',
-        },
-        mother: {
-          name: 'رحاب أحمد عبدالله',
-          email: 'ahmed@gmail.com',
-          nationalId: '5583256438200',
-          phone: '01200000145',
-          nationality: 'مصرية',
-        },
-        health: {
-          weight: '40 KG',
-          height: '160 CM',
-          chronicIllness: 'لا',
-          dailyMedication: 'لا يوجد',
-          bloodType: 'O+',
-          allergy: 'لا يوجد',
-          hospital: 'الرازي',
-          doctorName: '/ د/ عبدالله محمد',
-          doctorPhone: '01200000145',
-        },
-        academic: {
-          subjectsAndGrades: '',
-          percentage: '',
-          level: '',
-          studyYears: '',
-        },
-      },
-    });
+    return HttpResponse.json({ data: buildStudentProfile(row) });
+  }),
+
+  http.patch('/api/students/:id', async ({ params, request }) => {
+    await delay(400);
+    const row = STUDENT_ROWS.find((item) => item.id === params.id);
+    if (!row) return HttpResponse.json({ message: 'Not found' }, { status: 404 });
+
+    const input = (await request.json()) as UpdateStudentInput;
+    const current = buildStudentProfile(row);
+    const student = input.student;
+    const studentPatch = student
+      ? {
+          ...(student.name !== undefined ? { fullName: student.name } : {}),
+          ...(student.birthDate !== undefined ? { birthDate: student.birthDate } : {}),
+          ...(student.gender !== undefined ? { gender: student.gender } : {}),
+          ...(student.email !== undefined ? { email: student.email } : {}),
+          ...(student.nationalId !== undefined ? { nationalId: student.nationalId } : {}),
+          ...(student.studentCode !== undefined ? { studentCode: student.studentCode } : {}),
+          ...(student.egyptianNumber !== undefined
+            ? { egyptianNumber: student.egyptianNumber }
+            : {}),
+          ...(student.religion !== undefined ? { religion: student.religion } : {}),
+          ...(student.address !== undefined ? { address: student.address } : {}),
+          ...(student.educationLevel !== undefined
+            ? { educationLevel: student.educationLevel }
+            : {}),
+          ...(student.nationality !== undefined ? { nationality: student.nationality } : {}),
+        }
+      : {};
+
+    const next: StudentProfile = {
+      ...current,
+      ...studentPatch,
+      father: { ...current.father, ...(input.father ?? {}) },
+      mother: { ...current.mother, ...(input.mother ?? {}) },
+      health: { ...current.health, ...(input.health ?? {}) },
+    };
+
+    if (student?.name) row.name = student.name;
+    if (student?.email) row.email = student.email;
+    if (student?.studentCode) row.studentCode = student.studentCode;
+    if (student?.educationLevel) row.grade = student.educationLevel;
+
+    return HttpResponse.json({ data: next });
   }),
 
   http.post('/api/students', async ({ request }) => {
