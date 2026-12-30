@@ -53,7 +53,7 @@ export function ExamFilters({
   return (
     <section className="rounded-lg-2 border border-form-box-border bg-white p-4">
       {title ? <h2 className="mb-2 text-start text-sm font-bold text-text-color">{title}</h2> : null}
-      <div className="mb-3 grid grid-cols-2 gap-2">
+      <div className="mb-3 flex flex-col gap-2">
         <label className="block">
           <span className="mb-1 block text-xs text-text-color">{t('grade')}</span>
           <select
@@ -130,7 +130,7 @@ export function ExamFilters({
         {errors.subject ? <FieldError>{errors.subject}</FieldError> : null}
       </label>
 
-      <div className="mb-3 grid grid-cols-2 gap-2">
+      <div className="mb-3 flex flex-col gap-2">
         <label className="block">
           <span className="mb-1 block text-xs text-text-color">{t('from')}</span>
           <input
