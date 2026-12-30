@@ -42,18 +42,17 @@ export function EmployeePage() {
   const totalPages = employee.data?.totalPages ?? 1;
 
   function handleEdit(employee: EmployeeListItem) {
-    router.push(`/employee/${employee.id}/edit`);
+    router.push(`/employees/${employee.id}/edit`);
   }
 
   function handleView(employee: EmployeeListItem) {
-    router.push(`/employee/${employee.id}`);
+    router.push(`/employees/${employee.id}`);
   }
 
   return (
     <div className="flex-1 px-8 pb-12">
-      <header className="mb-6 text-start">
-        <h1 className="text-[32px] font-bold text-text-color">{t('title')}</h1>
-      </header>
+      {/* The frame carries no visible page title; keep the heading for a11y only. */}
+      <h1 className="sr-only">{t('title')}</h1>
 
       <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
         <span className="flex flex-wrap items-center gap-2">
@@ -69,7 +68,7 @@ export function EmployeePage() {
             variant="primary"
             size="small"
             iconLeft={<CirclePlus size={18} />}
-            onClick={() => router.push('/employee/new')}
+            onClick={() => router.push('/employees/new')}
           >
             {t('addEmployee')}
           </Button>
@@ -83,7 +82,7 @@ export function EmployeePage() {
             variant="outline"
             size="small"
             iconLeft={<Plus size={18} />}
-            onClick={() => router.push('/employee/new')}
+            onClick={() => router.push('/employees/new')}
           >
             {t('add')}
           </Button>

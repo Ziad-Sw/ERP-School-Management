@@ -49,7 +49,7 @@ export function EmployeeProfilePage({ employeeId }: { employeeId: string }) {
     );
   }
 
-  const editHref = () => router.push(`/employee/${profile.id}/edit`);
+  const editHref = () => router.push(`/employees/${profile.id}/edit`);
 
   return (
     <div className="flex-1 space-y-6 px-8 pb-12">
@@ -75,7 +75,7 @@ export function EmployeeProfilePage({ employeeId }: { employeeId: string }) {
             variant="outline"
             size="small"
             iconLeft={<FileUp size={18} />}
-            onClick={() => router.push('/employee')}
+            onClick={() => router.push('/employees')}
           >
             {t('actions.import')}
           </Button>
@@ -83,7 +83,7 @@ export function EmployeeProfilePage({ employeeId }: { employeeId: string }) {
             variant="outline"
             size="small"
             iconLeft={<Plus size={18} />}
-            onClick={() => router.push('/employee/new')}
+            onClick={() => router.push('/employees/new')}
           >
             {t('actions.add')}
           </Button>

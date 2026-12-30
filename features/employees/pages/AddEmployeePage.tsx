@@ -81,7 +81,7 @@ export function AddEmployeePage() {
 
     setError(null);
     create.mutate(values, {
-      onSuccess: (profile) => router.replace(`/employee/${profile.id}/edit`),
+      onSuccess: (profile) => router.replace(`/employees/${profile.id}/edit`),
       onError: () => setError({ card, message: t('errors.saveFailed') }),
     });
   }
@@ -92,7 +92,7 @@ export function AddEmployeePage() {
         <h1 className="text-[32px] font-bold text-text-color">{t('title')}</h1>
         <button
           type="button"
-          onClick={() => router.push('/employee')}
+          onClick={() => router.push('/employees')}
           aria-label={t('close')}
           className="mt-2 flex h-8 w-8 items-center justify-center rounded-sm text-gray transition-colors hover:text-text-color"
         >
@@ -110,7 +110,7 @@ export function AddEmployeePage() {
           saving={create.isPending}
           error={error?.card === card ? error.message : null}
           onConfirm={() => handleConfirm(card)}
-          onCancel={() => router.push('/employee')}
+          onCancel={() => router.push('/employees')}
         >
           <EmployeeCardFieldsEditable card={card} values={values} onChange={handleChange} />
         </EmployeeFormCard>

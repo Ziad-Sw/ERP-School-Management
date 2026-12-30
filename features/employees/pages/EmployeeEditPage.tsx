@@ -95,7 +95,7 @@ export function EmployeeEditPage({ employeeId }: { employeeId: string }) {
         onSuccess: (profile) => {
           setValues(toEmployeeFormValues(profile));
           setSavingCard(null);
-          router.push(`/employee/${employeeId}`);
+          router.push(`/employees/${employeeId}`);
         },
         onError: () => {
           setSavingCard(null);
@@ -157,7 +157,7 @@ export function EmployeeEditPage({ employeeId }: { employeeId: string }) {
           variant="outline"
           size="small"
           iconLeft={<X size={16} />}
-          onClick={() => router.push(`/employee/${employeeId}`)}
+          onClick={() => router.push(`/employees/${employeeId}`)}
         >
           {t('cancelAll')}
         </Button>

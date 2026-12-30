@@ -132,17 +132,17 @@ function buildTeacherProfile(row: TeacherListItem): TeacherProfile {
 }
 
 const EMPLOYEE_ROWS: EmployeeListItem[] = [
-  { id: 'st-1', name: 'سامي عبد الرحمن', employeeCode: '300101', department: 'إدارة شؤون الطلاب', specialization: 'Chemistry', email: 'employee1@example.com', gender: 'female' },
-  { id: 'st-2', name: 'هالة منصور', employeeCode: '300102', department: 'الحسابات', specialization: 'French', email: 'employee2@example.com', gender: 'female' },
-  { id: 'st-3', name: 'رامي شوقي', employeeCode: '300103', department: 'شؤون الموظفين', specialization: 'Maths', email: 'employee3@example.com', gender: 'male' },
-  { id: 'st-4', name: 'نيفين صابر', employeeCode: '300104', department: 'السكرتارية', specialization: 'English', email: 'employee4@example.com', gender: 'female' },
-  { id: 'st-5', name: 'طارق العدل', employeeCode: '300105', department: 'المشتريات', specialization: 'Social studies', email: 'employee5@example.com', gender: 'female' },
-  { id: 'st-6', name: 'مريم فؤاد', employeeCode: '300106', department: 'المكتبة', specialization: 'Geography', email: 'employee6@example.com', gender: 'male' },
-  { id: 'st-7', name: 'عمرو سليم', employeeCode: '300107', department: 'الأمن والسلامة', specialization: 'Home economics', email: 'employee7@example.com', gender: 'male' },
-  { id: 'st-8', name: 'سلمى نجيب', employeeCode: '300108', department: 'العلاقات العامة', specialization: 'Physic', email: 'employee8@example.com', gender: 'male' },
-  { id: 'st-9', name: 'حاتم فتحي', employeeCode: '300109', department: 'تكنولوجيا المعلومات', specialization: 'Accounting', email: 'employee9@example.com', gender: 'female' },
-  { id: 'st-10', name: 'إيمان راضي', employeeCode: '300110', department: 'الرعاية الطبية', specialization: 'Physic', email: 'employee10@example.com', gender: 'female' },
-  { id: 'st-11', name: 'شريف كامل', employeeCode: '300111', department: 'النقل المدرسي', specialization: 'English', email: 'employee11@example.com', gender: 'male' },
+  { id: 'emp-1', name: 'سامي عبد الرحمن', employeeCode: '300101', department: 'إدارة شؤون الطلاب', specialization: 'Chemistry', email: 'employee1@example.com', gender: 'male' },
+  { id: 'emp-2', name: 'هالة منصور', employeeCode: '300102', department: 'الحسابات', specialization: 'French', email: 'employee2@example.com', gender: 'female' },
+  { id: 'emp-3', name: 'رامي شوقي', employeeCode: '300103', department: 'شؤون الموظفين', specialization: 'Maths', email: 'employee3@example.com', gender: 'male' },
+  { id: 'emp-4', name: 'نيفين صابر', employeeCode: '300104', department: 'السكرتارية', specialization: 'English', email: 'employee4@example.com', gender: 'female' },
+  { id: 'emp-5', name: 'طارق العدل', employeeCode: '300105', department: 'المشتريات', specialization: 'Social studies', email: 'employee5@example.com', gender: 'male' },
+  { id: 'emp-6', name: 'مريم فؤاد', employeeCode: '300106', department: 'المكتبة', specialization: 'Geography', email: 'employee6@example.com', gender: 'female' },
+  { id: 'emp-7', name: 'عمرو سليم', employeeCode: '300107', department: 'الأمن والسلامة', specialization: 'Home economics', email: 'employee7@example.com', gender: 'male' },
+  { id: 'emp-8', name: 'سلمى نجيب', employeeCode: '300108', department: 'العلاقات العامة', specialization: 'Physic', email: 'employee8@example.com', gender: 'female' },
+  { id: 'emp-9', name: 'حاتم فتحي', employeeCode: '300109', department: 'تكنولوجيا المعلومات', specialization: 'Accounting', email: 'employee9@example.com', gender: 'male' },
+  { id: 'emp-10', name: 'إيمان راضي', employeeCode: '300110', department: 'الرعاية الطبية', specialization: 'Physic', email: 'employee10@example.com', gender: 'female' },
+  { id: 'emp-11', name: 'شريف كامل', employeeCode: '300111', department: 'النقل المدرسي', specialization: 'English', email: 'employee11@example.com', gender: 'male' },
 ];
 
 /** The values the artboards show, so every employee page reads the same. */
@@ -845,7 +845,7 @@ export const handlers = [
     return HttpResponse.json({ data: { ok: true } }, { status: 201 });
   }),
 
-  http.get('/api/employee', async ({ request }) => {
+  http.get('/api/employees', async ({ request }) => {
     await delay(400);
     const url = new URL(request.url);
     const search = (url.searchParams.get('search') ?? '').trim().toLowerCase();
@@ -877,7 +877,7 @@ export const handlers = [
     });
   }),
 
-  http.get('/api/employee/:id', async ({ params }) => {
+  http.get('/api/employees/:id', async ({ params }) => {
     await delay(300);
     const row = EMPLOYEE_ROWS.find((item) => item.id === params.id);
     if (!row) return HttpResponse.json({ message: 'Not found' }, { status: 404 });
@@ -885,7 +885,7 @@ export const handlers = [
     return HttpResponse.json({ data: buildEmployeeProfile(row) });
   }),
 
-  http.post('/api/employee', async ({ request }) => {
+  http.post('/api/employees', async ({ request }) => {
     await delay(400);
     const payload = (await request.json()) as CreateEmployeePayload;
     if (!payload.personal?.fullName?.trim()) {
@@ -908,7 +908,7 @@ export const handlers = [
     return HttpResponse.json({ data: EMPLOYEE_PROFILES[row.id] }, { status: 201 });
   }),
 
-  http.patch('/api/employee/:id', async ({ params, request }) => {
+  http.patch('/api/employees/:id', async ({ params, request }) => {
     await delay(400);
     const row = EMPLOYEE_ROWS.find((item) => item.id === params.id);
     if (!row) return HttpResponse.json({ message: 'Not found' }, { status: 404 });
@@ -931,7 +931,7 @@ export const handlers = [
     return HttpResponse.json({ data: next });
   }),
 
-  http.post('/api/employee/notices', async ({ request }) => {
+  http.post('/api/employees/notices', async ({ request }) => {
     await delay(400);
     const payload = (await request.json()) as { message?: string };
     if (!payload.message?.trim()) {
@@ -941,7 +941,7 @@ export const handlers = [
     return HttpResponse.json({ data: { ok: true } }, { status: 201 });
   }),
 
-  http.post('/api/employee/:id/notices', async ({ params, request }) => {
+  http.post('/api/employees/:id/notices', async ({ params, request }) => {
     await delay(400);
     const row = EMPLOYEE_ROWS.find((item) => item.id === params.id);
     if (!row) return HttpResponse.json({ message: 'Not found' }, { status: 404 });

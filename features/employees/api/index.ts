@@ -95,18 +95,18 @@ export async function getEmployeeList(query: EmployeesQuery = {}): Promise<Pagin
   params.set('pageSize', String(query.pageSize ?? 100));
 
   const res = await apiClient<ApiEnvelope<PaginatedEmployees>>(
-    `/employee?${params.toString()}`
+    `/employees?${params.toString()}`
   );
   return res.data;
 }
 
 export async function getEmployeeMember(id: string): Promise<EmployeeProfile> {
-  const res = await apiClient<ApiEnvelope<EmployeeProfile>>(`/employee/${id}`);
+  const res = await apiClient<ApiEnvelope<EmployeeProfile>>(`/employees/${id}`);
   return res.data;
 }
 
 export async function createEmployee(values: EmployeeFormValues): Promise<EmployeeProfile> {
-  const res = await apiClient<ApiEnvelope<EmployeeProfile>>('/employee', {
+  const res = await apiClient<ApiEnvelope<EmployeeProfile>>('/employees', {
     method: 'POST',
     body: toCreateEmployeePayload(values),
   });
@@ -118,7 +118,7 @@ export async function updateEmployee(
   id: string,
   input: UpdateEmployeeInput
 ): Promise<EmployeeProfile> {
-  const res = await apiClient<ApiEnvelope<EmployeeProfile>>(`/employee/${id}`, {
+  const res = await apiClient<ApiEnvelope<EmployeeProfile>>(`/employees/${id}`, {
     method: 'PATCH',
     body: input,
   });
@@ -130,7 +130,7 @@ export async function sendEmployeeNotice(
   employeeId: string,
   message: string
 ): Promise<{ ok: true }> {
-  const res = await apiClient<ApiEnvelope<{ ok: true }>>(`/employee/${employeeId}/notices`, {
+  const res = await apiClient<ApiEnvelope<{ ok: true }>>(`/employees/${employeeId}/notices`, {
     method: 'POST',
     body: { message },
   });
@@ -139,7 +139,7 @@ export async function sendEmployeeNotice(
 
 /** Frame إرسال إشعار لجميع الموظفين: one notice to every employee on the list. */
 export async function sendAllEmployeeNotice(message: string): Promise<{ ok: true }> {
-  const res = await apiClient<ApiEnvelope<{ ok: true }>>('/employee/notices', {
+  const res = await apiClient<ApiEnvelope<{ ok: true }>>('/employees/notices', {
     method: 'POST',
     body: { message },
   });
