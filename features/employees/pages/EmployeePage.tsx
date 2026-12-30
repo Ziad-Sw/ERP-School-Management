@@ -1,10 +1,23 @@
 'use client';
 
-import { ChevronLeft, ChevronRight, CirclePlus, FileUp, Plus, Search, Send } from 'lucide-react';
+import {
+  Building2,
+  Calculator,
+  ChevronLeft,
+  ChevronRight,
+  CirclePlus,
+  FileUp,
+  Plus,
+  Search,
+  Send,
+  UserCog,
+  Users,
+} from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
 import { Button } from '@/components/ui/Button';
+import { StatCard } from '@/components/ui/StatCard';
 import { useAuthHydrated } from '@/hooks/useAuthHydrated';
 import { useRouter } from '@/lib/i18n/navigation';
 import { useAuthStore } from '@/store/authStore';
@@ -12,9 +25,18 @@ import { useAuthStore } from '@/store/authStore';
 import { AllEmployeeNoticeDialog } from '../components/AllEmployeeNoticeDialog';
 import { EmployeeTable } from '../components/EmployeeTable';
 import { useEmployeesList } from '../hooks/useEmployeesList';
-import type { EmployeeListItem } from '../types';
+import { EMPLOYEE_JOB_TYPES } from '../types';
+import type { EmployeeJobType, EmployeeListItem } from '../types';
 
 const PAGE_SIZES = [10, 25, 50, 100];
+
+/** Illustration slot of each filter card; the artboard uses drawn people groups. */
+const JOB_TYPE_ILLUSTRATIONS: Record<EmployeeJobType, React.ReactNode> = {
+  manager: <Users size={30} className="text-brand-500" />,
+  hr: <UserCog size={30} className="text-brand-500" />,
+  affairs: <Building2 size={30} className="text-brand-500" />,
+  accountant: <Calculator size={30} className="text-brand-500" />,
+};
 
 /** Frame قائمة الموظفين: title, the action row, the search row, the table and the pager. */
 export function EmployeePage() {
@@ -27,8 +49,9 @@ export function EmployeePage() {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(100);
   const [noticeOpen, setNoticeOpen] = useState(false);
+  const [jobType, setJobType] = useState<EmployeeJobType | null>(null);
 
-  const employee = useEmployeesList({ search, page, pageSize });
+  const employee = useEmployeesList({ search, page, pageSize, jobType: jobType ?? undefined });
 
   useEffect(() => {
     if (hydrated && !isAuthenticated) router.replace('/login');
@@ -36,7 +59,7 @@ export function EmployeePage() {
 
   useEffect(() => {
     setPage(1);
-  }, [search, pageSize]);
+  }, [search, pageSize, jobType]);
 
   const rows = employee.data?.items ?? [];
   const totalPages = employee.data?.totalPages ?? 1;
@@ -47,6 +70,10 @@ export function EmployeePage() {
 
   function handleView(employee: EmployeeListItem) {
     router.push(`/employees/${employee.id}`);
+  }
+
+  function handlePermissions(employee: EmployeeListItem) {
+    router.push(`/employees/${employee.id}/permissions`);
   }
 
   return (
@@ -87,6 +114,21 @@ export function EmployeePage() {
             {t('add')}
           </Button>
         </span>
+      </div>
+
+      {/* The four filter cards of frame قائمة الموظفين, in the artboard's order. */}
+      <div className="mb-4 flex flex-wrap items-center gap-4">
+        {EMPLOYEE_JOB_TYPES.map((type) => (
+          <StatCard
+            key={type}
+            illustration={JOB_TYPE_ILLUSTRATIONS[type]}
+            label={t(`jobTypes.${type}`)}
+            count={employee.data?.jobTypeCounts?.[type] ?? 0}
+            isActive={jobType === type}
+            accentColor="border-b-brand-500"
+            onClick={() => setJobType((current) => (current === type ? null : type))}
+          />
+        ))}
       </div>
 
       <section className="rounded-lg-2 border border-stroke bg-white p-6 shadow-card">
@@ -130,7 +172,12 @@ export function EmployeePage() {
           ) : rows.length === 0 ? (
             <p className="py-10 text-center text-sm text-gray">{t('empty')}</p>
           ) : (
-            <EmployeeTable rows={rows} onEdit={handleEdit} onView={handleView} />
+            <EmployeeTable
+              rows={rows}
+              onEdit={handleEdit}
+              onView={handleView}
+              onPermissions={handlePermissions}
+            />
           )}
         </div>
 

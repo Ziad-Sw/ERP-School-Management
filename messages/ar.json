@@ -755,15 +755,16 @@
       "columns": {
         "name": "الاسم",
         "employeeCode": "الموظف ID",
-        "department": "القسم",
-        "specialization": "التخصص",
+        "jobType": "نوع الوظيفة",
         "email": "البريد الإلكتروني",
         "gender": "الجنس",
+        "permissions": "صلاحيات الموظف",
         "actions": "عمل"
       },
       "actions": {
         "edit": "تعديل",
-        "view": "رؤية"
+        "view": "رؤية",
+        "permissions": "الصلاحيات"
       },
       "empty": "لا يوجد موظفون",
       "loading": "جار التحميل...",
@@ -771,7 +772,13 @@
       "page": "الصفحة",
       "previous": "السابق",
       "next": "التالي",
-      "noticeAll": "إرسال إشعار لجميع الموظفين"
+      "noticeAll": "إرسال إشعار لجميع الموظفين",
+      "jobTypes": {
+        "manager": "المديرين",
+        "hr": "الموارد البشرية",
+        "affairs": "الشؤون",
+        "accountant": "المحاسبين"
+      }
     },
     "profile": {
       "title": "بيانات الموظف",

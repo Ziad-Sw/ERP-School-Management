@@ -10,16 +10,18 @@ import type { EmployeeListItem } from '../types';
 /**
  * Table from the employee list artboard (قائمة الموظفين).
  * Column order is the artboard's, inline start to inline end: name, employee id,
- * department, specialization, email, gender, actions.
+ * job type, email, gender, permissions, actions.
  */
 export function EmployeeTable({
   rows,
   onEdit,
   onView,
+  onPermissions,
 }: {
   rows: EmployeeListItem[];
   onEdit: (employee: EmployeeListItem) => void;
   onView: (employee: EmployeeListItem) => void;
+  onPermissions: (employee: EmployeeListItem) => void;
 }) {
   const t = useTranslations('Employees.list');
   const tEmployee = useTranslations('Employees');
@@ -27,10 +29,10 @@ export function EmployeeTable({
   const columns = [
     t('columns.name'),
     t('columns.employeeCode'),
-    t('columns.department'),
-    t('columns.specialization'),
+    t('columns.jobType'),
     t('columns.email'),
     t('columns.gender'),
+    t('columns.permissions'),
     t('columns.actions'),
   ];
 
@@ -66,16 +68,22 @@ export function EmployeeTable({
               {employee.employeeCode}
             </td>
             <td className="whitespace-nowrap px-3 py-3 text-sm text-text-color">
-              {employee.department}
-            </td>
-            <td className="whitespace-nowrap px-3 py-3 text-sm text-text-color">
-              {employee.specialization}
+              {t(`jobTypes.${employee.jobType}`)}
             </td>
             <td className="whitespace-nowrap px-3 py-3 text-sm text-text-color">
               {employee.email}
             </td>
             <td className="whitespace-nowrap px-3 py-3 text-sm text-text-color">
               {tEmployee(`genders.${employee.gender}`)}
+            </td>
+            <td className="whitespace-nowrap px-3 py-3">
+              <button
+                type="button"
+                onClick={() => onPermissions(employee)}
+                className="cursor-pointer rounded-full bg-brand-500 px-4 py-1 text-xs font-bold text-text-color-a-button hover:bg-brand-600"
+              >
+                {t('actions.permissions')}
+              </button>
             </td>
             <td className="px-3 py-3 last:pe-4">
               <span className="flex items-center gap-3">

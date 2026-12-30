@@ -15,10 +15,14 @@ import type {
   TeacherProfile,
   UpdateTeacherInput,
 } from '@/features/teachers/types';
+import { EMPLOYEE_JOB_TYPES } from '@/features/employees/types';
 import type {
+  ApiEnvelope,
   CreateEmployeePayload,
+  EmployeeJobType,
   EmployeeListItem,
   EmployeeProfile,
+  PaginatedEmployees,
   UpdateEmployeeInput,
 } from '@/features/employees/types';
 
@@ -132,21 +136,28 @@ function buildTeacherProfile(row: TeacherListItem): TeacherProfile {
 }
 
 const EMPLOYEE_ROWS: EmployeeListItem[] = [
-  { id: 'emp-1', name: 'سامي عبد الرحمن', employeeCode: '300101', department: 'إدارة شؤون الطلاب', specialization: 'Chemistry', email: 'employee1@example.com', gender: 'male' },
-  { id: 'emp-2', name: 'هالة منصور', employeeCode: '300102', department: 'الحسابات', specialization: 'French', email: 'employee2@example.com', gender: 'female' },
-  { id: 'emp-3', name: 'رامي شوقي', employeeCode: '300103', department: 'شؤون الموظفين', specialization: 'Maths', email: 'employee3@example.com', gender: 'male' },
-  { id: 'emp-4', name: 'نيفين صابر', employeeCode: '300104', department: 'السكرتارية', specialization: 'English', email: 'employee4@example.com', gender: 'female' },
-  { id: 'emp-5', name: 'طارق العدل', employeeCode: '300105', department: 'المشتريات', specialization: 'Social studies', email: 'employee5@example.com', gender: 'male' },
-  { id: 'emp-6', name: 'مريم فؤاد', employeeCode: '300106', department: 'المكتبة', specialization: 'Geography', email: 'employee6@example.com', gender: 'female' },
-  { id: 'emp-7', name: 'عمرو سليم', employeeCode: '300107', department: 'الأمن والسلامة', specialization: 'Home economics', email: 'employee7@example.com', gender: 'male' },
-  { id: 'emp-8', name: 'سلمى نجيب', employeeCode: '300108', department: 'العلاقات العامة', specialization: 'Physic', email: 'employee8@example.com', gender: 'female' },
-  { id: 'emp-9', name: 'حاتم فتحي', employeeCode: '300109', department: 'تكنولوجيا المعلومات', specialization: 'Accounting', email: 'employee9@example.com', gender: 'male' },
-  { id: 'emp-10', name: 'إيمان راضي', employeeCode: '300110', department: 'الرعاية الطبية', specialization: 'Physic', email: 'employee10@example.com', gender: 'female' },
-  { id: 'emp-11', name: 'شريف كامل', employeeCode: '300111', department: 'النقل المدرسي', specialization: 'English', email: 'employee11@example.com', gender: 'male' },
+  { id: 'emp-1', name: 'سامي عبد الرحمن', employeeCode: '300101', department: 'إدارة شؤون الطلاب', specialization: 'Chemistry', email: 'employee1@example.com', gender: 'male', jobType: 'manager' },
+  { id: 'emp-2', name: 'هالة منصور', employeeCode: '300102', department: 'الحسابات', specialization: 'French', email: 'employee2@example.com', gender: 'female', jobType: 'accountant' },
+  { id: 'emp-3', name: 'رامي شوقي', employeeCode: '300103', department: 'شؤون الموظفين', specialization: 'Maths', email: 'employee3@example.com', gender: 'male', jobType: 'hr' },
+  { id: 'emp-4', name: 'نيفين صابر', employeeCode: '300104', department: 'السكرتارية', specialization: 'English', email: 'employee4@example.com', gender: 'female', jobType: 'affairs' },
+  { id: 'emp-5', name: 'طارق العدل', employeeCode: '300105', department: 'المشتريات', specialization: 'Social studies', email: 'employee5@example.com', gender: 'male', jobType: 'affairs' },
+  { id: 'emp-6', name: 'مريم فؤاد', employeeCode: '300106', department: 'المكتبة', specialization: 'Geography', email: 'employee6@example.com', gender: 'female', jobType: 'affairs' },
+  { id: 'emp-7', name: 'عمرو سليم', employeeCode: '300107', department: 'الأمن والسلامة', specialization: 'Home economics', email: 'employee7@example.com', gender: 'male', jobType: 'affairs' },
+  { id: 'emp-8', name: 'سلمى نجيب', employeeCode: '300108', department: 'العلاقات العامة', specialization: 'Physic', email: 'employee8@example.com', gender: 'female', jobType: 'hr' },
+  { id: 'emp-9', name: 'حاتم فتحي', employeeCode: '300109', department: 'تكنولوجيا المعلومات', specialization: 'Accounting', email: 'employee9@example.com', gender: 'male', jobType: 'hr' },
+  { id: 'emp-10', name: 'إيمان راضي', employeeCode: '300110', department: 'الرعاية الطبية', specialization: 'Physic', email: 'employee10@example.com', gender: 'female', jobType: 'accountant' },
+  { id: 'emp-11', name: 'شريف كامل', employeeCode: '300111', department: 'النقل المدرسي', specialization: 'English', email: 'employee11@example.com', gender: 'male', jobType: 'manager' },
 ];
 
 /** The values the artboards show, so every employee page reads the same. */
 const EMPLOYEE_PROFILES: Record<string, EmployeeProfile> = {};
+
+function jobTypeForDepartment(department: string): EmployeeJobType {
+  if (department.includes('الموظفين') || department.includes('العلاقات')) return 'hr';
+  if (department.includes('الحسابات')) return 'accountant';
+  if (department.includes('إدارة')) return 'manager';
+  return 'affairs';
+}
 
 function buildEmployeeProfile(row: EmployeeListItem): EmployeeProfile {
   const cached = EMPLOYEE_PROFILES[row.id];
@@ -852,31 +863,37 @@ export const handlers = [
   }),
 
   http.get('/api/employees', async ({ request }) => {
-    await delay(400);
     const url = new URL(request.url);
     const search = (url.searchParams.get('search') ?? '').trim().toLowerCase();
-    const page = Number(url.searchParams.get('page') ?? '1');
-    const pageSize = Number(url.searchParams.get('pageSize') ?? '100');
+    const jobType = url.searchParams.get('jobType') ?? '';
+    const page = Number(url.searchParams.get('page') ?? 1);
+    const pageSize = Number(url.searchParams.get('pageSize') ?? 10);
+
+    const jobTypeCounts = EMPLOYEE_JOB_TYPES.reduce(
+      (counts, type) => ({ ...counts, [type]: EMPLOYEE_ROWS.filter((row) => row.jobType === type).length }),
+      {} as Record<string, number>
+    );
 
     let rows = EMPLOYEE_ROWS;
+    if (jobType) rows = rows.filter((row) => row.jobType === jobType);
     if (search) {
-      rows = rows.filter(
-        (row) =>
-          row.name.toLowerCase().includes(search) ||
-          row.employeeCode.includes(search) ||
-          row.email.toLowerCase().includes(search)
+      rows = rows.filter((row) =>
+        [row.name, row.employeeCode, row.department, row.specialization, row.email].some((value) =>
+          value.toLowerCase().includes(search)
+        )
       );
     }
 
     const total = rows.length;
     const totalPages = Math.max(1, Math.ceil(total / pageSize));
-    const start = (page - 1) * pageSize;
+    const start = (Math.min(page, totalPages) - 1) * pageSize;
 
-    return HttpResponse.json({
+    return HttpResponse.json<ApiEnvelope<PaginatedEmployees>>({
       data: {
         items: rows.slice(start, start + pageSize),
+        jobTypeCounts,
         total,
-        page,
+        page: Math.min(page, totalPages),
         pageSize,
         totalPages,
       },
@@ -899,13 +916,15 @@ export const handlers = [
     }
 
     const row: EmployeeListItem = {
-      id: `st-${EMPLOYEE_ROWS.length + 1}`,
+      id: `emp-${EMPLOYEE_ROWS.length + 1}`,
       name: payload.personal.fullName.trim(),
       employeeCode: payload.personal.employeeCode,
       department: payload.personal.department,
       specialization: payload.academic.qualification,
       email: payload.personal.email,
       gender: payload.personal.gender,
+      // The add form carries the department, not the job type; derive it here.
+      jobType: jobTypeForDepartment(payload.personal.department),
     };
 
     EMPLOYEE_ROWS.unshift(row);

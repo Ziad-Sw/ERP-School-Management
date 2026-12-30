@@ -755,15 +755,16 @@
       "columns": {
         "name": "Name",
         "employeeCode": "Employee ID",
-        "department": "Department",
-        "specialization": "Specialization",
+        "jobType": "Job type",
         "email": "Email",
         "gender": "Gender",
+        "permissions": "Employee permissions",
         "actions": "Actions"
       },
       "actions": {
         "edit": "Edit",
-        "view": "View"
+        "view": "View",
+        "permissions": "Permissions"
       },
       "empty": "No employee",
       "loading": "Loading...",
@@ -771,7 +772,13 @@
       "page": "Page",
       "previous": "Previous",
       "next": "Next",
-      "noticeAll": "Send a notice to all employees"
+      "noticeAll": "Send a notice to all employees",
+      "jobTypes": {
+        "manager": "Managers",
+        "hr": "Human resources",
+        "affairs": "Affairs",
+        "accountant": "Accountants"
+      }
     },
     "profile": {
       "title": "Employee data",

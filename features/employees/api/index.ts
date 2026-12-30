@@ -90,6 +90,7 @@ export function toUpdateEmployeeInput(
 export async function getEmployeeList(query: EmployeesQuery = {}): Promise<PaginatedEmployees> {
   const params = new URLSearchParams();
   if (query.search) params.set('search', query.search);
+  if (query.jobType) params.set('jobType', query.jobType);
   params.set('page', String(query.page ?? 1));
   params.set('pageSize', String(query.pageSize ?? 100));
 

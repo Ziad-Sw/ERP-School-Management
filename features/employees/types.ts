@@ -1,5 +1,11 @@
 export type EmployeeGender = 'male' | 'female';
 
+/** نوع الوظيفة, the job-type column of the list and the four filter cards. */
+export type EmployeeJobType = 'manager' | 'hr' | 'affairs' | 'accountant';
+
+/** Card order follows the artboard, inline start to inline end. */
+export const EMPLOYEE_JOB_TYPES: EmployeeJobType[] = ['manager', 'hr', 'affairs', 'accountant'];
+
 /** One row of the employee list (frame قائمة الموظفين). */
 export interface EmployeeListItem {
   id: string;
@@ -12,16 +18,21 @@ export interface EmployeeListItem {
   specialization: string;
   email: string;
   gender: EmployeeGender;
+  /** نوع الوظيفة. */
+  jobType: EmployeeJobType;
 }
 
 export interface EmployeesQuery {
   search?: string;
+  jobType?: EmployeeJobType;
   page?: number;
   pageSize?: number;
 }
 
 export interface PaginatedEmployees {
   items: EmployeeListItem[];
+  /** Counts per job type for the four filter cards, over the whole roster. */
+  jobTypeCounts: Record<EmployeeJobType, number>;
   total: number;
   page: number;
   pageSize: number;
