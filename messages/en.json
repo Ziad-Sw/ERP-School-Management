@@ -959,5 +959,36 @@
       "thursday": "Thursday"
     },
     "loading": "Loading the exams schedule..."
+  },
+  "Settings": {
+    "tabs": {
+      "profile": "Profile",
+      "performance": "Performance",
+      "security": "Security"
+    },
+    "card": {
+      "languages": "Languages"
+    },
+    "fields": {
+      "fullName": "Your name",
+      "username": "Username",
+      "nationalId": "(ID)",
+      "email": "Email",
+      "password": "Password",
+      "passwordHint": "A saved password cannot be shown here",
+      "birthDate": "Date of birth",
+      "phone": "Phone number",
+      "address": "Address",
+      "country": "Country",
+      "save": "Save changes",
+      "cancel": "Cancel"
+    },
+    "errors": {
+      "required": "This field is required",
+      "email": "Enter a valid email",
+      "phone": "Enter a valid phone number",
+      "saveFailed": "Could not save the changes"
+    },
+    "loading": "Loading the profile..."
   }
 }

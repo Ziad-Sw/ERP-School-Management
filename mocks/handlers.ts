@@ -17,6 +17,7 @@ import type {
 } from '@/features/teachers/types';
 import { EMPLOYEE_JOB_TYPES, EMPLOYEE_PERMISSION_KEYS } from '@/features/employees/types';
 import type { CreateExamInput, DayExam, ExamEntry, ExamsBoard } from '@/features/exams/types';
+import type { AdminProfile, UpdateProfileInput } from '@/features/settings/types';
 import type {
   CreateLessonInput,
   DayLesson,
@@ -289,6 +290,23 @@ const DAY_LESSONS: DayLesson[] = [
   { id: 'dl-6', subject: 'مهارات مهنية', period: 'الحصة السادسة', time: periodClock(6) },
   { id: 'dl-7', subject: 'لغة فرنسية', period: 'الحصة السابعة', time: periodClock(7) },
 ];
+
+const ADMIN_PROFILE: AdminProfile = {
+  fullName: 'Ahmed Ali',
+  username: 'Ahmed Ali',
+  nationalId: 'zzd33#44',
+  email: 'Ahmed.Ali@gmail.com',
+  birthDate: '1987-08-20',
+  phone: '01527498657',
+  address: 'القاهرة ، مصر',
+  country: 'مصر',
+  role: 'المدير',
+  avatarUrl: '/images/avatar-admin.jpg',
+  languages: [
+    { code: 'ar', label: 'عرب', active: true },
+    { code: 'en', label: 'English', active: false },
+  ],
+};
 
 const EXAM_ENTRIES: ExamEntry[] = [
   { id: 'ex-1', kind: 'exam', day: 'saturday', periodId: 'p1', subject: 'الرياضيات', className: 'فصل 51', invigilator: 'محمد علي', startsAt: '08:00', endsAt: '09:30' },
@@ -1214,6 +1232,46 @@ export const handlers = [
     }
 
     return HttpResponse.json({ data: DAY_EXAMS }, { status: 201 });
+  }),
+
+  http.get('/api/profile', async () => {
+    await delay(400);
+    return HttpResponse.json({ data: ADMIN_PROFILE });
+  }),
+
+  http.put('/api/profile', async ({ request }) => {
+    await delay(400);
+    const body = (await request.json()) as Partial<UpdateProfileInput>;
+    const fields: Record<string, string> = {};
+
+    if (!body.fullName?.trim()) fields.fullName = 'Required';
+    if (!body.username?.trim()) fields.username = 'Required';
+    if (!body.nationalId?.trim()) fields.nationalId = 'Required';
+    if (!body.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email)) fields.email = 'Invalid email';
+    if (!body.phone || !/^[0-9+\s-]{6,}$/.test(body.phone)) fields.phone = 'Invalid phone';
+    if (!body.birthDate?.trim()) fields.birthDate = 'Required';
+    if (!body.address?.trim()) fields.address = 'Required';
+    if (!body.country?.trim()) fields.country = 'Required';
+
+    if (Object.keys(fields).length > 0) {
+      return HttpResponse.json(
+        { message: 'Validation failed', code: 'VALIDATION_ERROR', fields },
+        { status: 422 }
+      );
+    }
+
+    Object.assign(ADMIN_PROFILE, {
+      fullName: body.fullName,
+      username: body.username,
+      nationalId: body.nationalId,
+      email: body.email,
+      birthDate: body.birthDate,
+      phone: body.phone,
+      address: body.address,
+      country: body.country,
+    });
+
+    return HttpResponse.json({ data: ADMIN_PROFILE });
   }),
 
 ];
