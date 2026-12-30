@@ -9,6 +9,19 @@ html {
   font-size: 70%;
 }
 
+/*
+ * The auth screens carry their own scale: the root cut that suits the dense
+ * dashboard makes the login card read too small, so the four auth cards are
+ * lifted back up here without touching the root.
+ */
+:root {
+  --auth-scale: 1.25;
+}
+
+.auth-scale {
+  zoom: var(--auth-scale);
+}
+
 :root {
   /* ألوان Brand (تيل) */
   --color-brand-100: #E6F7F5;

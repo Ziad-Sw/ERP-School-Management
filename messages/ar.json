@@ -151,7 +151,11 @@
       "exams": "الامتحانات والمراجعات",
       "settings": "الإعدادات",
       "logout": "تسجيل الخروج",
-      "closeMenu": "إغلاق القائمة"
+      "closeMenu": "إغلاق القائمة",
+      "logoutTitle": "تسجيل الخروج",
+      "logoutBody": "سيتم تسجيل خروجك والعودة إلى صفحة تسجيل الدخول.",
+      "logoutConfirm": "تسجيل الخروج",
+      "logoutCancel": "إلغاء"
     },
     "header": {
       "searchPlaceholder": "ابحث عن طالب أو مدرس أو موظف",

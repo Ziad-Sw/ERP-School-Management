@@ -11,7 +11,9 @@ import {
   Users,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { useState } from 'react';
 
+import { ConfirmDialog } from '@/components/shared/ConfirmDialog';
 import { Link, usePathname, useRouter } from '@/lib/i18n/navigation';
 import { cn } from '@/lib/utils';
 import { useAuthStore } from '@/store/authStore';
@@ -38,6 +40,7 @@ export function Sidebar({
   const pathname = usePathname();
   const router = useRouter();
   const clearAuth = useAuthStore((state) => state.clearAuth);
+  const [signOutOpen, setSignOutOpen] = useState(false);
 
   function renderItem(item: (typeof MAIN_ITEMS)[number] | (typeof OTHER_ITEMS)[number]) {
     const isActive = pathname === item.href;
@@ -80,10 +83,7 @@ export function Sidebar({
 
       <button
         type="button"
-        onClick={() => {
-          clearAuth();
-          router.push('/login');
-        }}
+        onClick={() => setSignOutOpen(true)}
         title={t('logout')}
         className="flex items-center gap-3 rounded-sm px-4 py-3 text-base text-error-500 transition-colors hover:bg-alpha-brand-16"
       >
@@ -113,6 +113,23 @@ export function Sidebar({
             {rail}
           </aside>
         </div>
+      ) : null}
+
+      {signOutOpen ? (
+        <ConfirmDialog
+          title={t('logoutTitle')}
+          description={t('logoutBody')}
+          confirmLabel={t('logoutConfirm')}
+          cancelLabel={t('logoutCancel')}
+          tone="danger"
+          onConfirm={() => {
+            setSignOutOpen(false);
+            onClose?.();
+            clearAuth();
+            router.push('/login');
+          }}
+          onCancel={() => setSignOutOpen(false)}
+        />
       ) : null}
     </>
   );

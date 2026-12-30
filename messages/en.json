@@ -151,7 +151,11 @@
       "exams": "Exams and reviews",
       "settings": "Settings",
       "logout": "Sign out",
-      "closeMenu": "Close the menu"
+      "closeMenu": "Close the menu",
+      "logoutTitle": "Sign out",
+      "logoutBody": "You will be signed out and taken back to the login page.",
+      "logoutConfirm": "Sign out",
+      "logoutCancel": "Cancel"
     },
     "header": {
       "searchPlaceholder": "Search a student, teacher or employee",
