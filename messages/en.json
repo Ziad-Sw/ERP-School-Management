@@ -936,7 +936,9 @@
       "deleteTitle": "Delete the lesson",
       "deleteBody": "The lesson will be removed from the timetable.",
       "deleteConfirm": "Delete",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "selectSlot": "Pick a slot in the grid first",
+      "cancelEdit": "Cancel editing"
     },
     "dayPeriods": {
       "title": "Today's lessons :",
@@ -979,7 +981,8 @@
     "calendar": {
       "addExam": "Add an exam",
       "previousMonth": "Previous month",
-      "nextMonth": "Next month"
+      "nextMonth": "Next month",
+      "addRevision": "Add a review"
     },
     "filters": {
       "stage": "Stage",
@@ -997,7 +1000,13 @@
       "deleteTitle": "Delete the exam",
       "deleteBody": "The exam will be removed from the timetable.",
       "deleteConfirm": "Delete",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "modeExam": "Add an exam",
+      "modeRevision": "Add a review",
+      "teacherLabel": "Choose the teacher",
+      "selectSlot": "Pick a slot in the grid first",
+      "cancelEdit": "Cancel editing",
+      "editRevision": "Edit the review"
     },
     "dayExams": {
       "title": "Today's exams :",

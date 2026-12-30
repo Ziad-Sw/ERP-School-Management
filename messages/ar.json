@@ -936,7 +936,9 @@
       "deleteTitle": "حذف الحصة",
       "deleteBody": "سيتم حذف الحصة من الجدول.",
       "deleteConfirm": "حذف",
-      "cancel": "إلغاء"
+      "cancel": "إلغاء",
+      "selectSlot": "اختر خانة من الجدول أولًا",
+      "cancelEdit": "إلغاء التعديل"
     },
     "dayPeriods": {
       "title": "حصص اليوم :",
@@ -979,7 +981,8 @@
     "calendar": {
       "addExam": "اضف امتحان",
       "previousMonth": "الشهر السابق",
-      "nextMonth": "الشهر التالي"
+      "nextMonth": "الشهر التالي",
+      "addRevision": "أضف مراجعة"
     },
     "filters": {
       "stage": "المرحلة",
@@ -997,7 +1000,13 @@
       "deleteTitle": "حذف الامتحان",
       "deleteBody": "سيتم حذف الامتحان من الجدول.",
       "deleteConfirm": "حذف",
-      "cancel": "إلغاء"
+      "cancel": "إلغاء",
+      "modeExam": "اضف امتحان",
+      "modeRevision": "اضف مراجعة",
+      "teacherLabel": "اختر المدرس",
+      "selectSlot": "اختر خانة من الجدول أولًا",
+      "cancelEdit": "إلغاء التعديل",
+      "editRevision": "تعديل المراجعة"
     },
     "dayExams": {
       "title": "امتحانات اليوم :",

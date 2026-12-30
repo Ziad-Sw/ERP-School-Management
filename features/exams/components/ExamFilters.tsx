@@ -37,7 +37,9 @@ export function ExamFilters({
   onBlur,
   onConfirm,
   onDelete,
+  onCancelEdit,
   disabled,
+  needsSlot = false,
 }: {
   /** The block's heading, which the calendar used to carry at its foot. */
   title?: string;
@@ -52,12 +54,36 @@ export function ExamFilters({
   onConfirm: () => void;
   /** Present while an existing exam is open for editing. */
   onDelete?: () => void;
+  /** Leaves edit mode without saving. */
+  onCancelEdit?: () => void;
   disabled?: boolean;
+  /** True when nothing is picked in the grid yet. */
+  needsSlot?: boolean;
 }) {
   const t = useTranslations('Exams.filters');
+  const isRevision = value.kind === 'revision';
 
   return (
     <section className="rounded-lg-2 border border-form-box-border bg-white p-4">
+      {/* One switch for the two kinds: the form below is the form of the kind picked. */}
+      <div className="mb-3 flex gap-1 rounded-full bg-otp-error-fill p-1">
+        {(['exam', 'revision'] as const).map((kind) => (
+          <button
+            key={kind}
+            type="button"
+            aria-pressed={value.kind === kind}
+            onClick={() => onChange('kind', kind)}
+            className={`flex-1 cursor-pointer rounded-full px-3 py-1.5 text-xs font-bold transition-colors ${
+              value.kind === kind
+                ? 'bg-secondary-500 text-text-color-a-button'
+                : 'bg-transparent text-text-color'
+            }`}
+          >
+            {kind === 'exam' ? t('modeExam') : t('modeRevision')}
+          </button>
+        ))}
+      </div>
+
       {title ? <h2 className="mb-2 text-start text-sm font-bold text-text-color">{title}</h2> : null}
       <div className="mb-3 flex flex-col gap-2">
         <label className="block">
@@ -164,7 +190,9 @@ export function ExamFilters({
       </div>
 
       <label className="mb-4 block">
-        <span className="mb-1 block text-xs text-text-color">{t('invigilatorLabel')}</span>
+        <span className="mb-1 block text-xs text-text-color">
+          {isRevision ? t('teacherLabel') : t('invigilatorLabel')}
+        </span>
         <select
           value={value.invigilator}
           onChange={(event) => onChange('invigilator', event.target.value)}
@@ -172,7 +200,7 @@ export function ExamFilters({
           aria-invalid={errors.invigilator ? true : undefined}
           className="w-full cursor-pointer rounded-md border border-form-box-border bg-white px-2 py-1.5 text-xs text-text-color"
         >
-          <option value="">{t('invigilatorLabel')}</option>
+          <option value="">{isRevision ? t('teacherLabel') : t('invigilatorLabel')}</option>
           {filters.teachers.map((option) => (
             <option key={option} value={option}>
               {option}
@@ -191,15 +219,29 @@ export function ExamFilters({
         </p>
       ) : null}
 
+      {needsSlot ? (
+        <p className="mb-2 text-start text-xs text-gray">{t('selectSlot')}</p>
+      ) : null}
+
       <button
         type="button"
         onClick={onConfirm}
-        disabled={disabled}
+        disabled={disabled || needsSlot}
         className="mt-4 h-10 w-full cursor-pointer rounded-md bg-secondary-500 text-sm font-bold text-text-color-a-button transition-colors hover:bg-secondary-600 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {disabled ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : null}
         {disabled ? t('saving') : isEditing ? t('saveEdit') : t('confirm')}
       </button>
+
+      {onCancelEdit ? (
+        <button
+          type="button"
+          onClick={onCancelEdit}
+          className="mt-2 flex h-10 w-full cursor-pointer items-center justify-center rounded-md border border-form-box-border text-sm font-bold text-text-color transition-colors hover:bg-alpha-brand-16"
+        >
+          {t('cancelEdit')}
+        </button>
+      ) : null}
 
       {onDelete ? (
         <button

@@ -195,7 +195,6 @@ export function SchedulePage() {
             caption={t('grid.caption')}
             className="min-h-0"
             dayColumnLabel={t('grid.day')}
-            selectedRowId={selectedDay}
             selectedCell={slot ? { rowId: slot.day, columnId: slot.periodId } : null}
             onSelectEntry={(cell) => {
               const lesson = data.lessons.find((candidate) => candidate.id === cell.id);
@@ -204,6 +203,12 @@ export function SchedulePage() {
             onSelectCell={(rowId, columnId) => {
               const day = rowId as ScheduleDayKey;
               const period = data.periods.find((candidate) => candidate.id === columnId);
+
+              // Clicking the slot that is already picked clears the pick.
+              if (slot?.day === day && slot?.periodId === columnId && !editingId) {
+                setSlot(null);
+                return;
+              }
 
               // A slot holds one lesson: picking a taken slot opens that lesson
               // instead of starting a second one on top of it.
@@ -254,7 +259,17 @@ export function SchedulePage() {
           <ScheduleFilters
             title={editingId ? t('filters.editTitle') : t('calendar.addLesson')}
             isEditing={Boolean(editingId)}
+            needsSlot={!slot}
             onDelete={editingId ? () => setDeleteOpen(true) : undefined}
+            onCancelEdit={
+              editingId
+                ? () => {
+                    setEditingId(null);
+                    setSlot(null);
+                    setStatus(null);
+                  }
+                : undefined
+            }
             filters={data.filters}
             value={draft}
             errors={errors}

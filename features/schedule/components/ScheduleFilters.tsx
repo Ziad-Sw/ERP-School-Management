@@ -37,7 +37,9 @@ export function ScheduleFilters({
   onBlur,
   onConfirm,
   onDelete,
+  onCancelEdit,
   disabled,
+  needsSlot = false,
 }: {
   /** The block's heading, which the calendar used to carry at its foot. */
   title?: string;
@@ -52,7 +54,11 @@ export function ScheduleFilters({
   onConfirm: () => void;
   /** Present while an existing lesson is open for editing. */
   onDelete?: () => void;
+  /** Leaves edit mode without saving. */
+  onCancelEdit?: () => void;
   disabled?: boolean;
+  /** True when nothing is picked in the grid yet. */
+  needsSlot?: boolean;
 }) {
   const t = useTranslations('Schedule.filters');
 
@@ -160,15 +166,29 @@ export function ScheduleFilters({
         </p>
       ) : null}
 
+      {needsSlot ? (
+        <p className="mb-2 text-start text-xs text-gray">{t('selectSlot')}</p>
+      ) : null}
+
       <button
         type="button"
         onClick={onConfirm}
-        disabled={disabled}
+        disabled={disabled || needsSlot}
         className="mt-4 flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-secondary-500 text-sm font-bold text-text-color-a-button transition-colors hover:bg-secondary-600 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {disabled ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : null}
         {disabled ? t('saving') : isEditing ? t('saveEdit') : t('confirm')}
       </button>
+
+      {onCancelEdit ? (
+        <button
+          type="button"
+          onClick={onCancelEdit}
+          className="mt-2 flex h-10 w-full cursor-pointer items-center justify-center rounded-md border border-form-box-border text-sm font-bold text-text-color transition-colors hover:bg-alpha-brand-16"
+        >
+          {t('cancelEdit')}
+        </button>
+      ) : null}
 
       {onDelete ? (
         <button

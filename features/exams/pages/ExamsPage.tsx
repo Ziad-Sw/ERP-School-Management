@@ -210,7 +210,6 @@ export function ExamsPage() {
             caption={t('grid.caption')}
             className="min-h-0"
             dayColumnLabel={t('grid.day')}
-            selectedRowId={selectedDay}
             selectedCell={slot ? { rowId: slot.day, columnId: slot.periodId } : null}
             onSelectEntry={(cell) => {
               const exam = data.exams.find((candidate) => candidate.id === cell.id);
@@ -218,8 +217,25 @@ export function ExamsPage() {
             }}
             onSelectCell={(rowId, columnId) => {
               const day = rowId as ScheduleDayKey;
-              setEditingId(null);
               const period = data.periods.find((candidate) => candidate.id === columnId);
+
+              // Clicking the slot that is already picked clears the pick.
+              if (slot?.day === day && slot?.periodId === columnId && !editingId) {
+                setSlot(null);
+                return;
+              }
+
+              // A slot holds one exam: picking a taken slot opens that exam instead
+              // of starting a second one on top of it.
+              const taken = data.exams.find(
+                (exam) => exam.day === day && exam.periodId === columnId
+              );
+              if (taken) {
+                openExam(taken);
+                return;
+              }
+
+              setEditingId(null);
               setSelectedDate(dateForDayKey(day));
               setSlot(period ? { day, periodId: period.id } : null);
               setStatus(null);
@@ -249,41 +265,26 @@ export function ExamsPage() {
             }}
           />
 
-          <div className="flex items-center justify-center gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                setDraft((current) => ({ ...current, kind: 'exam' }));
-                setStatus(null);
-              }}
-              className={`cursor-pointer rounded-full px-4 py-1.5 text-xs ${
-                draft.kind === 'exam'
-                  ? 'bg-secondary-500 text-text-color-a-button'
-                  : 'bg-otp-error-fill text-text-color'
-              }`}
-            >
-              {t('actions.addExam')}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setDraft((current) => ({ ...current, kind: 'revision' }));
-                setStatus(null);
-              }}
-              className={`cursor-pointer rounded-full px-4 py-1.5 text-xs ${
-                draft.kind === 'revision'
-                  ? 'bg-secondary-500 text-text-color-a-button'
-                  : 'bg-otp-error-fill text-text-color'
-              }`}
-            >
-              {t('actions.addRevision')}
-            </button>
-          </div>
-
           <ExamFilters
-            title={editingId ? t('filters.editTitle') : t('calendar.addExam')}
+            title={
+              editingId
+                ? draft.kind === 'revision'
+                  ? t('filters.editRevision')
+                  : t('filters.editTitle')
+                : undefined
+            }
             isEditing={Boolean(editingId)}
+            needsSlot={!slot}
             onDelete={editingId ? () => setDeleteOpen(true) : undefined}
+            onCancelEdit={
+              editingId
+                ? () => {
+                    setEditingId(null);
+                    setSlot(null);
+                    setStatus(null);
+                  }
+                : undefined
+            }
             filters={data.filters}
             value={draft}
             errors={errors}
