@@ -129,11 +129,12 @@ export function SchoolSetupForm() {
   const [gates, setGates] = useState<GateInput[]>([]);
   const [assemblyPoints, setAssemblyPoints] = useState<AssemblyPointInput[]>([]);
 
-  // The forms opened by the add controls, one card per entry, inline in the page.
-  const [buildingDrafts, setBuildingDrafts] = useState<BuildingInput[]>([]);
-  const [roomDrafts, setRoomDrafts] = useState<RoomInput[]>([]);
-  const [gateDrafts, setGateDrafts] = useState<GateInput[]>([]);
-  const [pointDrafts, setPointDrafts] = useState<AssemblyPointInput[]>([]);
+  // One open card per block, exactly as the step always showed it; the add controls
+  // open another card of the same kind under the same block.
+  const [buildingDrafts, setBuildingDrafts] = useState<BuildingInput[]>([{ ...EMPTY_BUILDING }]);
+  const [roomDrafts, setRoomDrafts] = useState<RoomInput[]>([{ ...EMPTY_ROOM }]);
+  const [gateDrafts, setGateDrafts] = useState<GateInput[]>([{ ...EMPTY_GATE }]);
+  const [pointDrafts, setPointDrafts] = useState<AssemblyPointInput[]>([{ ...EMPTY_POINT }]);
 
   const [buildingErrors, setBuildingErrors] = useState<Record<number, { name?: string; code?: string }>>({});
   const [roomErrors, setRoomErrors] = useState<Record<number, { name?: string; buildingId?: string }>>({});
