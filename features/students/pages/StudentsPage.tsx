@@ -9,6 +9,7 @@ import { useAuthHydrated } from '@/hooks/useAuthHydrated';
 import { useRouter } from '@/lib/i18n/navigation';
 import { useAuthStore } from '@/store/authStore';
 
+import { AddStudentDialog } from '../components/AddStudentDialog';
 import { StudentsTable } from '../components/StudentsTable';
 import { useStudents } from '../hooks/useStudents';
 import type { StudentListItem, StudentStage } from '../types';
@@ -27,6 +28,7 @@ export function StudentsPage() {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(100);
   const [importError, setImportError] = useState<string | null>(null);
+  const [addOpen, setAddOpen] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
 
   const students = useStudents({
@@ -79,7 +81,7 @@ export function StudentsPage() {
           variant="primary"
           size="small"
           iconLeft={<CirclePlus size={18} />}
-          onClick={() => router.push('/students/new')}
+          onClick={() => setAddOpen(true)}
         >
           {t('addStudent')}
         </Button>
@@ -97,7 +99,7 @@ export function StudentsPage() {
             variant="outline"
             size="small"
             iconLeft={<Plus size={18} />}
-            onClick={() => router.push('/students/new')}
+            onClick={() => setAddOpen(true)}
           >
             {t('add')}
           </Button>
@@ -225,6 +227,8 @@ export function StudentsPage() {
         </button>
         </nav>
       </section>
+
+      {addOpen ? <AddStudentDialog onClose={() => setAddOpen(false)} /> : null}
     </div>
   );
 }

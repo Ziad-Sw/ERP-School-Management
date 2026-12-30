@@ -25,13 +25,14 @@ import {
   User,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 import { Button } from '@/components/ui/Button';
 import { useAuthHydrated } from '@/hooks/useAuthHydrated';
 import { useRouter } from '@/lib/i18n/navigation';
 import { useAuthStore } from '@/store/authStore';
 
+import { AddStudentDialog } from '../components/AddStudentDialog';
 import { ProfileCard, ProfileField } from '../components/ProfileCard';
 import { useStudent } from '../hooks/useStudent';
 
@@ -48,6 +49,7 @@ export function StudentProfilePage({ studentId }: { studentId: string }) {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const hydrated = useAuthHydrated();
   const student = useStudent(studentId);
+  const [addOpen, setAddOpen] = useState(false);
 
   useEffect(() => {
     if (hydrated && !isAuthenticated) router.replace('/login');
@@ -93,7 +95,7 @@ export function StudentProfilePage({ studentId }: { studentId: string }) {
           <Button variant="outline" size="small" iconLeft={<FileUp size={18} />} onClick={() => router.push('/students')}>
             {t('actions.import')}
           </Button>
-          <Button variant="outline" size="small" iconLeft={<Plus size={18} />} onClick={() => router.push('/students/new')}>
+          <Button variant="outline" size="small" iconLeft={<Plus size={18} />} onClick={() => setAddOpen(true)}>
             {t('actions.add')}
           </Button>
         </span>
@@ -161,6 +163,8 @@ export function StudentProfilePage({ studentId }: { studentId: string }) {
         <ProfileField icon={<GraduationCap size={18} />} label={t('fields.level')} onOpen={enrollmentHref} />
         <ProfileField icon={<CalendarDays size={18} />} label={t('fields.studyYears')} onOpen={enrollmentHref} />
       </ProfileCard>
+
+      {addOpen ? <AddStudentDialog onClose={() => setAddOpen(false)} /> : null}
     </div>
   );
 }

@@ -204,14 +204,55 @@ function Section({
   );
 }
 
+const STUDENT_FIELDS: (keyof StudentFormValues)[] = [
+  'fullName',
+  'schoolCode',
+  'birthDate',
+  'gender',
+  'email',
+  'nationalId',
+  'studentCode',
+  'religion',
+  'address',
+  'educationLevel',
+  'nationality',
+];
+
+const GUARDIAN_FIELDS: (keyof StudentFormValues)[] = [
+  'fatherName',
+  'fatherEmail',
+  'motherNationalId',
+  'fatherPhone',
+  'motherAddress',
+  'motherNationality',
+  'fatherNationalId',
+  'motherName',
+  'motherEmail',
+  'fatherNationality',
+];
+
+const HEALTH_FIELDS: (keyof StudentFormValues)[] = [
+  'chronicIllness',
+  'height',
+  'weight',
+  'bloodType',
+  'allergy',
+  'dailyMedication',
+  'doctorName',
+  'doctorPhone',
+  'hospital',
+];
+
 function scrollToId(id: string) {
   if (typeof document === 'undefined') return;
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-export function AddStudentForm() {
+export function AddStudentForm({ onClose }: { onClose?: () => void } = {}) {
   const t = useTranslations('Students');
   const router = useRouter();
+  // Opened as a dialog the caller closes it; as the /students/new route it goes home.
+  const close = onClose ?? (() => router.push('/dashboard'));
   const createStudent = useCreateStudent();
   const [formError, setFormError] = useState<string | null>(null);
 
@@ -226,7 +267,7 @@ export function AddStudentForm() {
     [t]
   );
 
-  const { control, handleSubmit } = useForm<StudentFormValues>({
+  const { control, handleSubmit, trigger } = useForm<StudentFormValues>({
     resolver: zodResolver(schema),
     defaultValues: DEFAULT_VALUES,
     mode: 'onTouched',
@@ -246,7 +287,7 @@ export function AddStudentForm() {
   function onSubmit(values: StudentFormValues) {
     setFormError(null);
     createStudent.mutate(values, {
-      onSuccess: () => router.push('/dashboard'),
+      onSuccess: () => close(),
       onError: () => setFormError(t('errors.saveFailed')),
     });
   }
@@ -260,7 +301,7 @@ export function AddStudentForm() {
         <h1 className="text-start text-2xl font-bold text-text-color">{t('addTitle')}</h1>
         <button
           type="button"
-          onClick={() => router.push('/dashboard')}
+          onClick={close}
           aria-label={t('close')}
           className="text-gray transition-colors hover:text-text-color"
         >
@@ -270,8 +311,11 @@ export function AddStudentForm() {
 
       <Section
         title={t('sections.student')}
-        nextLabel={t('next')}
-        onNext={() => scrollToId('section-guardian')}
+        nextLabel={t('confirm')}
+        onNext={async () => {
+          await trigger(STUDENT_FIELDS);
+          scrollToId('section-guardian');
+        }}
       >
         <Field control={control} name="fullName" label={t('fields.fullName')} icon={<User size={18} />} />
         <Field control={control} name="schoolCode" label={t('fields.schoolCode')} icon={<Hash size={18} />} />
@@ -314,8 +358,11 @@ export function AddStudentForm() {
       <div id="section-guardian">
         <Section
           title={t('sections.guardian')}
-          nextLabel={t('next')}
-          onNext={() => scrollToId('section-health')}
+          nextLabel={t('confirm')}
+          onNext={async () => {
+            await trigger(GUARDIAN_FIELDS);
+            scrollToId('section-health');
+          }}
         >
           <Field
             control={control}
@@ -383,8 +430,11 @@ export function AddStudentForm() {
       <div id="section-health">
         <Section
           title={t('sections.health')}
-          nextLabel={t('next')}
-          onNext={() => scrollToId('form-footer')}
+          nextLabel={t('confirm')}
+          onNext={async () => {
+            await trigger(HEALTH_FIELDS);
+            scrollToId('form-footer');
+          }}
         >
           <Field
             control={control}
@@ -444,7 +494,7 @@ export function AddStudentForm() {
           variant="outline"
           size="medium"
           className="px-8"
-          onClick={() => router.push('/dashboard')}
+          onClick={close}
         >
           {t('cancel')}
         </Button>

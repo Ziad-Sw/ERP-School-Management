@@ -8,6 +8,8 @@ import { useAuthHydrated } from '@/hooks/useAuthHydrated';
 import { useRouter } from '@/lib/i18n/navigation';
 import { useAuthStore } from '@/store/authStore';
 
+import { AddStudentDialog } from '@/features/students/components/AddStudentDialog';
+
 import { AppPasswordModal } from '../components/AppPasswordModal';
 import { KpiCard } from '../components/KpiCard';
 import { PerformanceCard } from '../components/PerformanceCard';
@@ -23,7 +25,7 @@ export function DashboardPage() {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const hydrated = useAuthHydrated();
   const stats = useDashboardStats();
-  const [modal, setModal] = useState<'appPassword' | 'sendNotification' | null>(null);
+  const [modal, setModal] = useState<'appPassword' | 'sendNotification' | 'addStudent' | null>(null);
   const [importedStats, setImportedStats] = useState<DashboardStats | null>(null);
   const data = importedStats ?? stats.data;
 
@@ -46,7 +48,7 @@ export function DashboardPage() {
         onAction={(key) => {
           if (key === 'appPassword') setModal('appPassword');
           if (key === 'sendNotification') setModal('sendNotification');
-          if (key === 'addStudent') router.push('/students/new');
+          if (key === 'addStudent') setModal('addStudent');
         }}
       />
 
@@ -109,6 +111,7 @@ export function DashboardPage() {
 
       {modal === 'appPassword' && <AppPasswordModal onClose={() => setModal(null)} />}
       {modal === 'sendNotification' && <SendNotificationModal onClose={() => setModal(null)} />}
+      {modal === 'addStudent' && <AddStudentDialog onClose={() => setModal(null)} />}
     </div>
   );
 }
