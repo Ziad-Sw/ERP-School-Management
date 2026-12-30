@@ -1,6 +1,6 @@
 'use client';
 
-import { Bell, Search, SlidersHorizontal } from 'lucide-react';
+import { Bell, Menu, Search, SlidersHorizontal } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/lib/i18n/navigation';
 import { useAuthStore } from '@/store/authStore';
@@ -13,12 +13,21 @@ import { useAuthStore } from '@/store/authStore';
  * inline start and the filter icon at its inline end; inside the profile pill
  * the bell is at the inline start and the avatar at the inline end.
  */
-export function Header() {
+export function Header({ onOpenMenu }: { onOpenMenu?: () => void } = {}) {
   const t = useTranslations('Dashboard.header');
   const user = useAuthStore((state) => state.user);
 
   return (
-    <header className="flex items-center justify-between gap-6 px-8 py-5">
+    <header className="flex items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8 lg:py-5">
+      <button
+        type="button"
+        onClick={onOpenMenu}
+        aria-label={t('openMenu')}
+        className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg-2 bg-input-field-fill text-text-color md:hidden"
+      >
+        <Menu size={20} aria-hidden="true" />
+      </button>
+
       <div className="relative w-full max-w-[21rem]">
         <Search
           size={18}
@@ -38,7 +47,7 @@ export function Header() {
         />
       </div>
 
-      <div className="flex items-center gap-3 rounded-lg-2 bg-input-field-fill px-3 py-2">
+      <div className="flex shrink-0 items-center gap-3 rounded-lg-2 bg-input-field-fill px-2 py-2 sm:px-3">
         <Link
           href="/notifications"
           aria-label={t('notifications')}

@@ -41,7 +41,7 @@ export function SettingsPage() {
 
   if (profile.isLoading || !profile.data || !draft) {
     return (
-      <div className="flex-1 px-8 pb-12">
+      <div className="flex-1 px-4 pb-10 sm:px-6 lg:px-8 lg:pb-12">
         <p className="py-16 text-center text-sm text-gray">{t('loading')}</p>
       </div>
     );
@@ -85,11 +85,11 @@ export function SettingsPage() {
   }
 
   return (
-    <div className="flex-1 px-8 pb-12">
+    <div className="flex-1 px-4 pb-10 sm:px-6 lg:px-8 lg:pb-12">
       <section className="rounded-lg-2 border border-form-box-border bg-white pb-6">
         <ProfileTabs active="profile" />
 
-        <div className="flex flex-col gap-8 px-6 pt-6 lg:flex-row lg:items-start">
+        <div className="flex flex-col gap-6 px-4 pt-6 sm:px-6 lg:flex-row lg:items-start lg:gap-8">
           <ProfileCard profile={saved} />
 
           <div className="min-w-0 flex-1">

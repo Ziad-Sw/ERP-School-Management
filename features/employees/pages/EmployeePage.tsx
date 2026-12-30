@@ -77,7 +77,7 @@ export function EmployeePage() {
   }
 
   return (
-    <div className="flex-1 px-8 pb-12">
+    <div className="flex-1 px-4 pb-10 sm:px-6 lg:px-8 lg:pb-12">
       {/* The frame carries no visible page title; keep the heading for a11y only. */}
       <h1 className="sr-only">{t('title')}</h1>
 
@@ -172,12 +172,14 @@ export function EmployeePage() {
           ) : rows.length === 0 ? (
             <p className="py-10 text-center text-sm text-gray">{t('empty')}</p>
           ) : (
-            <EmployeeTable
-              rows={rows}
-              onEdit={handleEdit}
-              onView={handleView}
-              onPermissions={handlePermissions}
-            />
+            <div className="w-full overflow-x-auto">
+              <EmployeeTable
+                rows={rows}
+                onEdit={handleEdit}
+                onView={handleView}
+                onPermissions={handlePermissions}
+              />
+            </div>
           )}
         </div>
 

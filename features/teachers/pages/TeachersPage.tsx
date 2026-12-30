@@ -50,7 +50,7 @@ export function TeachersPage() {
   }
 
   return (
-    <div className="flex-1 px-8 pb-12">
+    <div className="flex-1 px-4 pb-10 sm:px-6 lg:px-8 lg:pb-12">
       <header className="mb-6 text-start">
         <h1 className="text-[1.6rem] font-bold text-text-color">{t('title')}</h1>
       </header>
@@ -131,7 +131,9 @@ export function TeachersPage() {
           ) : rows.length === 0 ? (
             <p className="py-10 text-center text-sm text-gray">{t('empty')}</p>
           ) : (
-            <TeachersTable rows={rows} onEdit={handleEdit} onView={handleView} />
+            <div className="w-full overflow-x-auto">
+              <TeachersTable rows={rows} onEdit={handleEdit} onView={handleView} />
+            </div>
           )}
         </div>
 

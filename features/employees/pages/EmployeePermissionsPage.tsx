@@ -47,7 +47,7 @@ export function EmployeePermissionsPage({ employeeId }: { employeeId: string }) 
 
   if (permissions.isLoading || !permissions.data || !grants) {
     return (
-      <div className="flex-1 px-8 pb-12">
+      <div className="flex-1 px-4 pb-10 sm:px-6 lg:px-8 lg:pb-12">
         <p className="py-16 text-center text-sm text-gray">{t('loading')}</p>
       </div>
     );
@@ -56,12 +56,12 @@ export function EmployeePermissionsPage({ employeeId }: { employeeId: string }) 
   const employee = permissions.data;
 
   return (
-    <div className="flex-1 px-8 pb-12">
+    <div className="flex-1 px-4 pb-10 sm:px-6 lg:px-8 lg:pb-12">
       <h1 className="mb-6 text-start text-[1.6rem] font-bold text-text-color">{t('title')}</h1>
 
       <div className="rounded-lg-2 border border-stroke bg-white p-8 shadow-card">
-        <div className="flex flex-wrap items-start justify-between gap-8">
-          <div className="flex w-[16rem] flex-col items-center gap-3 rounded-lg-2 border border-stroke bg-card-background/40 p-6">
+        <div className="flex flex-col items-start gap-6 lg:flex-row lg:justify-between lg:gap-8">
+          <div className="flex w-full max-w-[16rem] flex-col items-center gap-3 rounded-lg-2 border border-stroke bg-card-background/40 p-6">
             <span className="relative flex h-28 w-28 items-center justify-center rounded-full bg-brand-100 text-3xl font-bold text-brand-600">
               {employee.employeeName.slice(0, 1)}
               <button
@@ -77,7 +77,7 @@ export function EmployeePermissionsPage({ employeeId }: { employeeId: string }) 
             <p className="text-sm text-gray">{employee.jobTitle}</p>
           </div>
 
-          <div className="min-w-[21rem] flex-1">
+          <div className="w-full min-w-0 flex-1">
             <EmployeePermissionsTable grants={grants} onChange={handleChange} disabled={save.isPending} />
           </div>
         </div>

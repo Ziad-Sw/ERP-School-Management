@@ -47,7 +47,7 @@ export function SchedulePage() {
 
   if (schedule.isLoading || !schedule.data) {
     return (
-      <div className="flex-1 px-8 pb-12">
+      <div className="flex-1 px-4 pb-10 sm:px-6 lg:px-8 lg:pb-12">
         <p className="py-16 text-center text-sm text-gray">{t('loading')}</p>
       </div>
     );
@@ -121,7 +121,7 @@ export function SchedulePage() {
   }
 
   return (
-    <div className="flex-1 px-8 pb-12">
+    <div className="flex-1 px-4 pb-10 sm:px-6 lg:px-8 lg:pb-12">
       <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
         <ScheduleGrid columns={columns} rows={rows} cells={cells} caption={t('grid.caption')} />
 

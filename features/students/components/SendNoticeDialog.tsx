@@ -42,7 +42,7 @@ export function SendNoticeDialog({ studentId, onClose }: SendNoticeDialogProps) 
       role="dialog"
       aria-modal="true"
       aria-label={t('title')}
-      className="w-full max-w-[29.5rem] rounded-lg-2 border border-stroke bg-white p-6 shadow-card"
+      className="max-h-[90vh] w-full max-w-[29.5rem] overflow-y-auto rounded-lg-2 border border-stroke bg-white p-4 shadow-card sm:p-6"
     >
       <div className="relative flex items-center justify-center">
         <h2 className="text-lg font-bold text-text-color">{t('title')}</h2>

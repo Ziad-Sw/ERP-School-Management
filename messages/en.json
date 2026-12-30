@@ -150,14 +150,16 @@
       "schedule": "Timetable",
       "exams": "Exams and reviews",
       "settings": "Settings",
-      "logout": "Sign out"
+      "logout": "Sign out",
+      "closeMenu": "Close the menu"
     },
     "header": {
       "searchPlaceholder": "Search a student, teacher or employee",
       "notifications": "Notifications",
       "guest": "Guest",
       "admin": "Administrator",
-      "supervisor": "Approved supervisor"
+      "supervisor": "Approved supervisor",
+      "openMenu": "Open the menu"
     },
     "title": "Dashboard",
     "subtitle": "A quick look at the school today",

@@ -36,7 +36,7 @@ export function DashboardPage() {
   const number = new Intl.NumberFormat('en-US');
 
   return (
-    <div className="flex-1 px-8 pb-12">
+    <div className="flex-1 px-4 pb-10 sm:px-6 lg:px-8 lg:pb-12">
       <header className="mb-6 text-start">
         <h1 className="text-[1.6rem] font-bold text-text-color">{t('title')}</h1>
         <p className="mt-1 text-base text-gray">{t('subtitle')}</p>
@@ -53,7 +53,7 @@ export function DashboardPage() {
       />
 
       {!data && stats.isLoading && (
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {[0, 1, 2].map((index) => (
             <div key={index} className="h-[8.3rem] animate-pulse rounded-md bg-input-field-fill" />
           ))}
@@ -68,7 +68,7 @@ export function DashboardPage() {
 
       {data && (
         <>
-          <section className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
             <KpiCard
               label={t('kpi.earnings')}
               value={number.format(data.earnings.amount)}
@@ -92,7 +92,7 @@ export function DashboardPage() {
             <WeeklyActivityChart data={data.weeklyActivity} />
           </section>
 
-          <section className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
+          <section className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
             <PerformanceCard
               title={t('performance.staff.title')}
               description={t('performance.staff.description')}

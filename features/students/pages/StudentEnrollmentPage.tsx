@@ -81,7 +81,7 @@ export function StudentEnrollmentPage({ studentId }: { studentId: string }) {
 
   if (enrollment.isLoading) {
     return (
-      <div className="flex-1 px-8 pb-12">
+      <div className="flex-1 px-4 pb-10 sm:px-6 lg:px-8 lg:pb-12">
         <p className="py-16 text-center text-sm text-gray">{t('loading')}</p>
       </div>
     );
@@ -89,7 +89,7 @@ export function StudentEnrollmentPage({ studentId }: { studentId: string }) {
 
   if (!record) {
     return (
-      <div className="flex-1 px-8 pb-12">
+      <div className="flex-1 px-4 pb-10 sm:px-6 lg:px-8 lg:pb-12">
         <p className="py-16 text-center text-sm text-gray">{t('notFound')}</p>
       </div>
     );
@@ -104,7 +104,7 @@ export function StudentEnrollmentPage({ studentId }: { studentId: string }) {
   const amount = (value: number) => `${AMOUNT_FORMAT.format(value)} ${t('fees.currency')}`;
 
   return (
-    <div className="flex-1 space-y-6 px-8 pb-12">
+    <div className="flex-1 space-y-6 px-4 pb-10 sm:px-6 lg:px-8 lg:pb-12">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-start gap-3">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-alpha-brand-16 text-brand-500">

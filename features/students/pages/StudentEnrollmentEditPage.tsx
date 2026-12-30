@@ -47,7 +47,7 @@ export function StudentEnrollmentEditPage({ studentId }: { studentId: string }) 
 
   if (enrollment.isLoading || !values) {
     return (
-      <div className="flex-1 px-8 pb-12">
+      <div className="flex-1 px-4 pb-10 sm:px-6 lg:px-8 lg:pb-12">
         <p className="py-16 text-center text-sm text-gray">{t('loading')}</p>
       </div>
     );
@@ -56,7 +56,7 @@ export function StudentEnrollmentEditPage({ studentId }: { studentId: string }) 
   const record = enrollment.data;
   if (!record) {
     return (
-      <div className="flex-1 px-8 pb-12">
+      <div className="flex-1 px-4 pb-10 sm:px-6 lg:px-8 lg:pb-12">
         <p className="py-16 text-center text-sm text-gray">{t('notFound')}</p>
       </div>
     );
@@ -101,7 +101,7 @@ export function StudentEnrollmentEditPage({ studentId }: { studentId: string }) 
   });
 
   return (
-    <div className="flex-1 space-y-6 px-8 pb-12">
+    <div className="flex-1 space-y-6 px-4 pb-10 sm:px-6 lg:px-8 lg:pb-12">
       <header className="flex items-start gap-3">
         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-alpha-brand-16 text-brand-500">
           <ClipboardList size={22} aria-hidden="true" />

@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 /*
- * The frames are authored at 1512px and he reads the app at 80% browser zoom, so
- * the root is set to 80% and every spacing, type and radius value is expressed in
- * rem: the whole system scales from this one number.
+ * The frames are authored at 1512px. The root is set to 70% and every spacing,
+ * type and radius value is expressed in rem, so one number moves the whole system.
+ * Anything that must not shrink (the sidebar's own width) is written in px.
  */
 html {
-  font-size: 80%;
+  font-size: 70%;
 }
 
 :root {

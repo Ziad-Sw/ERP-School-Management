@@ -37,14 +37,14 @@ export function EmployeeTable({
   ];
 
   return (
-    <table className="w-full border-separate border-spacing-0 text-start">
+    <table className="w-full min-w-[52rem] border-separate border-spacing-0 text-start">
       <thead>
         <tr className="bg-card-background">
           {columns.map((column) => (
             <th
               key={column}
               scope="col"
-              className="whitespace-nowrap px-3 py-3 text-start text-sm font-bold text-brand-500 first:rounded-s-sm first:ps-4 last:rounded-e-sm"
+              className="whitespace-nowrap bg-card-background px-3 py-3 text-start text-sm font-bold text-brand-500 first:sticky first:start-0 first:z-10 first:rounded-s-sm first:ps-4 last:rounded-e-sm"
             >
               {column}
             </th>
@@ -54,7 +54,7 @@ export function EmployeeTable({
       <tbody>
         {rows.map((employee, index) => (
           <tr key={employee.id} className={cn(index % 2 === 1 && 'bg-card-background/60')}>
-            <td className="px-3 py-3 first:ps-4">
+            <td className="sticky start-0 z-10 bg-inherit px-3 py-3 first:ps-4">
               <span className="flex items-center gap-3">
                 <input
                   type="checkbox"

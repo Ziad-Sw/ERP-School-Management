@@ -134,7 +134,7 @@ export function StudentEditPage({ studentId }: { studentId: string }) {
 
   if (student.isLoading || !draft) {
     return (
-      <div className="flex-1 px-8 pb-12">
+      <div className="flex-1 px-4 pb-10 sm:px-6 lg:px-8 lg:pb-12">
         <p className="py-16 text-center text-sm text-gray">{t('loading')}</p>
       </div>
     );
@@ -142,7 +142,7 @@ export function StudentEditPage({ studentId }: { studentId: string }) {
 
   if (!profile) {
     return (
-      <div className="flex-1 px-8 pb-12">
+      <div className="flex-1 px-4 pb-10 sm:px-6 lg:px-8 lg:pb-12">
         <p className="py-16 text-center text-sm text-gray">{t('notFound')}</p>
       </div>
     );
@@ -202,7 +202,7 @@ export function StudentEditPage({ studentId }: { studentId: string }) {
     });
 
   return (
-    <div className="flex-1 space-y-6 px-8 pb-12">
+    <div className="flex-1 space-y-6 px-4 pb-10 sm:px-6 lg:px-8 lg:pb-12">
       <header className="text-start">
         <h1 className="text-[1.6rem] font-bold text-text-color">{t('title')}</h1>
       </header>
