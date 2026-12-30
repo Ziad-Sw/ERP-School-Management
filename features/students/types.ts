@@ -131,6 +131,8 @@ export interface StudentProfile {
   email: string;
   nationalId: string;
   studentCode: string;
+  /** كود الطالب, the school's own code; a different box from رقم التعريف (ID). */
+  schoolCode: string;
   /** The artboard labels this box الرقم المصري للسوريا; kept verbatim. */
   egyptianNumber: string;
   religion: string;

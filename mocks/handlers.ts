@@ -135,6 +135,7 @@ function buildStudentProfile(row: StudentListItem): StudentProfile {
     email: row.email,
     nationalId: '5583256342020',
     studentCode: row.studentCode,
+    schoolCode: '204578',
     egyptianNumber: '546578',
     religion: 'مسلمة',
     address: 'السعودية - الاسكندرية',
@@ -471,6 +472,7 @@ export const handlers = [
           ...(student.email !== undefined ? { email: student.email } : {}),
           ...(student.nationalId !== undefined ? { nationalId: student.nationalId } : {}),
           ...(student.studentCode !== undefined ? { studentCode: student.studentCode } : {}),
+          ...(student.schoolCode !== undefined ? { schoolCode: student.schoolCode } : {}),
           ...(student.egyptianNumber !== undefined
             ? { egyptianNumber: student.egyptianNumber }
             : {}),

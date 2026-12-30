@@ -95,6 +95,7 @@ export function toEditValues(profile: StudentProfile): StudentEditValues {
     email: profile.email,
     nationalId: profile.nationalId,
     studentCode: profile.studentCode,
+    schoolCode: profile.schoolCode,
     egyptianNumber: profile.egyptianNumber,
     religion: profile.religion,
     address: profile.address,
