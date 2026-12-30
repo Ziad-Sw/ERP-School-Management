@@ -1,0 +1,116 @@
+'use client';
+
+import { FileUp, Plus } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import { useEffect, useState } from 'react';
+
+import { Button } from '@/components/ui/Button';
+import { ScheduleGrid } from '@/components/shared/ScheduleGrid';
+import { useAuthHydrated } from '@/hooks/useAuthHydrated';
+import { useRouter } from '@/lib/i18n/navigation';
+import { useAuthStore } from '@/store/authStore';
+
+import { DayPeriods } from '../components/DayPeriods';
+import { ScheduleCalendar } from '../components/ScheduleCalendar';
+import { ScheduleFilters } from '../components/ScheduleFilters';
+import type { LessonDraft } from '../components/ScheduleFilters';
+import { useCreateLesson, useSchedule } from '../hooks/useSchedule';
+import { SCHEDULE_DAYS } from '../types';
+
+const EMPTY_DRAFT: LessonDraft = {
+  stage: '',
+  grade: '',
+  className: '',
+  subject: '',
+  period: '',
+  teacher: '',
+};
+
+/**
+ * Frame الجدول الدراسي (3-18165): the month calendar, the اضف حصة block and the
+ * day's lessons in the inline end column, the week grid beside them.
+ */
+export function SchedulePage() {
+  const t = useTranslations('Schedule');
+  const router = useRouter();
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const hydrated = useAuthHydrated();
+  const schedule = useSchedule();
+  const createLesson = useCreateLesson();
+  const [draft, setDraft] = useState<LessonDraft>(EMPTY_DRAFT);
+
+  useEffect(() => {
+    if (hydrated && !isAuthenticated) router.replace('/login');
+  }, [hydrated, isAuthenticated, router]);
+
+  if (schedule.isLoading || !schedule.data) {
+    return (
+      <div className="flex-1 px-8 pb-12">
+        <p className="py-16 text-center text-sm text-gray">{t('loading')}</p>
+      </div>
+    );
+  }
+
+  const data = schedule.data;
+
+  const columns = [
+    { id: 'break', label: t('grid.break') },
+    ...data.periods.map((period) => ({
+      id: period.id,
+      label: t('grid.period', { order: period.order, time: period.time }),
+    })),
+  ];
+
+  const rows = SCHEDULE_DAYS.map((day) => ({ id: day, label: t(`days.${day}`) }));
+
+  const cells = data.lessons.map((lesson) => ({
+    columnId: lesson.periodId,
+    rowId: lesson.day,
+    label: lesson.subject,
+    sublabel: lesson.teacher,
+  }));
+
+  function handleConfirm() {
+    const period = data.periods.find((candidate) => candidate.order === 1) ?? data.periods[0];
+    createLesson.mutate({
+      className: draft.className,
+      subject: draft.subject,
+      period: draft.period,
+      teacher: draft.teacher,
+      day: 'saturday',
+      periodId: period.id,
+    });
+  }
+
+  return (
+    <div className="flex-1 px-8 pb-12">
+      <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
+        <ScheduleGrid columns={columns} rows={rows} cells={cells} caption={t('grid.caption')} />
+
+        <div className="flex w-full shrink-0 flex-col gap-3 lg:w-[240px]">
+          <div className="flex items-center justify-end gap-2">
+            <Button variant="outline" size="small" iconLeft={<Plus size={16} />}>
+              {t('actions.add')}
+            </Button>
+            <Button variant="outline" size="small" iconLeft={<FileUp size={16} />}>
+              {t('actions.import')}
+            </Button>
+          </div>
+
+          <ScheduleCalendar />
+
+          <ScheduleFilters
+            filters={data.filters}
+            value={draft}
+            onChange={(field, next) => setDraft((current) => ({ ...current, [field]: next }))}
+            onConfirm={handleConfirm}
+            disabled={createLesson.isPending}
+          />
+
+          <DayPeriods lessons={data.dayLessons} />
+        </div>
+
+      </div>
+    </div>
+  );
+}

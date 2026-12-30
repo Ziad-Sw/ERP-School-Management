@@ -871,5 +871,47 @@
         "examsResults": "مواعيد الاختبارات و النتائج"
       }
     }
+  },
+  "Schedule": {
+    "actions": {
+      "add": "اضافة",
+      "import": "استيراد"
+    },
+    "calendar": {
+      "addLesson": "اضف حصة",
+      "previousMonth": "الشهر السابق",
+      "nextMonth": "الشهر التالي"
+    },
+    "filters": {
+      "stage": "المرحلة",
+      "grade": "الصف",
+      "classLabel": "اختر او اكتب الفصل",
+      "classPlaceholder": "مثال: فصل 51",
+      "subjectLabel": "اختر او اكتب المادة",
+      "subjectPlaceholder": "مثال: لغة عربية",
+      "periodLabel": "اختر او اكتب الحصة",
+      "periodPlaceholder": "مثال: الحصة 1",
+      "teacherLabel": "اختر او اكتب المدرس",
+      "teacherPlaceholder": "مثال: محمد علي",
+      "confirm": "تأكيد"
+    },
+    "dayPeriods": {
+      "title": "حصص اليوم :",
+      "empty": "لا توجد حصص اليوم"
+    },
+    "grid": {
+      "caption": "جدول الحصص الأسبوعي",
+      "break": "فسحة",
+      "period": "الحصة {order} ({time})"
+    },
+    "days": {
+      "saturday": "السبت",
+      "sunday": "الاحد",
+      "monday": "الأثنين",
+      "tuesday": "الثلاثاء",
+      "wednesday": "الأربعاء",
+      "thursday": "الخميس"
+    },
+    "loading": "جارٍ تحميل الجدول الدراسي..."
   }
 }

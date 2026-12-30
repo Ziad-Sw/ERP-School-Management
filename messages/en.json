@@ -871,5 +871,47 @@
         "examsResults": "Exam dates and results"
       }
     }
+  },
+  "Schedule": {
+    "actions": {
+      "add": "Add",
+      "import": "Import"
+    },
+    "calendar": {
+      "addLesson": "Add a lesson",
+      "previousMonth": "Previous month",
+      "nextMonth": "Next month"
+    },
+    "filters": {
+      "stage": "Stage",
+      "grade": "Grade",
+      "classLabel": "Choose or type the class",
+      "classPlaceholder": "e.g. Class 51",
+      "subjectLabel": "Choose or type the subject",
+      "subjectPlaceholder": "e.g. Arabic",
+      "periodLabel": "Choose or type the period",
+      "periodPlaceholder": "e.g. Period 1",
+      "teacherLabel": "Choose or type the teacher",
+      "teacherPlaceholder": "e.g. Mohamed Ali",
+      "confirm": "Confirm"
+    },
+    "dayPeriods": {
+      "title": "Today's lessons :",
+      "empty": "No lessons today"
+    },
+    "grid": {
+      "caption": "Weekly lesson schedule",
+      "break": "Break",
+      "period": "Period {order} ({time})"
+    },
+    "days": {
+      "saturday": "Saturday",
+      "sunday": "Sunday",
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday"
+    },
+    "loading": "Loading the schedule..."
   }
 }

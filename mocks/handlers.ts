@@ -17,6 +17,14 @@ import type {
 } from '@/features/teachers/types';
 import { EMPLOYEE_JOB_TYPES, EMPLOYEE_PERMISSION_KEYS } from '@/features/employees/types';
 import type {
+  CreateLessonInput,
+  DayLesson,
+  Schedule,
+  ScheduleDayKey,
+  ScheduleLesson,
+  SchedulePeriod,
+} from '@/features/schedule/types';
+import type {
   ApiEnvelope,
   CreateEmployeePayload,
   EmployeeJobType,
@@ -239,6 +247,49 @@ function buildEmployeeProfile(row: EmployeeListItem): EmployeeProfile {
   return profile;
 }
 
+
+/** الجدول الدراسي: the four teaching periods the grid is built from. */
+const SCHEDULE_PERIODS: SchedulePeriod[] = [
+  { id: 'p1', order: 1, time: '08:00' },
+  { id: 'p2', order: 2, time: '08:50' },
+  { id: 'p3', order: 3, time: '9:40' },
+  { id: 'p4', order: 4, time: '10:30' },
+];
+
+const SCHEDULE_LESSONS: ScheduleLesson[] = [
+  { id: 'ls-1', day: 'saturday', periodId: 'p1', subject: 'الرياضيات', teacher: 'محمد علي', className: 'فصل 51' },
+  { id: 'ls-2', day: 'saturday', periodId: 'p2', subject: 'اللغة العربية', teacher: 'سامي عبد الرحمن', className: 'فصل 51' },
+  { id: 'ls-3', day: 'sunday', periodId: 'p1', subject: 'العلوم', teacher: 'هالة منصور', className: 'فصل 52' },
+  { id: 'ls-4', day: 'sunday', periodId: 'p3', subject: 'الحاسب الالى', teacher: 'رامي شوقي', className: 'فصل 52' },
+  { id: 'ls-5', day: 'monday', periodId: 'p2', subject: 'الدين', teacher: 'نيفين صابر', className: 'فصل 51' },
+  { id: 'ls-6', day: 'tuesday', periodId: 'p4', subject: 'لغة فرنسية', teacher: 'مريم فؤاد', className: 'فصل 53' },
+  { id: 'ls-7', day: 'wednesday', periodId: 'p1', subject: 'مهارات مهنية', teacher: 'طارق العدل', className: 'فصل 53' },
+  { id: 'ls-8', day: 'thursday', periodId: 'p2', subject: 'الرياضيات', teacher: 'محمد علي', className: 'فصل 52' },
+];
+
+const DAY_LESSONS: DayLesson[] = [
+  { id: 'dl-1', subject: 'الرياضيات الحصة الاولة', period: 'الحصة 1', time: '2:30 PM' },
+  { id: 'dl-2', subject: 'اللغة العربية الحصة الثانية', period: 'الحصة 2', time: '2:30 PM' },
+  { id: 'dl-3', subject: 'الدين الحصة الثالثة', period: 'الحصة 3', time: '2:30 PM' },
+  { id: 'dl-4', subject: 'الحاسب الالى الحصة الرابعة', period: 'الحصة 4', time: '2:30 PM' },
+  { id: 'dl-5', subject: 'العلوم الحصة الخامسة', period: 'الحصة 5', time: '2:30 PM' },
+  { id: 'dl-6', subject: 'مهارات مهنية الحصة السادسة', period: 'الحصة 6', time: '2:30 PM' },
+  { id: 'dl-7', subject: 'لغة فرنسية الحصة السابعة', period: 'الحصة 7', time: '2:30 PM' },
+];
+
+const SCHEDULE_FILTERS = {
+  stages: ['المرحلة الإعدادية', 'المرحلة الثانوية'],
+  grades: ['الأول الإعدادي', 'الثاني الإعدادي', 'الثالث الإعدادي'],
+};
+
+const SCHEDULE_DAYS: ScheduleDayKey[] = [
+  'saturday',
+  'sunday',
+  'monday',
+  'tuesday',
+  'wednesday',
+  'thursday',
+];
 
 const notifications = [
   { id: 'nt-1', title: 'طلب اجتماع جديد', body: 'ولي أمر الطالب احمد محمد خالد طلب اجتماعاً', createdAt: '2026-10-01 09:12', isRead: false },
@@ -885,6 +936,45 @@ export const handlers = [
     }
 
     return HttpResponse.json({ data: { ok: true } }, { status: 201 });
+  }),
+
+  http.get('/api/schedule', async () => {
+    await delay(400);
+    const payload: Schedule = {
+      periods: SCHEDULE_PERIODS,
+      lessons: SCHEDULE_LESSONS,
+      dayLessons: DAY_LESSONS,
+      filters: SCHEDULE_FILTERS,
+    };
+    return HttpResponse.json({ data: payload });
+  }),
+
+  http.post('/api/schedule/lessons', async ({ request }) => {
+    await delay(400);
+    const body = (await request.json()) as Partial<CreateLessonInput>;
+    const fields: Record<string, string> = {};
+
+    if (!body.className?.trim()) fields.className = 'Required';
+    if (!body.subject?.trim()) fields.subject = 'Required';
+    if (!body.period?.trim()) fields.period = 'Required';
+    if (!body.teacher?.trim()) fields.teacher = 'Required';
+    if (!body.day || !SCHEDULE_DAYS.includes(body.day)) fields.day = 'Unknown day';
+    if (!body.periodId || !SCHEDULE_PERIODS.some((period) => period.id === body.periodId)) {
+      fields.periodId = 'Unknown period';
+    }
+
+    if (Object.keys(fields).length > 0) {
+      return errorResponse(422, 'INVALID_LESSON', 'The lesson is incomplete', fields);
+    }
+
+    DAY_LESSONS.push({
+      id: `dl-${DAY_LESSONS.length + 1}`,
+      subject: `${body.subject!.trim()} ${body.period!.trim()}`,
+      period: body.period!.trim(),
+      time: '2:30 PM',
+    });
+
+    return HttpResponse.json({ data: DAY_LESSONS }, { status: 201 });
   }),
 
   http.get('/api/employees', async ({ request }) => {
