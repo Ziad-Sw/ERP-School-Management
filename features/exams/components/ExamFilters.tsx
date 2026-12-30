@@ -1,8 +1,18 @@
 'use client';
 
+import { Loader2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import type { ReactNode } from 'react';
 
 import type { ExamFilters as FilterOptions, ExamKind } from '../types';
+
+export type ExamDraftField = keyof ExamDraft;
+
+export type FormStatus = { type: 'success' | 'error'; message: string } | null;
+
+function FieldError({ children }: { children: ReactNode }) {
+  return <span className="mt-1 block text-xs text-error-500">{children}</span>;
+}
 
 export type ExamDraft = {
   kind: ExamKind;
@@ -19,13 +29,19 @@ export type ExamDraft = {
 export function ExamFilters({
   filters,
   value,
+  errors,
+  status,
   onChange,
+  onBlur,
   onConfirm,
   disabled,
 }: {
   filters: FilterOptions;
   value: ExamDraft;
-  onChange: (field: keyof ExamDraft, next: string) => void;
+  errors: Partial<Record<ExamDraftField, string>>;
+  status: FormStatus;
+  onChange: (field: ExamDraftField, next: string) => void;
+  onBlur: (field: ExamDraftField) => void;
   onConfirm: () => void;
   disabled?: boolean;
 }) {
@@ -39,6 +55,8 @@ export function ExamFilters({
           <select
             value={value.grade}
             onChange={(event) => onChange('grade', event.target.value)}
+            onBlur={() => onBlur('grade')}
+            aria-invalid={errors.grade ? true : undefined}
             className="w-full cursor-pointer rounded-md border border-form-box-border bg-white px-2 py-1.5 text-xs text-text-color"
           >
             <option value="">{t('grade')}</option>
@@ -48,12 +66,15 @@ export function ExamFilters({
               </option>
             ))}
           </select>
+          {errors.grade ? <FieldError>{errors.grade}</FieldError> : null}
         </label>
         <label className="block">
           <span className="mb-1 block text-xs text-text-color">{t('stage')}</span>
           <select
             value={value.stage}
             onChange={(event) => onChange('stage', event.target.value)}
+            onBlur={() => onBlur('stage')}
+            aria-invalid={errors.stage ? true : undefined}
             className="w-full cursor-pointer rounded-md border border-form-box-border bg-white px-2 py-1.5 text-xs text-text-color"
           >
             <option value="">{t('stage')}</option>
@@ -63,6 +84,7 @@ export function ExamFilters({
               </option>
             ))}
           </select>
+          {errors.stage ? <FieldError>{errors.stage}</FieldError> : null}
         </label>
       </div>
 
@@ -71,9 +93,12 @@ export function ExamFilters({
         <input
           value={value.className}
           onChange={(event) => onChange('className', event.target.value)}
+          onBlur={() => onBlur('className')}
+          aria-invalid={errors.className ? true : undefined}
           placeholder={t('classPlaceholder')}
           className="w-full rounded-md border border-form-box-border bg-white px-2 py-1.5 text-xs text-text-color"
         />
+        {errors.className ? <FieldError>{errors.className}</FieldError> : null}
       </label>
 
       <label className="mb-3 block">
@@ -81,9 +106,12 @@ export function ExamFilters({
         <input
           value={value.subject}
           onChange={(event) => onChange('subject', event.target.value)}
+          onBlur={() => onBlur('subject')}
+          aria-invalid={errors.subject ? true : undefined}
           placeholder={t('subjectPlaceholder')}
           className="w-full rounded-md border border-form-box-border bg-white px-2 py-1.5 text-xs text-text-color"
         />
+        {errors.subject ? <FieldError>{errors.subject}</FieldError> : null}
       </label>
 
       <div className="mb-3 grid grid-cols-2 gap-2">
@@ -93,8 +121,11 @@ export function ExamFilters({
             type="time"
             value={value.startsAt}
             onChange={(event) => onChange('startsAt', event.target.value)}
+            onBlur={() => onBlur('startsAt')}
+            aria-invalid={errors.startsAt ? true : undefined}
             className="w-full rounded-md border border-form-box-border bg-white px-2 py-1.5 text-xs text-text-color"
           />
+          {errors.startsAt ? <FieldError>{errors.startsAt}</FieldError> : null}
         </label>
         <label className="block">
           <span className="mb-1 block text-xs text-text-color">{t('to')}</span>
@@ -102,8 +133,11 @@ export function ExamFilters({
             type="time"
             value={value.endsAt}
             onChange={(event) => onChange('endsAt', event.target.value)}
+            onBlur={() => onBlur('endsAt')}
+            aria-invalid={errors.endsAt ? true : undefined}
             className="w-full rounded-md border border-form-box-border bg-white px-2 py-1.5 text-xs text-text-color"
           />
+          {errors.endsAt ? <FieldError>{errors.endsAt}</FieldError> : null}
         </label>
       </div>
 
@@ -112,10 +146,22 @@ export function ExamFilters({
         <input
           value={value.invigilator}
           onChange={(event) => onChange('invigilator', event.target.value)}
+          onBlur={() => onBlur('invigilator')}
+          aria-invalid={errors.invigilator ? true : undefined}
           placeholder={t('invigilatorPlaceholder')}
           className="w-full rounded-md border border-form-box-border bg-white px-2 py-1.5 text-xs text-text-color"
         />
+        {errors.invigilator ? <FieldError>{errors.invigilator}</FieldError> : null}
       </label>
+
+      {status ? (
+        <p
+          role={status.type === 'error' ? 'alert' : 'status'}
+          className={`mb-2 text-xs ${status.type === 'error' ? 'text-error-500' : 'text-brand-600'}`}
+        >
+          {status.message}
+        </p>
+      ) : null}
 
       <button
         type="button"
@@ -123,7 +169,8 @@ export function ExamFilters({
         disabled={disabled}
         className="mt-4 h-10 w-full cursor-pointer rounded-md bg-secondary-500 text-sm font-bold text-text-color-a-button transition-colors hover:bg-secondary-600 disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {t('confirm')}
+        {disabled ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : null}
+        {disabled ? t('saving') : t('confirm')}
       </button>
     </section>
   );

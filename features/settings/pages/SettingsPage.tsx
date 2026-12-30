@@ -25,6 +25,7 @@ export function SettingsPage() {
   const updateProfile = useUpdateProfile();
   const [draft, setDraft] = useState<UpdateProfileInput | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [status, setStatus] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
   useEffect(() => {
     if (hydrated && !isAuthenticated) router.replace('/login');
@@ -49,18 +50,37 @@ export function SettingsPage() {
   const current = draft;
   const saved = profile.data;
 
-  function handleSubmit() {
+  function validate(values: UpdateProfileInput): Record<string, string> {
     const next: Record<string, string> = {};
-    if (!current.fullName.trim()) next.fullName = t('errors.required');
-    if (!current.username.trim()) next.username = t('errors.required');
-    if (!current.nationalId.trim()) next.nationalId = t('errors.required');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(current.email)) next.email = t('errors.email');
-    if (!/^[0-9+\s-]{6,}$/.test(current.phone)) next.phone = t('errors.phone');
+    if (!values.fullName.trim()) next.fullName = t('errors.required');
+    if (!values.username.trim()) next.username = t('errors.required');
+    if (!values.nationalId.trim()) next.nationalId = t('errors.required');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) next.email = t('errors.email');
+    if (!/^[0-9+\s-]{6,}$/.test(values.phone)) next.phone = t('errors.phone');
+    if (!values.birthDate.trim()) next.birthDate = t('errors.required');
+    if (!values.address.trim()) next.address = t('errors.required');
+    if (!values.country.trim()) next.country = t('errors.required');
+    return next;
+  }
+
+  function handleBlur(field: keyof UpdateProfileInput) {
+    const fieldErrors = validate(current);
+    setErrors((existing) => ({ ...existing, [field]: fieldErrors[field] }));
+  }
+
+  function handleSubmit() {
+    const next = validate(current);
     setErrors(next);
-    if (Object.keys(next).length > 0) return;
+    setStatus(null);
+
+    if (Object.keys(next).length > 0) {
+      setStatus({ type: 'error', message: t('errors.summary') });
+      return;
+    }
 
     updateProfile.mutate(current, {
-      onError: () => setErrors({ fullName: t('errors.saveFailed') }),
+      onSuccess: () => setStatus({ type: 'success', message: t('messages.saved') }),
+      onError: () => setStatus({ type: 'error', message: t('errors.saveFailed') }),
     });
   }
 
@@ -76,13 +96,20 @@ export function SettingsPage() {
             <ProfileForm
               value={current}
               errors={errors}
-              onChange={(field, nextValue) => setDraft({ ...draft, [field]: nextValue })}
+              status={status}
+              onBlur={handleBlur}
+              onChange={(field, nextValue) => {
+                setDraft({ ...draft, [field]: nextValue });
+                setStatus(null);
+                if (errors[field]) setErrors((existing) => ({ ...existing, [field]: '' }));
+              }}
               onSubmit={handleSubmit}
               onCancel={() => {
                 const { fullName, username, nationalId, email, birthDate, phone, address, country } =
                   saved;
                 setDraft({ fullName, username, nationalId, email, birthDate, phone, address, country });
                 setErrors({});
+                setStatus(null);
               }}
               saving={updateProfile.isPending}
             />

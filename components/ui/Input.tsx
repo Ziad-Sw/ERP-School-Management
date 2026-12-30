@@ -20,6 +20,7 @@ export type InputProps = {
   required?: boolean;
   dir?: 'rtl' | 'ltr';
   showPasswordToggle?: boolean;
+  onBlur?: () => void;
 };
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
@@ -38,6 +39,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       required = false,
       dir = 'rtl',
       showPasswordToggle = false,
+      onBlur,
     },
     ref
   ) {
@@ -75,7 +77,10 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             autoComplete={autoComplete}
             dir={dir}
             onFocus={() => setIsFocused(true)}
-            onBlur={() => setIsFocused(false)}
+            onBlur={() => {
+              setIsFocused(false);
+              onBlur?.();
+            }}
             className={cn(
               'w-full h-14 pr-12 pl-4 rounded-2xl bg-input-field-fill border',
               borderClass,

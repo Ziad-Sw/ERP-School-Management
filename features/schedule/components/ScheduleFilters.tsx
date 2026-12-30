@@ -1,6 +1,7 @@
 'use client';
 
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Loader2 } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 
 import type { ScheduleFilters as ScheduleFiltersData } from '../types';
@@ -14,17 +15,33 @@ export type LessonDraft = {
   teacher: string;
 };
 
+export type LessonDraftField = keyof LessonDraft;
+
+/** What the block shows after a submit: a success line or a failure line. */
+export type FormStatus = { type: 'success' | 'error'; message: string } | null;
+
+/** A field's message, in the field's own language and next to it. */
+function FieldError({ children }: { children: ReactNode }) {
+  return <span className="mt-1 block text-xs text-error-500">{children}</span>;
+}
+
 /** The اضف حصة block: two selects, four combo fields and the confirm button. */
 export function ScheduleFilters({
   filters,
   value,
+  errors,
+  status,
   onChange,
+  onBlur,
   onConfirm,
   disabled,
 }: {
   filters: ScheduleFiltersData;
   value: LessonDraft;
-  onChange: (field: keyof LessonDraft, next: string) => void;
+  errors: Partial<Record<LessonDraftField, string>>;
+  status: FormStatus;
+  onChange: (field: LessonDraftField, next: string) => void;
+  onBlur: (field: LessonDraftField) => void;
   onConfirm: () => void;
   disabled?: boolean;
 }) {
@@ -45,7 +62,9 @@ export function ScheduleFilters({
           <span className="relative block">
             <select
               value={value.stage}
+              aria-invalid={errors.stage ? true : undefined}
               onChange={(event) => onChange('stage', event.target.value)}
+              onBlur={() => onBlur('stage')}
               className="h-10 w-full cursor-pointer appearance-none rounded-md border border-form-box-border bg-input-field-fill px-3 pe-8 text-start text-sm text-text-color focus:border-brand-500 focus:outline-none"
             >
               <option value="">{t('stage')}</option>
@@ -61,6 +80,7 @@ export function ScheduleFilters({
               className="pointer-events-none absolute end-2 top-1/2 -translate-y-1/2 text-gray"
             />
           </span>
+          {errors.stage ? <FieldError>{errors.stage}</FieldError> : null}
         </label>
 
         <label className="block">
@@ -68,7 +88,9 @@ export function ScheduleFilters({
           <span className="relative block">
             <select
               value={value.grade}
+              aria-invalid={errors.grade ? true : undefined}
               onChange={(event) => onChange('grade', event.target.value)}
+              onBlur={() => onBlur('grade')}
               className="h-10 w-full cursor-pointer appearance-none rounded-md border border-form-box-border bg-input-field-fill px-3 pe-8 text-start text-sm text-text-color focus:border-brand-500 focus:outline-none"
             >
               <option value="">{t('grade')}</option>
@@ -84,6 +106,7 @@ export function ScheduleFilters({
               className="pointer-events-none absolute end-2 top-1/2 -translate-y-1/2 text-gray"
             />
           </span>
+          {errors.grade ? <FieldError>{errors.grade}</FieldError> : null}
         </label>
       </div>
 
@@ -96,7 +119,9 @@ export function ScheduleFilters({
                 type="text"
                 value={value[field]}
                 placeholder={placeholder}
+                aria-invalid={errors[field] ? true : undefined}
                 onChange={(event) => onChange(field, event.target.value)}
+                onBlur={() => onBlur(field)}
                 className="h-10 w-full rounded-md border border-form-box-border bg-input-field-fill px-3 pe-8 text-start text-sm text-text-color placeholder:text-auth-placeholder focus:border-brand-500 focus:outline-none"
               />
               <ChevronDown
@@ -105,17 +130,28 @@ export function ScheduleFilters({
                 className="pointer-events-none absolute end-2 top-1/2 -translate-y-1/2 text-gray"
               />
             </span>
+            {errors[field] ? <FieldError>{errors[field]}</FieldError> : null}
           </label>
         ))}
       </div>
+
+      {status ? (
+        <p
+          role={status.type === 'error' ? 'alert' : 'status'}
+          className={`mt-3 text-xs ${status.type === 'error' ? 'text-error-500' : 'text-brand-600'}`}
+        >
+          {status.message}
+        </p>
+      ) : null}
 
       <button
         type="button"
         onClick={onConfirm}
         disabled={disabled}
-        className="mt-4 h-10 w-full cursor-pointer rounded-md bg-secondary-500 text-sm font-bold text-text-color-a-button transition-colors hover:bg-secondary-600 disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-4 flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-secondary-500 text-sm font-bold text-text-color-a-button transition-colors hover:bg-secondary-600 disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {t('confirm')}
+        {disabled ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : null}
+        {disabled ? t('saving') : t('confirm')}
       </button>
     </section>
   );

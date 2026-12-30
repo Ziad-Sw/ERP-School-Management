@@ -13,7 +13,7 @@ import { useRouter } from '@/lib/i18n/navigation';
 import { useAuthStore } from '@/store/authStore';
 
 import { ExamFilters } from '../components/ExamFilters';
-import type { ExamDraft } from '../components/ExamFilters';
+import type { ExamDraft, ExamDraftField, FormStatus } from '../components/ExamFilters';
 import { ExamList } from '../components/ExamList';
 import { useCreateExam, useExams } from '../hooks/useExams';
 
@@ -41,6 +41,8 @@ export function ExamsPage() {
   const exams = useExams();
   const createExam = useCreateExam();
   const [draft, setDraft] = useState<ExamDraft>(EMPTY_DRAFT);
+  const [errors, setErrors] = useState<Partial<Record<ExamDraftField, string>>>({});
+  const [status, setStatus] = useState<FormStatus>(null);
 
   useEffect(() => {
     if (hydrated && !isAuthenticated) router.replace('/login');
@@ -75,18 +77,61 @@ export function ExamsPage() {
     tone: exam.kind,
   }));
 
+  /** The block's rules, checked before anything is stored. */
+  function validate(values: ExamDraft): Partial<Record<ExamDraftField, string>> {
+    const next: Partial<Record<ExamDraftField, string>> = {};
+    if (!values.stage.trim()) next.stage = t('errors.required');
+    if (!values.grade.trim()) next.grade = t('errors.required');
+    if (!values.className.trim()) next.className = t('errors.required');
+    if (!values.subject.trim()) next.subject = t('errors.required');
+    if (!values.invigilator.trim()) next.invigilator = t('errors.required');
+    if (!values.startsAt.trim()) next.startsAt = t('errors.required');
+    if (!values.endsAt.trim()) next.endsAt = t('errors.required');
+    if (values.startsAt && values.endsAt && values.endsAt <= values.startsAt) {
+      next.endsAt = t('errors.endAfterStart');
+    }
+    return next;
+  }
+
+  function handleBlur(field: ExamDraftField) {
+    const fieldErrors = validate(draft);
+    setErrors((current) => ({ ...current, [field]: fieldErrors[field] }));
+  }
+
   function handleConfirm() {
+    const found = validate(draft);
+    setErrors(found);
+    setStatus(null);
+
+    if (Object.keys(found).length > 0) {
+      setStatus({ type: 'error', message: t('errors.summary') });
+      return;
+    }
+
     const period = data.periods.find((candidate) => candidate.order === 1) ?? data.periods[0];
-    createExam.mutate({
-      kind: draft.kind,
-      className: draft.className,
-      subject: draft.subject,
-      invigilator: draft.invigilator,
-      day: 'saturday',
-      periodId: period.id,
-      startsAt: draft.startsAt,
-      endsAt: draft.endsAt,
-    });
+    createExam.mutate(
+      {
+        kind: draft.kind,
+        className: draft.className,
+        subject: draft.subject,
+        invigilator: draft.invigilator,
+        day: 'saturday',
+        periodId: period.id,
+        startsAt: draft.startsAt,
+        endsAt: draft.endsAt,
+      },
+      {
+        onSuccess: () => {
+          setDraft({ ...EMPTY_DRAFT, kind: draft.kind });
+          setErrors({});
+          setStatus({
+            type: 'success',
+            message: draft.kind === 'exam' ? t('messages.examCreated') : t('messages.revisionCreated'),
+          });
+        },
+        onError: () => setStatus({ type: 'error', message: t('errors.saveFailed') }),
+      }
+    );
   }
 
   return (
@@ -113,7 +158,10 @@ export function ExamsPage() {
           <div className="flex items-center justify-center gap-2">
             <button
               type="button"
-              onClick={() => setDraft((current) => ({ ...current, kind: 'exam' }))}
+              onClick={() => {
+                setDraft((current) => ({ ...current, kind: 'exam' }));
+                setStatus(null);
+              }}
               className={`cursor-pointer rounded-full px-4 py-1.5 text-xs ${
                 draft.kind === 'exam'
                   ? 'bg-secondary-500 text-text-color-a-button'
@@ -124,7 +172,10 @@ export function ExamsPage() {
             </button>
             <button
               type="button"
-              onClick={() => setDraft((current) => ({ ...current, kind: 'revision' }))}
+              onClick={() => {
+                setDraft((current) => ({ ...current, kind: 'revision' }));
+                setStatus(null);
+              }}
               className={`cursor-pointer rounded-full px-4 py-1.5 text-xs ${
                 draft.kind === 'revision'
                   ? 'bg-secondary-500 text-text-color-a-button'
@@ -138,7 +189,14 @@ export function ExamsPage() {
           <ExamFilters
             filters={data.filters}
             value={draft}
-            onChange={(field, next) => setDraft((current) => ({ ...current, [field]: next }))}
+            errors={errors}
+            status={status}
+            onChange={(field, next) => {
+              setDraft((current) => ({ ...current, [field]: next }));
+              setStatus(null);
+              if (errors[field]) setErrors((current) => ({ ...current, [field]: undefined }));
+            }}
+            onBlur={handleBlur}
             onConfirm={handleConfirm}
             disabled={createExam.isPending}
           />

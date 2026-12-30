@@ -24,14 +24,18 @@ function formatDate(value: string): string {
 export function ProfileForm({
   value,
   errors,
+  status,
   onChange,
+  onBlur,
   onSubmit,
   onCancel,
   saving,
 }: {
   value: UpdateProfileInput;
   errors: Record<string, string>;
+  status: { type: 'success' | 'error'; message: string } | null;
   onChange: (field: FieldKey, next: string) => void;
+  onBlur: (field: FieldKey) => void;
   onSubmit: () => void;
   onCancel: () => void;
   saving?: boolean;
@@ -70,6 +74,7 @@ export function ProfileForm({
           value={key === 'birthDate' ? formatDate(value[key]) : value[key]}
           onChange={(next) => onChange(key, next)}
           error={errors[key] ?? null}
+          onBlur={() => onBlur(key)}
         />
       </label>
     );
@@ -107,9 +112,18 @@ export function ProfileForm({
         ))}
       </div>
 
+      {status ? (
+        <p
+          role={status.type === 'error' ? 'alert' : 'status'}
+          className={`text-sm ${status.type === 'error' ? 'text-error-500' : 'text-brand-600'}`}
+        >
+          {status.message}
+        </p>
+      ) : null}
+
       <div className="flex items-center justify-end gap-3">
         <Button type="submit" variant="primary" size="small" disabled={saving}>
-          {t('save')}
+          {saving ? t('saving') : t('save')}
         </Button>
         <Button type="button" variant="outline" size="small" onClick={onCancel}>
           {t('cancel')}

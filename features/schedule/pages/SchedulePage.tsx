@@ -13,7 +13,7 @@ import { useAuthStore } from '@/store/authStore';
 
 import { DayPeriods } from '../components/DayPeriods';
 import { ScheduleFilters } from '../components/ScheduleFilters';
-import type { LessonDraft } from '../components/ScheduleFilters';
+import type { FormStatus, LessonDraft, LessonDraftField } from '../components/ScheduleFilters';
 import { useCreateLesson, useSchedule } from '../hooks/useSchedule';
 import { SCHEDULE_DAYS } from '../types';
 
@@ -38,6 +38,8 @@ export function SchedulePage() {
   const schedule = useSchedule();
   const createLesson = useCreateLesson();
   const [draft, setDraft] = useState<LessonDraft>(EMPTY_DRAFT);
+  const [errors, setErrors] = useState<Partial<Record<LessonDraftField, string>>>({});
+  const [status, setStatus] = useState<FormStatus>(null);
 
   useEffect(() => {
     if (hydrated && !isAuthenticated) router.replace('/login');
@@ -70,16 +72,52 @@ export function SchedulePage() {
     sublabel: lesson.teacher,
   }));
 
+  /** The block's rules: every field the frame shows is required before a lesson is stored. */
+  function validate(values: LessonDraft): Partial<Record<LessonDraftField, string>> {
+    const next: Partial<Record<LessonDraftField, string>> = {};
+    if (!values.stage.trim()) next.stage = t('errors.required');
+    if (!values.grade.trim()) next.grade = t('errors.required');
+    if (!values.className.trim()) next.className = t('errors.required');
+    if (!values.subject.trim()) next.subject = t('errors.required');
+    if (!values.period.trim()) next.period = t('errors.required');
+    if (!values.teacher.trim()) next.teacher = t('errors.required');
+    return next;
+  }
+
+  function handleBlur(field: LessonDraftField) {
+    const fieldErrors = validate(draft);
+    setErrors((current) => ({ ...current, [field]: fieldErrors[field] }));
+  }
+
   function handleConfirm() {
+    const found = validate(draft);
+    setErrors(found);
+    setStatus(null);
+
+    if (Object.keys(found).length > 0) {
+      setStatus({ type: 'error', message: t('errors.summary') });
+      return;
+    }
+
     const period = data.periods.find((candidate) => candidate.order === 1) ?? data.periods[0];
-    createLesson.mutate({
-      className: draft.className,
-      subject: draft.subject,
-      period: draft.period,
-      teacher: draft.teacher,
-      day: 'saturday',
-      periodId: period.id,
-    });
+    createLesson.mutate(
+      {
+        className: draft.className,
+        subject: draft.subject,
+        period: draft.period,
+        teacher: draft.teacher,
+        day: 'saturday',
+        periodId: period.id,
+      },
+      {
+        onSuccess: () => {
+          setDraft(EMPTY_DRAFT);
+          setErrors({});
+          setStatus({ type: 'success', message: t('messages.created') });
+        },
+        onError: () => setStatus({ type: 'error', message: t('errors.saveFailed') }),
+      }
+    );
   }
 
   return (
@@ -106,7 +144,14 @@ export function SchedulePage() {
           <ScheduleFilters
             filters={data.filters}
             value={draft}
-            onChange={(field, next) => setDraft((current) => ({ ...current, [field]: next }))}
+            errors={errors}
+            status={status}
+            onChange={(field, next) => {
+              setDraft((current) => ({ ...current, [field]: next }));
+              setStatus(null);
+              if (errors[field]) setErrors((current) => ({ ...current, [field]: undefined }));
+            }}
+            onBlur={handleBlur}
             onConfirm={handleConfirm}
             disabled={createLesson.isPending}
           />

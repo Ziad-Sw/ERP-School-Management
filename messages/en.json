@@ -893,7 +893,8 @@
       "periodPlaceholder": "e.g. Period 1",
       "teacherLabel": "Choose or type the teacher",
       "teacherPlaceholder": "e.g. Mohamed Ali",
-      "confirm": "Confirm"
+      "confirm": "Confirm",
+      "saving": "Saving..."
     },
     "dayPeriods": {
       "title": "Today's lessons :",
@@ -912,7 +913,15 @@
       "wednesday": "Wednesday",
       "thursday": "Thursday"
     },
-    "loading": "Loading the schedule..."
+    "loading": "Loading the schedule...",
+    "errors": {
+      "required": "This field is required",
+      "summary": "Fill the required fields before confirming",
+      "saveFailed": "Could not save the lesson, try again"
+    },
+    "messages": {
+      "created": "The lesson was added to the timetable"
+    }
   },
   "Exams": {
     "actions": {
@@ -937,7 +946,8 @@
       "to": "To",
       "invigilatorLabel": "Choose or type the invigilator",
       "invigilatorPlaceholder": "e.g. Mohamed Ali",
-      "confirm": "Confirm"
+      "confirm": "Confirm",
+      "saving": "Saving..."
     },
     "dayExams": {
       "title": "Today's exams :",
@@ -958,7 +968,17 @@
       "wednesday": "Wednesday",
       "thursday": "Thursday"
     },
-    "loading": "Loading the exams schedule..."
+    "loading": "Loading the exams schedule...",
+    "errors": {
+      "required": "This field is required",
+      "summary": "Fill the required fields before confirming",
+      "endAfterStart": "The end time must be after the start",
+      "saveFailed": "Could not save the exam, try again"
+    },
+    "messages": {
+      "examCreated": "The exam was added to the schedule",
+      "revisionCreated": "The revision was added to the schedule"
+    }
   },
   "Settings": {
     "tabs": {
@@ -981,14 +1001,19 @@
       "address": "Address",
       "country": "Country",
       "save": "Save changes",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "saving": "Saving..."
     },
     "errors": {
       "required": "This field is required",
       "email": "Enter a valid email",
       "phone": "Enter a valid phone number",
-      "saveFailed": "Could not save the changes"
+      "saveFailed": "Could not save the changes",
+      "summary": "Check the required fields before saving"
     },
-    "loading": "Loading the profile..."
+    "loading": "Loading the profile...",
+    "messages": {
+      "saved": "Your changes were saved"
+    }
   }
 }
