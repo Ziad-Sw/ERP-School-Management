@@ -1,3 +1,5 @@
+import { initMocks } from '@/mocks/init';
+
 type RequestOptions = Omit<RequestInit, 'body'> & {
   body?: unknown;
 };
@@ -21,6 +23,10 @@ export async function apiClient<T>(
 ): Promise<T> {
   const { body, headers, ...rest } = options;
   const isFormData = typeof FormData !== 'undefined' && body instanceof FormData;
+
+  // The mock worker answers these calls; wait for it so no request escapes to the
+  // network in the moment between the first render and the worker being ready.
+  await initMocks();
 
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {
     ...rest,
