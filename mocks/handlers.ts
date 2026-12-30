@@ -1,7 +1,7 @@
 import { http, HttpResponse, delay } from 'msw';
 
 import type { ApiErrorBody, AuthSession } from '@/features/login/types';
-import type { MeetingRequest } from '@/features/dashboard/types';
+import type { DashboardStats, MeetingRequest } from '@/features/dashboard/types';
 import type {
   Enrollment,
   StudentListItem,
@@ -628,23 +628,23 @@ export const handlers = [
 
   http.get('/api/dashboard/stats', async () => {
     await delay(400);
-    return HttpResponse.json({
-      data: {
-        meetingRequests: 48,
-        totalStudents: 3764,
-        earnings: { amount: 60000, changePercent: 12.5 },
-        weeklyActivity: [
-          { day: 'sat', maleCount: 320, femaleCount: 280 },
-          { day: 'sun', maleCount: 410, femaleCount: 350 },
-          { day: 'mon', maleCount: 380, femaleCount: 300 },
-          { day: 'tue', maleCount: 450, femaleCount: 390 },
-          { day: 'wed', maleCount: 420, femaleCount: 360 },
-          { day: 'thu', maleCount: 300, femaleCount: 260 },
-        ],
-        employeePerformance: { percent: 75, count: 421 },
-        teacherEngagement: { percent: 68, count: 560 },
-      },
-    });
+    // Typed against DashboardStats so a renamed key fails the build instead of the page.
+    const stats: DashboardStats = {
+      meetingRequests: 48,
+      totalStudents: 3764,
+      earnings: { amount: 60000, changePercent: 12.5 },
+      weeklyActivity: [
+        { day: 'sat', maleCount: 320, femaleCount: 280 },
+        { day: 'sun', maleCount: 410, femaleCount: 350 },
+        { day: 'mon', maleCount: 380, femaleCount: 300 },
+        { day: 'tue', maleCount: 450, femaleCount: 390 },
+        { day: 'wed', maleCount: 420, femaleCount: 360 },
+        { day: 'thu', maleCount: 300, femaleCount: 260 },
+      ],
+      staffPerformance: { percent: 75, count: 421 },
+      teacherEngagement: { percent: 68, count: 560 },
+    };
+    return HttpResponse.json({ data: stats });
   }),
 
   http.get('/api/dashboard/meeting-requests', async () => {
