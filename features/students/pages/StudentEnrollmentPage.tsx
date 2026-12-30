@@ -96,6 +96,11 @@ export function StudentEnrollmentPage({ studentId }: { studentId: string }) {
   }
 
   const isSuspended = record.status === 'suspended';
+  // One grade for the page: the subtitle and the current سجل القيد row read the same value.
+  const currentGrade = record.history[0]?.grade ?? record.grade;
+  const historyRows = record.history.map((row, index) =>
+    index === 0 ? { ...row, grade: currentGrade } : row
+  );
   const amount = (value: number) => `${AMOUNT_FORMAT.format(value)} ${t('fees.currency')}`;
 
   return (
@@ -108,7 +113,7 @@ export function StudentEnrollmentPage({ studentId }: { studentId: string }) {
           <div className="text-start">
             <h1 className="text-[32px] font-bold text-text-color">{t('title')}</h1>
             <p className="mt-1 text-sm text-gray">
-              {t('subtitle', { name: record.studentName, grade: record.grade })}
+              {t('subtitle', { name: record.studentName, grade: currentGrade })}
             </p>
           </div>
         </div>
@@ -191,7 +196,7 @@ export function StudentEnrollmentPage({ studentId }: { studentId: string }) {
       </EnrollmentCard>
 
       <EnrollmentCard title={t('history.title')} icon={<ClipboardList size={16} aria-hidden="true" />}>
-        <EnrollmentHistoryTable rows={record.history} />
+        <EnrollmentHistoryTable rows={historyRows} />
       </EnrollmentCard>
 
       <EnrollmentCard title={t('summary.title')} icon={<Hash size={16} aria-hidden="true" />}>
