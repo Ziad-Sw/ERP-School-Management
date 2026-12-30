@@ -92,7 +92,10 @@
         "code": "Building code",
         "floors": "Number of floors",
         "classrooms": "Number of classrooms",
-        "area": "Total area (m²)"
+        "area": "Total area (m²)",
+        "empty": "No buildings added yet.",
+        "added": "Building added.",
+        "emptyError": "Add at least one building before confirming."
       },
       "room": {
         "title": "Rooms and facilities",
@@ -114,7 +117,9 @@
         "typeClassroom": "Classroom",
         "typeLab": "Laboratory",
         "typeOffice": "Admin office",
-        "typeFacility": "Facility"
+        "typeFacility": "Facility",
+        "empty": "No rooms added yet.",
+        "added": "Room added."
       },
       "gate": {
         "title": "Gates and exits",
@@ -127,7 +132,9 @@
         "helper": "Enter the coordinates or a descriptive location",
         "typeMain": "Main gate",
         "typeEmergency": "Emergency exit",
-        "typeService": "Service gate"
+        "typeService": "Service gate",
+        "empty": "No gates added yet.",
+        "added": "Gate added."
       },
       "assembly": {
         "title": "Assembly points",
@@ -135,7 +142,14 @@
         "add": "Add an assembly point",
         "name": "Point name",
         "location": "Location",
-        "capacity": "Capacity"
+        "capacity": "Capacity",
+        "empty": "No assembly points added yet.",
+        "added": "Assembly point added."
+      },
+      "skip": "Skip",
+      "close": "Close",
+      "errors": {
+        "required": "This field is required"
       }
     }
   },
