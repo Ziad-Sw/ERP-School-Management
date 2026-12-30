@@ -79,6 +79,8 @@ html {
   --radius-auth-card: 1.5rem;
   --radius-pill: 1.35rem;
   --radius-auth-button: 0.9rem;
+  /* One radius for every field in the app: an input reads as a box, not a pill. */
+  --radius-input: 0.6rem;
 
   /* Card shadow */
   --shadow-card: 0 0.05rem 0.4rem rgba(29, 9, 51, 0.16);
@@ -139,6 +141,7 @@ html {
   --radius-auth-card: var(--radius-auth-card);
   --radius-pill: var(--radius-pill);
   --radius-auth-button: var(--radius-auth-button);
+  --radius-input: var(--radius-input);
 
   --shadow-card: var(--shadow-card);
 

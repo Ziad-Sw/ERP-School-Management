@@ -103,10 +103,10 @@ export function OtpForm() {
         <Button
           type="submit"
           variant="primary"
-          size="large"
+          size="medium"
           fullWidth
           loading={busy}
-          className="rounded-auth-button text-base"
+          className="rounded-auth-button"
         >
           {busy ? t('otp.verifying') : t('otp.submit')}
         </Button>

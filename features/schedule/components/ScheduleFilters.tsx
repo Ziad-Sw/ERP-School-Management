@@ -82,7 +82,7 @@ export function ScheduleFilters({
               aria-invalid={errors.stage ? true : undefined}
               onChange={(event) => onChange('stage', event.target.value)}
               onBlur={() => onBlur('stage')}
-              className="h-10 w-full cursor-pointer appearance-none rounded-md border border-form-box-border bg-input-field-fill px-3 pe-8 text-start text-sm text-text-color focus:border-brand-500 focus:outline-none"
+              className="h-10 w-full cursor-pointer appearance-none rounded-input border border-form-box-border bg-input-field-fill px-3 pe-8 text-start text-sm text-text-color focus:border-brand-500 focus:outline-none"
             >
               <option value="">{t('stage')}</option>
               {filters.stages.map((stage) => (
@@ -107,7 +107,7 @@ export function ScheduleFilters({
               aria-invalid={errors.grade ? true : undefined}
               onChange={(event) => onChange('grade', event.target.value)}
               onBlur={() => onBlur('grade')}
-              className="h-10 w-full cursor-pointer appearance-none rounded-md border border-form-box-border bg-input-field-fill px-3 pe-8 text-start text-sm text-text-color focus:border-brand-500 focus:outline-none"
+              className="h-10 w-full cursor-pointer appearance-none rounded-input border border-form-box-border bg-input-field-fill px-3 pe-8 text-start text-sm text-text-color focus:border-brand-500 focus:outline-none"
             >
               <option value="">{t('grade')}</option>
               {(filters.gradesByStage[value.stage] ?? filters.grades).map((grade) => (
@@ -135,7 +135,7 @@ export function ScheduleFilters({
                 aria-invalid={errors[field] ? true : undefined}
                 onChange={(event) => onChange(field, event.target.value)}
                 onBlur={() => onBlur(field)}
-                className="h-10 w-full cursor-pointer appearance-none rounded-md border border-form-box-border bg-input-field-fill px-3 pe-8 text-start text-sm text-text-color focus:border-brand-500 focus:outline-none"
+                className="h-10 w-full cursor-pointer appearance-none rounded-input border border-form-box-border bg-input-field-fill px-3 pe-8 text-start text-sm text-text-color focus:border-brand-500 focus:outline-none"
               >
                 <option value="">{label}</option>
                 {options.map((option) => (

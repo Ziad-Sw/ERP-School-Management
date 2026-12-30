@@ -104,7 +104,7 @@ export function TeachersPage() {
             id="teachers-page-size"
             value={pageSize}
             onChange={(event) => setPageSize(Number(event.target.value))}
-            className="h-10 rounded-sm border border-stroke bg-input-field-fill px-3 text-sm text-text-color focus:border-brand-500 focus:outline-none"
+            className="h-10 rounded-input border border-stroke bg-input-field-fill px-3 text-sm text-text-color focus:border-brand-500 focus:outline-none"
           >
             {PAGE_SIZES.map((size) => (
               <option key={size} value={size}>
@@ -124,7 +124,7 @@ export function TeachersPage() {
               onChange={(event) => setSearch(event.target.value)}
               placeholder={t('searchPlaceholder')}
               aria-label={t('searchPlaceholder')}
-              className="h-10 w-full rounded-sm border border-stroke bg-input-field-fill ps-10 pe-3 text-start text-sm text-text-color placeholder:text-auth-placeholder focus:border-brand-500 focus:outline-none"
+              className="h-10 w-full rounded-input border border-stroke bg-input-field-fill ps-10 pe-3 text-start text-sm text-text-color placeholder:text-auth-placeholder focus:border-brand-500 focus:outline-none"
             />
           </div>
         </div>

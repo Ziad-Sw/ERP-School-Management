@@ -150,11 +150,11 @@ export function LoginForm() {
         <Button
           type="submit"
           variant="primary"
-          size="large"
+          size="medium"
           fullWidth
           loading={busy}
           disabled={isLocked}
-          className="rounded-auth-button text-base"
+          className="rounded-auth-button"
         >
           {isLocked
             ? t('errors.locked', { seconds: lockedFor })

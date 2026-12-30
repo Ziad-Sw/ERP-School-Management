@@ -42,7 +42,7 @@ export function ProfileField({ icon, label, value, valueNode, onOpen }: ProfileF
       <button
         type="button"
         onClick={onOpen}
-        className="flex items-center gap-2 rounded-md border border-form-box-border bg-input-field-fill px-4 py-3 text-start transition-colors hover:bg-alpha-brand-16"
+        className="flex items-center gap-2 rounded-input border border-form-box-border bg-input-field-fill px-4 py-3 text-start transition-colors hover:bg-alpha-brand-16"
       >
         {content}
       </button>
@@ -50,7 +50,7 @@ export function ProfileField({ icon, label, value, valueNode, onOpen }: ProfileF
   }
 
   return (
-    <div className="flex items-center gap-2 rounded-md border border-form-box-border bg-input-field-fill px-4 py-3">
+    <div className="flex items-center gap-2 rounded-input border border-form-box-border bg-input-field-fill px-4 py-3">
       {content}
     </div>
   );

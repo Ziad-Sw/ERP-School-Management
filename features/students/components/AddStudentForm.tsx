@@ -34,7 +34,7 @@ import { useCreateStudent } from '../hooks/useStudents';
 import type { StudentFormValues } from '../types';
 
 const SELECT_CLASS =
-  'h-14 w-full rounded-md border border-stroke bg-input-field-fill px-4 text-start text-sm text-text-color focus:border-brand-500 focus:outline-none';
+  'h-14 w-full rounded-input border border-stroke bg-input-field-fill px-4 text-start text-sm text-text-color focus:border-brand-500 focus:outline-none';
 
 const DEFAULT_VALUES: StudentFormValues = {
   fullName: '',

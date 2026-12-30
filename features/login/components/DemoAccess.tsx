@@ -33,11 +33,11 @@ export function DemoButton({
   return (
     <Button
       variant="outline"
-      size="large"
+      size="medium"
       fullWidth
       onClick={onQuickLogin}
       disabled={disabled}
-      className="mt-3 rounded-auth-button text-base"
+      className="mt-3 rounded-auth-button"
     >
       {t('button')}
     </Button>

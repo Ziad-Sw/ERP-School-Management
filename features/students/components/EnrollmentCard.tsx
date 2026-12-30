@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 import type { EnrollmentStatus } from '../types';
 
 const BOX_CLASS =
-  'rounded-md border border-form-box-border bg-input-field-fill px-4 py-2.5 text-sm';
+  'rounded-input border border-form-box-border bg-input-field-fill px-4 py-2.5 text-sm';
 
 export interface EnrollmentCardProps {
   title: string;

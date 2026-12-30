@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { cn } from '@/lib/utils';
 
 const BOX_CLASS =
-  'flex items-center gap-2 rounded-md border border-form-box-border bg-input-field-fill px-4 py-2.5';
+  'flex items-center gap-2 rounded-input border border-form-box-border bg-input-field-fill px-4 py-2.5';
 
 export interface EditFieldProps {
   icon: ReactNode;

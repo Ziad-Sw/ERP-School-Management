@@ -66,7 +66,7 @@ export function AllTeachersNoticeDialog({ onClose }: AllTeachersNoticeDialogProp
             setMessage(event.target.value);
             setError(null);
           }}
-          className="w-full resize-none rounded-md border border-form-box-border bg-input-field-fill px-4 py-3 text-sm leading-6 text-text-color placeholder:text-gray focus:outline-none"
+          className="w-full resize-none rounded-input border border-form-box-border bg-input-field-fill px-4 py-3 text-sm leading-6 text-text-color placeholder:text-gray focus:outline-none"
         />
       </label>
 

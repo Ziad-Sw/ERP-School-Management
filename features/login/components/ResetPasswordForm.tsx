@@ -113,10 +113,10 @@ export function ResetPasswordForm() {
         <Button
           type="submit"
           variant="primary"
-          size="large"
+          size="medium"
           fullWidth
           loading={busy}
-          className="mt-2 rounded-auth-button text-base"
+          className="mt-2 rounded-auth-button"
         >
           {busy ? t('reset.submitting') : t('reset.submit')}
         </Button>

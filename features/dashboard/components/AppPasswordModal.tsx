@@ -70,7 +70,7 @@ export function AppPasswordModal({ onClose }: { onClose: () => void }) {
             onChange={(event) => setClassNumbers(event.target.value)}
             placeholder={t('classNumbersPlaceholder')}
             aria-label={t('classNumbersPlaceholder')}
-            className="h-12 w-full rounded-sm border border-stroke bg-input-field-fill px-4 text-start text-sm text-text-color placeholder:text-auth-placeholder focus:border-brand-500 focus:outline-none"
+            className="h-12 w-full rounded-input border border-stroke bg-input-field-fill px-4 text-start text-sm text-text-color placeholder:text-auth-placeholder focus:border-brand-500 focus:outline-none"
           />
 
           <div className="flex items-center gap-3">
@@ -83,7 +83,7 @@ export function AppPasswordModal({ onClose }: { onClose: () => void }) {
                 value={password}
                 readOnly
                 dir="ltr"
-                className="h-12 w-full rounded-sm border border-stroke bg-input-field-fill px-4 pe-11 text-start font-plex-sans text-sm text-text-color focus:outline-none"
+                className="h-12 w-full rounded-input border border-stroke bg-input-field-fill px-4 pe-11 text-start font-plex-sans text-sm text-text-color focus:outline-none"
               />
               <button
                 type="button"

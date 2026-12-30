@@ -56,7 +56,7 @@ export function SendNotificationModal({ onClose }: { onClose: () => void }) {
             onChange={(event) => setTitle(event.target.value)}
             placeholder={t('titlePlaceholder')}
             aria-label={t('titlePlaceholder')}
-            className="h-12 w-full rounded-sm border border-stroke bg-input-field-fill px-4 text-start text-sm text-text-color placeholder:text-auth-placeholder focus:border-brand-500 focus:outline-none"
+            className="h-12 w-full rounded-input border border-stroke bg-input-field-fill px-4 text-start text-sm text-text-color placeholder:text-auth-placeholder focus:border-brand-500 focus:outline-none"
           />
           <textarea
             value={body}
@@ -64,7 +64,7 @@ export function SendNotificationModal({ onClose }: { onClose: () => void }) {
             placeholder={t('bodyPlaceholder')}
             aria-label={t('bodyPlaceholder')}
             rows={5}
-            className="w-full rounded-sm border border-stroke bg-input-field-fill p-4 text-start text-sm text-text-color placeholder:text-auth-placeholder focus:border-brand-500 focus:outline-none"
+            className="w-full rounded-input border border-stroke bg-input-field-fill p-4 text-start text-sm text-text-color placeholder:text-auth-placeholder focus:border-brand-500 focus:outline-none"
           />
         </div>
 

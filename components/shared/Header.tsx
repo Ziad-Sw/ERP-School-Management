@@ -41,7 +41,7 @@ export function Header({ onOpenMenu }: { onOpenMenu?: () => void } = {}) {
           type="search"
           placeholder={t('searchPlaceholder')}
           aria-label={t('searchPlaceholder')}
-          className="h-12 w-full rounded-lg-2 border border-stroke bg-input-field-fill ps-[2.5rem] pe-[2.5rem] text-start text-sm text-text-color placeholder:text-auth-placeholder focus:border-brand-500 focus:outline-none"
+          className="h-12 w-full rounded-input border border-stroke bg-input-field-fill ps-[2.5rem] pe-[2.5rem] text-start text-sm text-text-color placeholder:text-auth-placeholder focus:border-brand-500 focus:outline-none"
         />
       </div>
 

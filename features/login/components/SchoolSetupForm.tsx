@@ -17,7 +17,7 @@ import { AuthInput } from './AuthInput';
 const DRAFT_KEY = 'school-setup-draft';
 
 const SELECT_CLASS =
-  'h-[3.4rem] w-full rounded-sm border-2 border-form-input-border bg-input-field-fill px-4 text-start text-[0.75rem] text-text-color focus:border-brand-300 focus:outline-none';
+  'h-[3.4rem] w-full rounded-input border-2 border-form-input-border bg-input-field-fill px-4 text-start text-[0.75rem] text-text-color focus:border-brand-300 focus:outline-none';
 
 const EMPTY_BUILDING: BuildingInput = {
   name: '',
@@ -783,9 +783,9 @@ export function SchoolSetupForm() {
             <Button
               type="submit"
               variant="primary"
-              size="large"
+              size="medium"
               loading={onboarding.isPending}
-              className="w-[17.35rem] rounded-auth-button text-base"
+              className="w-[17.35rem] rounded-auth-button"
             >
               {onboarding.isPending ? t('saving') : t('confirm')}
             </Button>

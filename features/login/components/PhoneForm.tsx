@@ -76,7 +76,7 @@ export function PhoneForm() {
         lines={[t('forgot.subtitleLine1'), t('forgot.subtitleLine2')]}
       />
 
-      <form onSubmit={handleSubmit(submit)} className="flex flex-col gap-4" noValidate>
+      <form onSubmit={handleSubmit(submit)} className="flex flex-col gap-6" noValidate>
         <AuthInput
           id="forgot-phone"
           value={phone}
@@ -93,10 +93,10 @@ export function PhoneForm() {
         <Button
           type="submit"
           variant="primary"
-          size="large"
+          size="medium"
           fullWidth
           loading={busy}
-          className="mt-2 rounded-auth-button text-base"
+          className="rounded-auth-button"
         >
           {busy ? t('forgot.submitting') : t('forgot.submit')}
         </Button>

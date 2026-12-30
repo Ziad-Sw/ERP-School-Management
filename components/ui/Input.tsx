@@ -100,7 +100,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
               onBlur?.();
             }}
             className={cn(
-              'h-14 w-full rounded-2xl border bg-input-field-fill text-start',
+              'h-14 w-full rounded-input border bg-input-field-fill text-start',
               'placeholder:text-gray focus:outline-none disabled:opacity-50',
               borderClass,
               stateClass,
