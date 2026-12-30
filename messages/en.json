@@ -360,6 +360,65 @@
       "previous": "Previous",
       "next": "Next",
       "addStudent": "Add student"
+    },
+    "profile": {
+      "title": "Student data",
+      "loading": "Loading the student...",
+      "notFound": "No student with this id",
+      "edit": "Edit",
+      "actions": {
+        "notify": "Send a notice to the student and guardian",
+        "edit": "Edit student data",
+        "import": "Import",
+        "add": "Add"
+      },
+      "cards": {
+        "student": "Student data :",
+        "guardian": "Guardian data :",
+        "health": "Health data :",
+        "academic": "Academic data :"
+      },
+      "genders": {
+        "male": "Male",
+        "female": "Female"
+      },
+      "fields": {
+        "fullName": "Student name",
+        "birthDate": "Date of birth",
+        "gender": "Gender",
+        "email": "Email",
+        "nationalId": "Student national id",
+        "studentCode": "Student code (ID)",
+        "egyptianNumber": "Egyptian number in Syria",
+        "religion": "Religion",
+        "address": "Address",
+        "educationLevel": "Education level",
+        "nationality": "Nationality",
+        "fatherName": "Father name",
+        "fatherEmail": "Father email",
+        "fatherNationalId": "Father national id",
+        "fatherPhone": "Father phone",
+        "relation": "Relation",
+        "fatherNationality": "Father nationality",
+        "motherName": "Mother name",
+        "motherEmail": "Mother email",
+        "motherNationalId": "Mother national id",
+        "motherPhone": "Mother phone",
+        "motherNationality": "Mother nationality",
+        "weight": "Weight",
+        "height": "Height",
+        "chronicIllness": "Chronic illness",
+        "dailyMedication": "Daily medication",
+        "bloodType": "Blood type",
+        "allergy": "Allergy",
+        "hospital": "Hospital",
+        "doctorName": "Doctor",
+        "doctorPhone": "Doctor phone",
+        "subjectsAndGrades": "Subjects and grades",
+        "percentage": "Percentage",
+        "level": "Academic level",
+        "studyYears": "Study years"
+      }
     }
   }
 }

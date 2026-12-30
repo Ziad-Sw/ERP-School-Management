@@ -360,6 +360,65 @@
       "previous": "السابق",
       "next": "التالي",
       "addStudent": "إضافة طالب"
+    },
+    "profile": {
+      "title": "بيانات الطالب",
+      "loading": "جارٍ تحميل بيانات الطالب...",
+      "notFound": "لا يوجد طالب بهذا الرقم",
+      "edit": "تعديل",
+      "actions": {
+        "notify": "إرسال إشعار للطالب و ولي الامر",
+        "edit": "تعديل بيانات الطالب",
+        "import": "استيراد",
+        "add": "إضافة"
+      },
+      "cards": {
+        "student": "بيانات الطالب :",
+        "guardian": "بيانات ولي الأمر :",
+        "health": "البيانات الصحية :",
+        "academic": "البيانات الأكاديمية :"
+      },
+      "genders": {
+        "male": "ذكر",
+        "female": "أنثى"
+      },
+      "fields": {
+        "fullName": "اسم الطالب",
+        "birthDate": "تاريخ الميلاد",
+        "gender": "الجنس",
+        "email": "البريد الالكتروني",
+        "nationalId": "الرقم القومي للطالب",
+        "studentCode": "الرقم التعريفي(ID)",
+        "egyptianNumber": "الرقم المصري للسوريا",
+        "religion": "الديانة",
+        "address": "محل الاقامة",
+        "educationLevel": "المرحلة الدراسية",
+        "nationality": "الجنسية",
+        "fatherName": "اسم الأب",
+        "fatherEmail": "البريد الالكتروني للأب",
+        "fatherNationalId": "الرقم القومي للأب",
+        "fatherPhone": "رقم هاتف الأب",
+        "relation": "صلة القرابة",
+        "fatherNationality": "جنسية الأب",
+        "motherName": "اسم الأم",
+        "motherEmail": "البريد الالكتروني للأم",
+        "motherNationalId": "الرقم القومي للأم",
+        "motherPhone": "رقم هاتف الأم",
+        "motherNationality": "جنسية الأم",
+        "weight": "الوزن",
+        "height": "الطول",
+        "chronicIllness": "مرض مزمن",
+        "dailyMedication": "علاج يومي",
+        "bloodType": "فصيلة الدم",
+        "allergy": "الحساسية",
+        "hospital": "المستشفى",
+        "doctorName": "الطبيب المعالج",
+        "doctorPhone": "رقم الطبيب المعالج",
+        "subjectsAndGrades": "المواد والدرجات",
+        "percentage": "النسبة المئوية",
+        "level": "المستوى الأكاديمي",
+        "studyYears": "سنوات الدراسة"
+      }
     }
   }
 }

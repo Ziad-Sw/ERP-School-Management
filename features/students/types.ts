@@ -119,3 +119,31 @@ export interface PaginatedStudents {
   pageSize: number;
   totalPages: number;
 }
+
+/** Full profile page (frame جميع بيانات الطالب و ادارتها, node 3-19969). */
+export interface StudentProfile {
+  id: string;
+  fullName: string;
+  birthDate: string;
+  gender: StudentGender;
+  email: string;
+  nationalId: string;
+  studentCode: string;
+  /** The artboard labels this box الرقم المصري للسوريا; kept verbatim. */
+  egyptianNumber: string;
+  religion: string;
+  address: string;
+  educationLevel: string;
+  nationality: string;
+  father: GuardianInfo & { relation: string };
+  mother: GuardianInfo;
+  health: HealthInfo;
+  academic: AcademicSummary;
+}
+
+export interface AcademicSummary {
+  subjectsAndGrades: string;
+  percentage: string;
+  level: string;
+  studyYears: string;
+}

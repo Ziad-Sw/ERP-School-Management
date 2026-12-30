@@ -6,6 +6,7 @@ import type {
   PaginatedStudents,
   Student,
   StudentFormValues,
+  StudentProfile,
   StudentsQuery,
 } from '../types';
 
@@ -70,5 +71,10 @@ export async function getStudents(query: StudentsQuery = {}): Promise<PaginatedS
   const res = await apiClient<ApiEnvelope<PaginatedStudents>>(
     `/students?${params.toString()}`
   );
+  return res.data;
+}
+
+export async function getStudent(id: string): Promise<StudentProfile> {
+  const res = await apiClient<ApiEnvelope<StudentProfile>>(`/students/${id}`);
   return res.data;
 }

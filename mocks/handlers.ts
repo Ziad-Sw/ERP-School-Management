@@ -329,6 +329,61 @@ export const handlers = [
     });
   }),
 
+  http.get('/api/students/:id', async ({ params }) => {
+    await delay(300);
+    const row = STUDENT_ROWS.find((item) => item.id === params.id);
+    if (!row) return HttpResponse.json({ message: 'Not found' }, { status: 404 });
+
+    return HttpResponse.json({
+      data: {
+        id: row.id,
+        fullName: row.name,
+        birthDate: '16/5/2007',
+        gender: row.gender,
+        email: row.email,
+        nationalId: '5583256342020',
+        studentCode: row.studentCode,
+        egyptianNumber: '546578',
+        religion: 'مسلمة',
+        address: 'السعودية - الاسكندرية',
+        educationLevel: row.grade,
+        nationality: 'مصرية',
+        father: {
+          name: 'أحمد محمد الشهري',
+          email: 'ahmed@gmail.com',
+          nationalId: '5583256438200',
+          phone: '01200000145',
+          nationality: 'مصرية',
+          relation: 'مستفيد',
+        },
+        mother: {
+          name: 'رحاب أحمد عبدالله',
+          email: 'ahmed@gmail.com',
+          nationalId: '5583256438200',
+          phone: '01200000145',
+          nationality: 'مصرية',
+        },
+        health: {
+          weight: '40 KG',
+          height: '160 CM',
+          chronicIllness: 'لا',
+          dailyMedication: 'لا يوجد',
+          bloodType: 'O+',
+          allergy: 'لا يوجد',
+          hospital: 'الرازي',
+          doctorName: '/ د/ عبدالله محمد',
+          doctorPhone: '01200000145',
+        },
+        academic: {
+          subjectsAndGrades: '',
+          percentage: '',
+          level: '',
+          studyYears: '',
+        },
+      },
+    });
+  }),
+
   http.post('/api/students', async ({ request }) => {
     await delay(500);
     const payload = (await request.json()) as {
