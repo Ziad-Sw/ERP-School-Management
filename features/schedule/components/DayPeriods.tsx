@@ -3,14 +3,16 @@
 import { ListFilter } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
+import { cn } from '@/lib/utils';
+
 import type { DayLesson } from '../types';
 
 /** حصص اليوم: the day's lessons with their time and marker. */
-export function DayPeriods({ lessons }: { lessons: DayLesson[] }) {
+export function DayPeriods({ lessons, className }: { lessons: DayLesson[]; className?: string }) {
   const t = useTranslations('Schedule.dayPeriods');
 
   return (
-    <section className="rounded-lg-2 border border-form-box-border bg-white p-4">
+    <section className={cn('rounded-lg-2 border border-form-box-border bg-white p-4', className)}>
       <header className="mb-3 flex items-center justify-between">
         <ListFilter size={18} aria-hidden="true" className="text-text-color" />
         <h2 className="text-sm font-bold text-text-color">{t('title')}</h2>

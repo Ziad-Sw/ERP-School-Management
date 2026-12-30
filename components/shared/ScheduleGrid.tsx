@@ -33,20 +33,23 @@ export function ScheduleGrid({
   rows,
   cells,
   caption,
+  className,
 }: {
   columns: ScheduleGridColumn[];
   rows: ScheduleGridRow[];
   cells: ScheduleGridCell[];
   caption: string;
+  /** The page owns how much of the column the grid takes. */
+  className?: string;
 }) {
   const cellsFor = (columnId: string, rowId: string) =>
     cells.filter((cell) => cell.columnId === columnId && cell.rowId === rowId);
 
   return (
-    <div className="min-w-0 flex-1 overflow-auto rounded-lg-2 border border-form-box-border bg-white">
+    <div className={cn('min-w-0 flex-1 overflow-auto rounded-lg-2 border border-form-box-border bg-white', className)}>
       {/* The artboard lays the table out left to right: the break column first,
           the periods in order, then the day column at the far end. */}
-      <table dir="ltr" className="w-full border-collapse">
+      <table dir="ltr" className="h-full w-full border-collapse">
         <caption className="sr-only">{caption}</caption>
         <thead>
           <tr>

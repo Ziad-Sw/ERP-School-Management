@@ -117,7 +117,7 @@ export function EmployeePage() {
       </div>
 
       {/* The four filter cards of frame قائمة الموظفين, in the artboard's order. */}
-      <div className="mb-4 flex flex-wrap items-center gap-4">
+      <div className="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {EMPLOYEE_JOB_TYPES.map((type) => (
           <StatCard
             key={type}

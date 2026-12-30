@@ -3,11 +3,15 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLocale } from 'next-intl';
 
+import { Link } from '@/lib/i18n/navigation';
+
 type PerformanceCardProps = {
   title: string;
   description: string;
   count: number;
   percent: number;
+  /** The page this card opens; the whole card is the link. */
+  href: string;
 };
 
 /**
@@ -17,12 +21,21 @@ type PerformanceCardProps = {
  * bottom inline-end. The photo is a brand gradient because the repo has no
  * dashboard imagery yet.
  */
-export function PerformanceCard({ title, description, count, percent }: PerformanceCardProps) {
+export function PerformanceCard({
+  title,
+  description,
+  count,
+  percent,
+  href,
+}: PerformanceCardProps) {
   const locale = useLocale();
   const Chevron = locale === 'ar' ? ChevronLeft : ChevronRight;
 
   return (
-    <article className="relative min-h-[8.85rem] w-full overflow-hidden rounded-md bg-brand-600 p-6 text-text-color-a-button">
+    <Link
+      href={href}
+      className="group relative block min-h-[8.85rem] w-full overflow-hidden rounded-md bg-brand-600 p-6 text-text-color-a-button transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+    >
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-[linear-gradient(135deg,#0B7A70_0%,#096259_60%,#074A43_100%)]"
@@ -31,7 +44,11 @@ export function PerformanceCard({ title, description, count, percent }: Performa
       <div className="relative flex h-full flex-col justify-between gap-4">
         <div className="flex items-start justify-between gap-4">
           <h3 className="text-start text-[1.6rem] font-medium leading-tight">{title}</h3>
-          <Chevron size={24} aria-hidden="true" />
+          <Chevron
+            size={24}
+            aria-hidden="true"
+            className="shrink-0 transition-transform duration-200 group-hover:scale-110"
+          />
         </div>
 
         <div className="flex items-end justify-between gap-4">
@@ -52,6 +69,6 @@ export function PerformanceCard({ title, description, count, percent }: Performa
           </span>
         </div>
       </div>
-    </article>
+    </Link>
   );
 }

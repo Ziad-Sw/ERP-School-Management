@@ -98,12 +98,14 @@ export function DashboardPage() {
               description={t('performance.staff.description')}
               count={data.staffPerformance.count}
               percent={data.staffPerformance.percent}
+              href="/employees"
             />
             <PerformanceCard
               title={t('performance.teachers.title')}
               description={t('performance.teachers.description')}
               count={data.teacherEngagement.count}
               percent={data.teacherEngagement.percent}
+              href="/teachers"
             />
           </section>
         </>

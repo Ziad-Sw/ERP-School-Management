@@ -122,10 +122,21 @@ export function SchedulePage() {
 
   return (
     <div className="flex-1 px-4 pb-10 sm:px-6 lg:px-8 lg:pb-12">
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
-        <ScheduleGrid columns={columns} rows={rows} cells={cells} caption={t('grid.caption')} />
+      <div className="flex flex-col gap-6 lg:flex-row lg:items-stretch">
+        {/* The grid and the day's lessons share the main column, so the day list
+            fills the space under the grid instead of leaving a hole there. */}
+        <div className="flex min-w-0 flex-1 flex-col gap-4">
+          <ScheduleGrid
+            columns={columns}
+            rows={rows}
+            cells={cells}
+            caption={t('grid.caption')}
+            className="min-h-0"
+          />
+          <DayPeriods lessons={data.dayLessons} />
+        </div>
 
-        <div className="flex w-full shrink-0 flex-col gap-3 lg:w-[12rem]">
+        <div className="flex w-full shrink-0 flex-col gap-3 lg:w-[15rem]">
           <div className="flex items-center justify-end gap-2">
             <Button variant="outline" size="small" iconLeft={<Plus size={16} />}>
               {t('actions.add')}
@@ -155,10 +166,7 @@ export function SchedulePage() {
             onConfirm={handleConfirm}
             disabled={createLesson.isPending}
           />
-
-          <DayPeriods lessons={data.dayLessons} />
         </div>
-
       </div>
     </div>
   );

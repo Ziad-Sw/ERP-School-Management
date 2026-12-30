@@ -43,7 +43,7 @@ export function StatCard({
       onClick={onClick}
       aria-pressed={isActive}
       className={cn(
-        'h-[8.3rem] w-[14.3rem] cursor-pointer bg-transparent p-0 text-start transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500',
+        'h-full min-h-[8.3rem] w-full cursor-pointer bg-transparent p-0 text-start transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500',
         className
       )}
     >
@@ -61,11 +61,11 @@ export function StatCard({
             className="absolute end-4 top-0 h-5 w-5 fill-secondary-500 text-secondary-500"
           />
         )}
-        <div className="flex items-start gap-3 px-4 pt-3">
+        <div className="flex items-start gap-3 px-5 pt-4">
           <span aria-hidden="true" className="shrink-0">
             {illustration}
           </span>
-          <h3 className="pt-1 font-tajawal text-2xl font-bold text-text-color">
+          <h3 className="min-w-0 pt-1 font-tajawal text-2xl font-bold leading-snug text-text-color">
             {label}
           </h3>
         </div>

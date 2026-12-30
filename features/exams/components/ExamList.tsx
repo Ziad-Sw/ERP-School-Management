@@ -8,11 +8,11 @@ import { cn } from '@/lib/utils';
 import type { DayExam } from '../types';
 
 /** امتحانات اليوم: the day's exams and revisions with their window. */
-export function ExamList({ exams }: { exams: DayExam[] }) {
+export function ExamList({ exams, className }: { exams: DayExam[]; className?: string }) {
   const t = useTranslations('Exams.dayExams');
 
   return (
-    <section className="rounded-lg-2 border border-form-box-border bg-white p-4">
+    <section className={cn('rounded-lg-2 border border-form-box-border bg-white p-4', className)}>
       <header className="mb-3 flex items-center justify-between">
         <ListFilter size={18} aria-hidden="true" className="text-text-color" />
         <h2 className="text-sm font-bold text-text-color">{t('title')}</h2>
