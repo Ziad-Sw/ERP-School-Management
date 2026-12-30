@@ -1,4 +1,4 @@
-import type { ScheduleDayKey, SchedulePeriod } from '@/features/schedule/types';
+import type { ScheduleDayKey, ScheduleFilters, SchedulePeriod } from '@/features/schedule/types';
 
 /** Exams and revisions share the timetable's week vocabulary and period grid. */
 export type ExamKind = 'exam' | 'revision';
@@ -25,10 +25,11 @@ export type DayExam = {
   time: string;
 };
 
-export type ExamFilters = {
-  stages: string[];
-  grades: string[];
-};
+/** The exams block picks its class, subject and invigilator from the same lists. */
+export type ExamFilters = Pick<
+  ScheduleFilters,
+  'stages' | 'grades' | 'classes' | 'subjects' | 'teachers'
+>;
 
 export type ExamsBoard = {
   periods: SchedulePeriod[];

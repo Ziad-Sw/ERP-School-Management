@@ -12,6 +12,7 @@ const LATIN_WEEKDAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
 type CalendarCell = {
   key: string;
   day: number;
+  date: Date;
   inMonth: boolean;
   isToday: boolean;
 };
@@ -28,6 +29,7 @@ function buildMonth(year: number, month: number): CalendarCell[] {
     cells.push({
       key: `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`,
       day: date.getDate(),
+      date,
       inMonth: date.getMonth() === month,
       isToday:
         date.getFullYear() === today.getFullYear() &&
@@ -44,10 +46,16 @@ export function MonthCalendar({
   caption,
   previousLabel,
   nextLabel,
+  selectedDay,
+  onSelectDay,
 }: {
-  caption: string;
+  /** The block's own heading, printed above the calendar when a page still wants it here. */
+  caption?: string;
   previousLabel: string;
   nextLabel: string;
+  /** The picked day, as yyyy-mm-dd in local time. */
+  selectedDay?: string;
+  onSelectDay?: (date: Date) => void;
 }) {
   const locale = useLocale();
   const today = new Date();
@@ -94,24 +102,45 @@ export function MonthCalendar({
             {weekday}
           </span>
         ))}
-        {cells.map((cell) => (
-          <span
-            key={cell.key}
-            className={cn(
-              'mx-auto flex h-7 w-7 items-center justify-center rounded-full text-xs',
-              cell.isToday
+        {cells.map((cell) => {
+          const cellKey = cell.key;
+          const isSelected = selectedDay === cellKey;
+          const className = cn(
+            'mx-auto flex h-7 w-7 items-center justify-center rounded-full text-xs',
+            isSelected
+              ? 'bg-brand-500 font-bold text-white'
+              : cell.isToday
                 ? 'bg-text-color font-bold text-white'
                 : cell.inMonth
                   ? 'text-text-color'
                   : 'text-gray/60'
-            )}
-          >
-            {cell.day}
-          </span>
-        ))}
+          );
+
+          if (!onSelectDay) {
+            return (
+              <span key={cellKey} className={className}>
+                {cell.day}
+              </span>
+            );
+          }
+
+          return (
+            <button
+              key={cellKey}
+              type="button"
+              aria-pressed={isSelected}
+              onClick={() => onSelectDay(cell.date)}
+              className={cn(className, 'cursor-pointer hover:bg-alpha-brand-16')}
+            >
+              {cell.day}
+            </button>
+          );
+        })}
       </div>
 
-      <p className="mt-4 text-start text-sm font-bold text-text-color">{caption}</p>
+      {caption ? (
+        <p className="mt-4 text-start text-sm font-bold text-text-color">{caption}</p>
+      ) : null}
     </section>
   );
 }

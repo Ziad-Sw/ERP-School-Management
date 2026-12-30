@@ -34,6 +34,9 @@ export function ScheduleGrid({
   cells,
   caption,
   className,
+  selectedRowId,
+  selectedCell,
+  onSelectCell,
 }: {
   columns: ScheduleGridColumn[];
   rows: ScheduleGridRow[];
@@ -41,6 +44,12 @@ export function ScheduleGrid({
   caption: string;
   /** The page owns how much of the column the grid takes. */
   className?: string;
+  /** The row of the picked day, drawn as the active row. */
+  selectedRowId?: string | null;
+  /** The picked slot, drawn with a ring. */
+  selectedCell?: { rowId: string; columnId: string } | null;
+  /** Makes every cell a slot the page can pick a day and a period from. */
+  onSelectCell?: (rowId: string, columnId: string) => void;
 }) {
   const cellsFor = (columnId: string, rowId: string) =>
     cells.filter((cell) => cell.columnId === columnId && cell.rowId === rowId);
@@ -66,19 +75,39 @@ export function ScheduleGrid({
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr key={row.id}>
+            <tr key={row.id} className={cn(selectedRowId === row.id && 'bg-alpha-brand-16')}>
               {columns.map((column, index) => {
                 const entries = cellsFor(column.id, row.id);
                 const isDayColumn = index === columns.length - 1;
 
+                const isSelected =
+                  selectedCell?.rowId === row.id && selectedCell?.columnId === column.id;
+
                 return (
                   <td
                     key={column.id}
+                    role={onSelectCell ? 'button' : undefined}
+                    tabIndex={onSelectCell ? 0 : undefined}
+                    aria-pressed={onSelectCell ? isSelected : undefined}
+                    aria-label={onSelectCell ? `${row.label} ${column.label}` : undefined}
+                    onClick={onSelectCell ? () => onSelectCell(row.id, column.id) : undefined}
+                    onKeyDown={
+                      onSelectCell
+                        ? (event) => {
+                            if (event.key === 'Enter' || event.key === ' ') {
+                              event.preventDefault();
+                              onSelectCell(row.id, column.id);
+                            }
+                          }
+                        : undefined
+                    }
                     className={cn(
                       'h-[4.4rem] border border-form-box-border px-3 py-2 align-middle',
                       isDayColumn
                         ? 'text-center text-lg font-bold text-text-color'
-                        : 'text-start text-sm text-gray'
+                        : 'text-start text-sm text-gray',
+                      onSelectCell && 'cursor-pointer hover:bg-alpha-brand-16',
+                      isSelected && 'ring-2 ring-brand-500 ring-inset'
                     )}
                   >
                     {isDayColumn ? (

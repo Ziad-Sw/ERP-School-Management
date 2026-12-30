@@ -27,6 +27,7 @@ function FieldError({ children }: { children: ReactNode }) {
 
 /** The اضف حصة block: two selects, four combo fields and the confirm button. */
 export function ScheduleFilters({
+  title,
   filters,
   value,
   errors,
@@ -36,6 +37,8 @@ export function ScheduleFilters({
   onConfirm,
   disabled,
 }: {
+  /** The block's heading, which the calendar used to carry at its foot. */
+  title?: string;
   filters: ScheduleFiltersData;
   value: LessonDraft;
   errors: Partial<Record<LessonDraftField, string>>;
@@ -47,15 +50,22 @@ export function ScheduleFilters({
 }) {
   const t = useTranslations('Schedule.filters');
 
-  const textFields: { field: keyof LessonDraft; label: string; placeholder: string }[] = [
-    { field: 'className', label: t('classLabel'), placeholder: t('classPlaceholder') },
-    { field: 'subject', label: t('subjectLabel'), placeholder: t('subjectPlaceholder') },
-    { field: 'period', label: t('periodLabel'), placeholder: t('periodPlaceholder') },
-    { field: 'teacher', label: t('teacherLabel'), placeholder: t('teacherPlaceholder') },
+  // Every one of these is a pick from the project's own lists, never free text.
+  const pickFields: {
+    field: keyof LessonDraft;
+    label: string;
+    placeholder: string;
+    options: string[];
+  }[] = [
+    { field: 'className', label: t('classLabel'), placeholder: t('classPlaceholder'), options: filters.classes },
+    { field: 'subject', label: t('subjectLabel'), placeholder: t('subjectPlaceholder'), options: filters.subjects },
+    { field: 'period', label: t('periodLabel'), placeholder: t('periodPlaceholder'), options: filters.periods },
+    { field: 'teacher', label: t('teacherLabel'), placeholder: t('teacherPlaceholder'), options: filters.teachers },
   ];
 
   return (
     <section className="rounded-lg-2 border border-form-box-border bg-white p-4">
+      {title ? <h2 className="mb-2 text-start text-sm font-bold text-text-color">{title}</h2> : null}
       <div className="grid grid-cols-2 gap-2">
         <label className="block">
           <span className="mb-1 block text-xs text-gray">{t('stage')}</span>
@@ -111,19 +121,24 @@ export function ScheduleFilters({
       </div>
 
       <div className="mt-3 space-y-3">
-        {textFields.map(({ field, label, placeholder }) => (
+        {pickFields.map(({ field, label, placeholder, options }) => (
           <label key={field} className="block">
             <span className="mb-1 block text-xs text-gray">{label}</span>
             <span className="relative block">
-              <input
-                type="text"
+              <select
                 value={value[field]}
-                placeholder={placeholder}
                 aria-invalid={errors[field] ? true : undefined}
                 onChange={(event) => onChange(field, event.target.value)}
                 onBlur={() => onBlur(field)}
-                className="h-10 w-full rounded-md border border-form-box-border bg-input-field-fill px-3 pe-8 text-start text-sm text-text-color placeholder:text-auth-placeholder focus:border-brand-500 focus:outline-none"
-              />
+                className="h-10 w-full cursor-pointer appearance-none rounded-md border border-form-box-border bg-input-field-fill px-3 pe-8 text-start text-sm text-text-color focus:border-brand-500 focus:outline-none"
+              >
+                <option value="">{placeholder}</option>
+                {options.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </select>
               <ChevronDown
                 size={16}
                 aria-hidden="true"

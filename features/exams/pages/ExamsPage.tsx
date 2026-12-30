@@ -7,7 +7,8 @@ import { useEffect, useState } from 'react';
 import { MonthCalendar } from '@/components/shared/MonthCalendar';
 import { ScheduleGrid } from '@/components/shared/ScheduleGrid';
 import { Button } from '@/components/ui/Button';
-import { SCHEDULE_DAYS } from '@/features/schedule/types';
+import { SCHEDULE_DAYS, dateForDayKey, dateKey, dayKeyForDate } from '@/features/schedule/types';
+import type { ScheduleDayKey } from '@/features/schedule/types';
 import { useAuthHydrated } from '@/hooks/useAuthHydrated';
 import { useRouter } from '@/lib/i18n/navigation';
 import { useAuthStore } from '@/store/authStore';
@@ -43,6 +44,8 @@ export function ExamsPage() {
   const [draft, setDraft] = useState<ExamDraft>(EMPTY_DRAFT);
   const [errors, setErrors] = useState<Partial<Record<ExamDraftField, string>>>({});
   const [status, setStatus] = useState<FormStatus>(null);
+  const [selectedDate, setSelectedDate] = useState(() => new Date());
+  const [slot, setSlot] = useState<{ day: ScheduleDayKey; periodId: string } | null>(null);
 
   useEffect(() => {
     if (hydrated && !isAuthenticated) router.replace('/login');
@@ -67,6 +70,20 @@ export function ExamsPage() {
   ];
 
   const rows = SCHEDULE_DAYS.map((day) => ({ id: day, label: t(`days.${day}`) }));
+
+  // The calendar picks the day, the grid picks the slot; both drive the list below.
+  const selectedDay = dayKeyForDate(selectedDate);
+  const dayExams = selectedDay
+    ? data.exams
+        .filter((exam) => exam.day === selectedDay)
+        .map((exam) => ({
+          id: exam.id,
+          kind: exam.kind,
+          subject: exam.subject,
+          className: exam.className,
+          time: `${exam.startsAt} - ${exam.endsAt}`,
+        }))
+    : [];
 
   const cells = data.exams.map((exam) => ({
     columnId: exam.periodId,
@@ -108,14 +125,15 @@ export function ExamsPage() {
       return;
     }
 
-    const period = data.periods.find((candidate) => candidate.order === 1) ?? data.periods[0];
+    const period =
+      data.periods.find((candidate) => candidate.id === slot?.periodId) ?? data.periods[0];
     createExam.mutate(
       {
         kind: draft.kind,
         className: draft.className,
         subject: draft.subject,
         invigilator: draft.invigilator,
-        day: 'saturday',
+        day: slot?.day ?? selectedDay ?? 'saturday',
         periodId: period.id,
         startsAt: draft.startsAt,
         endsAt: draft.endsAt,
@@ -146,8 +164,17 @@ export function ExamsPage() {
             cells={cells}
             caption={t('grid.caption')}
             className="min-h-0"
+            selectedRowId={selectedDay}
+            selectedCell={slot ? { rowId: slot.day, columnId: slot.periodId } : null}
+            onSelectCell={(rowId, columnId) => {
+              const day = rowId as ScheduleDayKey;
+              const period = data.periods.find((candidate) => candidate.id === columnId);
+              setSelectedDate(dateForDayKey(day));
+              setSlot(period ? { day, periodId: period.id } : null);
+              setStatus(null);
+            }}
           />
-          <ExamList exams={data.dayExams} />
+          <ExamList exams={dayExams} />
         </div>
 
         <div className="flex w-full shrink-0 flex-col gap-3 lg:w-[15rem]">
@@ -161,9 +188,13 @@ export function ExamsPage() {
           </div>
 
           <MonthCalendar
-            caption={t('calendar.addExam')}
             previousLabel={t('calendar.previousMonth')}
             nextLabel={t('calendar.nextMonth')}
+            selectedDay={dateKey(selectedDate)}
+            onSelectDay={(date) => {
+              setSelectedDate(date);
+              setSlot(null);
+            }}
           />
 
           <div className="flex items-center justify-center gap-2">
@@ -198,6 +229,7 @@ export function ExamsPage() {
           </div>
 
           <ExamFilters
+            title={t('calendar.addExam')}
             filters={data.filters}
             value={draft}
             errors={errors}

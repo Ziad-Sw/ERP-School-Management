@@ -15,7 +15,8 @@ import { DayPeriods } from '../components/DayPeriods';
 import { ScheduleFilters } from '../components/ScheduleFilters';
 import type { FormStatus, LessonDraft, LessonDraftField } from '../components/ScheduleFilters';
 import { useCreateLesson, useSchedule } from '../hooks/useSchedule';
-import { SCHEDULE_DAYS } from '../types';
+import { SCHEDULE_DAYS, dateForDayKey, dateKey as dateKeyOf, dayKeyForDate } from '../types';
+import type { DayLesson, ScheduleDayKey } from '../types';
 
 const EMPTY_DRAFT: LessonDraft = {
   stage: '',
@@ -40,6 +41,8 @@ export function SchedulePage() {
   const [draft, setDraft] = useState<LessonDraft>(EMPTY_DRAFT);
   const [errors, setErrors] = useState<Partial<Record<LessonDraftField, string>>>({});
   const [status, setStatus] = useState<FormStatus>(null);
+  const [selectedDate, setSelectedDate] = useState(() => new Date());
+  const [slot, setSlot] = useState<{ day: ScheduleDayKey; periodId: string } | null>(null);
 
   useEffect(() => {
     if (hydrated && !isAuthenticated) router.replace('/login');
@@ -64,6 +67,22 @@ export function SchedulePage() {
   ];
 
   const rows = SCHEDULE_DAYS.map((day) => ({ id: day, label: t(`days.${day}`) }));
+
+  // The calendar picks the day, the grid picks the slot; both drive the list below.
+  const selectedDay = dayKeyForDate(selectedDate);
+  const dayLessons: DayLesson[] = selectedDay
+    ? data.lessons
+        .filter((lesson) => lesson.day === selectedDay)
+        .map((lesson) => {
+          const period = data.periods.find((candidate) => candidate.id === lesson.periodId);
+          return {
+            id: lesson.id,
+            subject: lesson.subject,
+            period: period ? t('grid.period', { order: period.order, time: period.time }) : '',
+            time: period?.time ?? '',
+          };
+        })
+    : [];
 
   const cells = data.lessons.map((lesson) => ({
     columnId: lesson.periodId,
@@ -99,14 +118,15 @@ export function SchedulePage() {
       return;
     }
 
-    const period = data.periods.find((candidate) => candidate.order === 1) ?? data.periods[0];
+    const period =
+      data.periods.find((candidate) => candidate.id === slot?.periodId) ?? data.periods[0];
     createLesson.mutate(
       {
         className: draft.className,
         subject: draft.subject,
         period: draft.period,
         teacher: draft.teacher,
-        day: 'saturday',
+        day: slot?.day ?? selectedDay ?? 'saturday',
         periodId: period.id,
       },
       {
@@ -132,8 +152,23 @@ export function SchedulePage() {
             cells={cells}
             caption={t('grid.caption')}
             className="min-h-0"
+            selectedRowId={selectedDay}
+            selectedCell={slot ? { rowId: slot.day, columnId: slot.periodId } : null}
+            onSelectCell={(rowId, columnId) => {
+              const day = rowId as ScheduleDayKey;
+              const period = data.periods.find((candidate) => candidate.id === columnId);
+              setSelectedDate(dateForDayKey(day));
+              if (!period) {
+                setSlot(null);
+                return;
+              }
+              setSlot({ day, periodId: period.id });
+              const label = data.filters.periods[data.periods.indexOf(period)] ?? '';
+              setDraft((current) => ({ ...current, period: label }));
+              setStatus(null);
+            }}
           />
-          <DayPeriods lessons={data.dayLessons} />
+          <DayPeriods lessons={dayLessons} />
         </div>
 
         <div className="flex w-full shrink-0 flex-col gap-3 lg:w-[15rem]">
@@ -147,12 +182,17 @@ export function SchedulePage() {
           </div>
 
           <MonthCalendar
-            caption={t('calendar.addLesson')}
             previousLabel={t('calendar.previousMonth')}
             nextLabel={t('calendar.nextMonth')}
+            selectedDay={dateKeyOf(selectedDate)}
+            onSelectDay={(date) => {
+              setSelectedDate(date);
+              setSlot(null);
+            }}
           />
 
           <ScheduleFilters
+            title={t('calendar.addLesson')}
             filters={data.filters}
             value={draft}
             errors={errors}

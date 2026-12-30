@@ -27,6 +27,7 @@ export type ExamDraft = {
 
 /** The create block: المرحلة/الصف, the class and subject combos, the من/الى window, the invigilator. */
 export function ExamFilters({
+  title,
   filters,
   value,
   errors,
@@ -36,6 +37,8 @@ export function ExamFilters({
   onConfirm,
   disabled,
 }: {
+  /** The block's heading, which the calendar used to carry at its foot. */
+  title?: string;
   filters: FilterOptions;
   value: ExamDraft;
   errors: Partial<Record<ExamDraftField, string>>;
@@ -49,6 +52,7 @@ export function ExamFilters({
 
   return (
     <section className="rounded-lg-2 border border-form-box-border bg-white p-4">
+      {title ? <h2 className="mb-2 text-start text-sm font-bold text-text-color">{title}</h2> : null}
       <div className="mb-3 grid grid-cols-2 gap-2">
         <label className="block">
           <span className="mb-1 block text-xs text-text-color">{t('grade')}</span>
@@ -90,27 +94,39 @@ export function ExamFilters({
 
       <label className="mb-3 block">
         <span className="mb-1 block text-xs text-text-color">{t('classLabel')}</span>
-        <input
+        <select
           value={value.className}
           onChange={(event) => onChange('className', event.target.value)}
           onBlur={() => onBlur('className')}
           aria-invalid={errors.className ? true : undefined}
-          placeholder={t('classPlaceholder')}
-          className="w-full rounded-md border border-form-box-border bg-white px-2 py-1.5 text-xs text-text-color"
-        />
+          className="w-full cursor-pointer rounded-md border border-form-box-border bg-white px-2 py-1.5 text-xs text-text-color"
+        >
+          <option value="">{t('classPlaceholder')}</option>
+          {filters.classes.map((option) => (
+            <option key={option} value={option}>
+              {option}
+            </option>
+          ))}
+        </select>
         {errors.className ? <FieldError>{errors.className}</FieldError> : null}
       </label>
 
       <label className="mb-3 block">
         <span className="mb-1 block text-xs text-text-color">{t('subjectLabel')}</span>
-        <input
+        <select
           value={value.subject}
           onChange={(event) => onChange('subject', event.target.value)}
           onBlur={() => onBlur('subject')}
           aria-invalid={errors.subject ? true : undefined}
-          placeholder={t('subjectPlaceholder')}
-          className="w-full rounded-md border border-form-box-border bg-white px-2 py-1.5 text-xs text-text-color"
-        />
+          className="w-full cursor-pointer rounded-md border border-form-box-border bg-white px-2 py-1.5 text-xs text-text-color"
+        >
+          <option value="">{t('subjectPlaceholder')}</option>
+          {filters.subjects.map((option) => (
+            <option key={option} value={option}>
+              {option}
+            </option>
+          ))}
+        </select>
         {errors.subject ? <FieldError>{errors.subject}</FieldError> : null}
       </label>
 
@@ -143,14 +159,20 @@ export function ExamFilters({
 
       <label className="mb-4 block">
         <span className="mb-1 block text-xs text-text-color">{t('invigilatorLabel')}</span>
-        <input
+        <select
           value={value.invigilator}
           onChange={(event) => onChange('invigilator', event.target.value)}
           onBlur={() => onBlur('invigilator')}
           aria-invalid={errors.invigilator ? true : undefined}
-          placeholder={t('invigilatorPlaceholder')}
-          className="w-full rounded-md border border-form-box-border bg-white px-2 py-1.5 text-xs text-text-color"
-        />
+          className="w-full cursor-pointer rounded-md border border-form-box-border bg-white px-2 py-1.5 text-xs text-text-color"
+        >
+          <option value="">{t('invigilatorPlaceholder')}</option>
+          {filters.teachers.map((option) => (
+            <option key={option} value={option}>
+              {option}
+            </option>
+          ))}
+        </select>
         {errors.invigilator ? <FieldError>{errors.invigilator}</FieldError> : null}
       </label>
 
