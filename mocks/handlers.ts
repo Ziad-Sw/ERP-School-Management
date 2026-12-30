@@ -60,17 +60,17 @@ const STUDENT_STAGES: Record<string, string> = {
 };
 
 const TEACHER_ROWS: TeacherListItem[] = [
-  { id: 'tc-1', name: 'أحمد محمد', teacherCode: '703703', subjects: 'JSS 2', specialization: 'Chemistry', email: 'michele.hernandez@example.com', gender: 'male' },
-  { id: 'tc-2', name: 'أحمد محمد', teacherCode: '566558', subjects: 'JSS 3', specialization: 'French', email: 'destinee.butler@example.com', gender: 'male' },
-  { id: 'tc-3', name: 'أحمد محمد', teacherCode: '821464', subjects: 'JSS 3', specialization: 'Maths', email: 'kent.lawson@example.com', gender: 'male' },
-  { id: 'tc-4', name: 'أحمد محمد', teacherCode: '666297', subjects: 'JSS 3', specialization: 'English', email: 'kathar.robert@example.com', gender: 'male' },
-  { id: 'tc-5', name: 'أحمد محمد', teacherCode: '547527', subjects: 'JSS 3', specialization: 'Social studies', email: 'felicia.edelman@example.com', gender: 'male' },
-  { id: 'tc-6', name: 'أحمد محمد', teacherCode: '669982', subjects: 'JSS 3', specialization: 'Geography', email: 'kim.jennings@example.com', gender: 'male' },
-  { id: 'tc-7', name: 'أحمد محمد', teacherCode: '125845', subjects: 'JSS 1', specialization: 'Home economics', email: 'ahmed.ali@example.com', gender: 'male' },
-  { id: 'tc-8', name: 'أحمد محمد', teacherCode: '956862', subjects: 'JSS 3', specialization: 'Physic', email: 'dexter.hart@example.com', gender: 'male' },
-  { id: 'tc-9', name: 'أحمد محمد', teacherCode: '265857', subjects: 'JSS 4', specialization: 'Accounting', email: 'deanna.cortez@example.com', gender: 'male' },
-  { id: 'tc-10', name: 'أحمد محمد', teacherCode: '265128', subjects: 'JSS 4', specialization: 'Physic', email: 'georgia.young@example.com', gender: 'male' },
-  { id: 'tc-11', name: 'أحمد محمد', teacherCode: '965828', subjects: 'JSS 5', specialization: 'English', email: 'jackson.graham@example.com', gender: 'male' },
+  { id: 'tc-1', name: 'مها حسن', teacherCode: '703703', subjects: 'JSS 2', specialization: 'Chemistry', email: 'michele.hernandez@example.com', gender: 'female' },
+  { id: 'tc-2', name: 'دعاء بدوي', teacherCode: '566558', subjects: 'JSS 3', specialization: 'French', email: 'destinee.butler@example.com', gender: 'female' },
+  { id: 'tc-3', name: 'كريم لطفي', teacherCode: '821464', subjects: 'JSS 3', specialization: 'Maths', email: 'kent.lawson@example.com', gender: 'male' },
+  { id: 'tc-4', name: 'كوثر رشدي', teacherCode: '666297', subjects: 'JSS 3', specialization: 'English', email: 'kathar.robert@example.com', gender: 'female' },
+  { id: 'tc-5', name: 'فاطمة عز الدين', teacherCode: '547527', subjects: 'JSS 3', specialization: 'Social studies', email: 'felicia.edelman@example.com', gender: 'female' },
+  { id: 'tc-6', name: 'كمال جابر', teacherCode: '669982', subjects: 'JSS 3', specialization: 'Geography', email: 'kim.jennings@example.com', gender: 'male' },
+  { id: 'tc-7', name: 'أحمد علي', teacherCode: '125845', subjects: 'JSS 1', specialization: 'Home economics', email: 'ahmed.ali@example.com', gender: 'male' },
+  { id: 'tc-8', name: 'ضياء حاتم', teacherCode: '956862', subjects: 'JSS 3', specialization: 'Physic', email: 'dexter.hart@example.com', gender: 'male' },
+  { id: 'tc-9', name: 'دينا قاسم', teacherCode: '265857', subjects: 'JSS 4', specialization: 'Accounting', email: 'deanna.cortez@example.com', gender: 'female' },
+  { id: 'tc-10', name: 'جورجيت يونان', teacherCode: '265128', subjects: 'JSS 4', specialization: 'Physic', email: 'georgia.young@example.com', gender: 'female' },
+  { id: 'tc-11', name: 'جاكي جرجس', teacherCode: '965828', subjects: 'JSS 5', specialization: 'English', email: 'jackson.graham@example.com', gender: 'male' },
 ];
 
 /** The values the artboards show, so every teacher page reads the same. */
