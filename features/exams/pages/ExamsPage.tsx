@@ -118,15 +118,14 @@ export function ExamsPage() {
 
   /** Opens a stored exam in the block, whatever picked it. */
   function openExam(exam: ExamEntry) {
-    const stage = draft.stage || data.filters.stages[0] || '';
-    const grades = data.filters.gradesByStage[stage] ?? data.filters.grades;
     setEditingId(exam.id);
     setSlot({ day: exam.day, periodId: exam.periodId });
     setSelectedDate(dateForDayKey(exam.day));
+    setErrors({});
     setDraft({
       kind: exam.kind,
-      stage,
-      grade: draft.grade || grades[0] || '',
+      stage: exam.stage,
+      grade: exam.grade,
       className: exam.className,
       subject: exam.subject,
       invigilator: exam.invigilator,
@@ -155,6 +154,8 @@ export function ExamsPage() {
       data.periods.find((candidate) => candidate.id === slot?.periodId) ?? data.periods[0];
     const payload = {
       kind: draft.kind,
+      stage: draft.stage,
+      grade: draft.grade,
       className: draft.className,
       subject: draft.subject,
       invigilator: draft.invigilator,

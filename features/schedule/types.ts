@@ -57,6 +57,8 @@ export type ScheduleLesson = {
   id: string;
   day: ScheduleDayKey;
   periodId: string;
+  stage: string;
+  grade: string;
   subject: string;
   teacher: string;
   className: string;
@@ -90,6 +92,8 @@ export type Schedule = {
 };
 
 export type CreateLessonInput = {
+  stage: string;
+  grade: string;
   className: string;
   subject: string;
   period: string;

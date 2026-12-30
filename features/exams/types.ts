@@ -8,6 +8,8 @@ export type ExamEntry = {
   kind: ExamKind;
   day: ScheduleDayKey;
   periodId: string;
+  stage: string;
+  grade: string;
   subject: string;
   className: string;
   invigilator: string;
@@ -40,6 +42,8 @@ export type ExamsBoard = {
 
 export type CreateExamInput = {
   kind: ExamKind;
+  stage: string;
+  grade: string;
   className: string;
   subject: string;
   invigilator: string;

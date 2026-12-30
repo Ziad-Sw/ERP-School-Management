@@ -260,14 +260,14 @@ const SCHEDULE_PERIODS: SchedulePeriod[] = [
 ];
 
 const SCHEDULE_LESSONS: ScheduleLesson[] = [
-  { id: 'ls-1', day: 'saturday', periodId: 'p1', subject: 'الرياضيات', teacher: 'محمد علي', className: 'فصل 1' },
-  { id: 'ls-2', day: 'saturday', periodId: 'p2', subject: 'اللغة العربية', teacher: 'سامي عبد الرحمن', className: 'فصل 1' },
-  { id: 'ls-3', day: 'sunday', periodId: 'p1', subject: 'العلوم', teacher: 'هالة منصور', className: 'فصل 2' },
-  { id: 'ls-4', day: 'sunday', periodId: 'p3', subject: 'الحاسب الالى', teacher: 'رامي شوقي', className: 'فصل 2' },
-  { id: 'ls-5', day: 'monday', periodId: 'p2', subject: 'الدين', teacher: 'نيفين صابر', className: 'فصل 1' },
-  { id: 'ls-6', day: 'tuesday', periodId: 'p4', subject: 'لغة فرنسية', teacher: 'مريم فؤاد', className: 'فصل 3' },
-  { id: 'ls-7', day: 'wednesday', periodId: 'p1', subject: 'مهارات مهنية', teacher: 'طارق العدل', className: 'فصل 3' },
-  { id: 'ls-8', day: 'thursday', periodId: 'p2', subject: 'الرياضيات', teacher: 'محمد علي', className: 'فصل 2' },
+  { id: 'ls-1', day: 'saturday', periodId: 'p1', stage: 'المرحلة الإعدادية', grade: 'الأول الإعدادي', subject: 'الرياضيات', teacher: 'محمد علي', className: 'فصل 1' },
+  { id: 'ls-2', day: 'saturday', periodId: 'p2', stage: 'المرحلة الإعدادية', grade: 'الأول الإعدادي', subject: 'اللغة العربية', teacher: 'سامي عبد الرحمن', className: 'فصل 1' },
+  { id: 'ls-3', day: 'sunday', periodId: 'p1', stage: 'المرحلة الإعدادية', grade: 'الثاني الإعدادي', subject: 'العلوم', teacher: 'هالة منصور', className: 'فصل 2' },
+  { id: 'ls-4', day: 'sunday', periodId: 'p3', stage: 'المرحلة الثانوية', grade: 'الأول الثانوي', subject: 'الحاسب الالى', teacher: 'رانيا شوقي', className: 'فصل 2' },
+  { id: 'ls-5', day: 'monday', periodId: 'p2', stage: 'المرحلة الثانوية', grade: 'الثاني الثانوي', subject: 'الدين', teacher: 'مدحت علي', className: 'فصل 1' },
+  { id: 'ls-6', day: 'tuesday', periodId: 'p4', stage: 'المرحلة الإعدادية', grade: 'الثالث الإعدادي', subject: 'لغة فرنسية', teacher: 'محمد علي', className: 'فصل 3' },
+  { id: 'ls-7', day: 'wednesday', periodId: 'p1', stage: 'المرحلة الإعدادية', grade: 'الثاني الإعدادي', subject: 'مهارات مهنية', teacher: 'هالة منصور', className: 'فصل 3' },
+  { id: 'ls-8', day: 'thursday', periodId: 'p2', stage: 'المرحلة الثانوية', grade: 'الثالث الثانوي', subject: 'الرياضيات', teacher: 'سامي عبد الرحمن', className: 'فصل 2' },
 ];
 
 /**
@@ -310,12 +310,12 @@ const ADMIN_PROFILE: AdminProfile = {
 };
 
 const EXAM_ENTRIES: ExamEntry[] = [
-  { id: 'ex-1', kind: 'exam', day: 'saturday', periodId: 'p1', subject: 'الرياضيات', className: 'فصل 1', invigilator: 'محمد علي', startsAt: '08:00', endsAt: '08:49' },
-  { id: 'ex-2', kind: 'revision', day: 'sunday', periodId: 'p2', subject: 'اللغة العربية', className: 'فصل 2', invigilator: 'سامي عبد الرحمن', startsAt: '09:00', endsAt: '09:49' },
-  { id: 'ex-3', kind: 'exam', day: 'monday', periodId: 'p3', subject: 'العلوم', className: 'فصل 1', invigilator: 'هالة منصور', startsAt: '09:50', endsAt: '10:39' },
-  { id: 'ex-4', kind: 'revision', day: 'tuesday', periodId: 'p1', subject: 'الحاسب الآلي', className: 'فصل 3', invigilator: 'رانيا شوقي', startsAt: '08:00', endsAt: '08:49' },
-  { id: 'ex-5', kind: 'exam', day: 'wednesday', periodId: 'p4', subject: 'الدين', className: 'فصل 2', invigilator: 'مدحت علي', startsAt: '10:40', endsAt: '11:29' },
-  { id: 'ex-6', kind: 'exam', day: 'thursday', periodId: 'p2', subject: 'لغة فرنسية', className: 'فصل 3', invigilator: 'محمد علي', startsAt: '09:00', endsAt: '09:49' },
+  { id: 'ex-1', kind: 'exam', day: 'saturday', periodId: 'p1', stage: 'المرحلة الإعدادية', grade: 'الأول الإعدادي', subject: 'الرياضيات', className: 'فصل 1', invigilator: 'محمد علي', startsAt: '08:00', endsAt: '08:49' },
+  { id: 'ex-2', kind: 'revision', day: 'sunday', periodId: 'p2', stage: 'المرحلة الإعدادية', grade: 'الثاني الإعدادي', subject: 'اللغة العربية', className: 'فصل 2', invigilator: 'سامي عبد الرحمن', startsAt: '09:00', endsAt: '09:49' },
+  { id: 'ex-3', kind: 'exam', day: 'monday', periodId: 'p3', stage: 'المرحلة الثانوية', grade: 'الأول الثانوي', subject: 'العلوم', className: 'فصل 1', invigilator: 'هالة منصور', startsAt: '09:50', endsAt: '10:39' },
+  { id: 'ex-4', kind: 'revision', day: 'tuesday', periodId: 'p1', stage: 'المرحلة الإعدادية', grade: 'الثالث الإعدادي', subject: 'الحاسب الآلي', className: 'فصل 3', invigilator: 'رانيا شوقي', startsAt: '08:00', endsAt: '08:49' },
+  { id: 'ex-5', kind: 'exam', day: 'wednesday', periodId: 'p4', stage: 'المرحلة الثانوية', grade: 'الثاني الثانوي', subject: 'الدين', className: 'فصل 2', invigilator: 'مدحت علي', startsAt: '10:40', endsAt: '11:29' },
+  { id: 'ex-6', kind: 'exam', day: 'thursday', periodId: 'p2', stage: 'المرحلة الثانوية', grade: 'الثالث الثانوي', subject: 'لغة فرنسية', className: 'فصل 3', invigilator: 'محمد علي', startsAt: '09:00', endsAt: '09:49' },
 ];
 
 const DAY_EXAMS: DayExam[] = [
@@ -1030,6 +1030,8 @@ export const handlers = [
       id: `ls-${SCHEDULE_LESSONS.length + 1}`,
       day: body.day as ScheduleDayKey,
       periodId: body.periodId as string,
+      stage: body.stage?.trim() || SCHEDULE_FILTERS.stages[0],
+      grade: body.grade?.trim() || SCHEDULE_FILTERS.grades[0],
       subject: body.subject!.trim(),
       teacher: body.teacher!.trim(),
       className: body.className!.trim(),
@@ -1287,6 +1289,8 @@ export const handlers = [
       kind: body.kind as ExamEntry['kind'],
       day: body.day as ScheduleDayKey,
       periodId: body.periodId as string,
+      stage: body.stage?.trim() || SCHEDULE_FILTERS.stages[0],
+      grade: body.grade?.trim() || SCHEDULE_FILTERS.grades[0],
       subject: body.subject!.trim(),
       className: body.className!.trim(),
       invigilator: body.invigilator!.trim(),

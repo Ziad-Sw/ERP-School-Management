@@ -111,14 +111,13 @@ export function SchedulePage() {
   /** Opens a stored lesson in the block, whatever picked it. */
   function openLesson(lesson: ScheduleLesson) {
     const period = data.periods.find((candidate) => candidate.id === lesson.periodId);
-    const stage = draft.stage || data.filters.stages[0] || '';
-    const grades = data.filters.gradesByStage[stage] ?? data.filters.grades;
     setEditingId(lesson.id);
     setSlot({ day: lesson.day, periodId: lesson.periodId });
     setSelectedDate(dateForDayKey(lesson.day));
+    setErrors({});
     setDraft({
-      stage,
-      grade: draft.grade || grades[0] || '',
+      stage: lesson.stage,
+      grade: lesson.grade,
       className: lesson.className,
       subject: lesson.subject,
       period: period ? (data.filters.periods[data.periods.indexOf(period)] ?? '') : '',
@@ -145,6 +144,8 @@ export function SchedulePage() {
     const period =
       data.periods.find((candidate) => candidate.id === slot?.periodId) ?? data.periods[0];
     const payload = {
+      stage: draft.stage,
+      grade: draft.grade,
       className: draft.className,
       subject: draft.subject,
       period: draft.period,
