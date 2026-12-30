@@ -9,17 +9,23 @@ export interface ProfileFieldProps {
   icon: ReactNode;
   label: string;
   value?: string;
+  /** Replaces the plain value text, for boxes that hold a pill or other node. */
+  valueNode?: ReactNode;
   /** The academic card renders its boxes as link rows with a trailing chevron. */
   onOpen?: () => void;
 }
 
 /** One read-only label/value box, measured from frames 3-19969 and 3-20200. */
-export function ProfileField({ icon, label, value, onOpen }: ProfileFieldProps) {
+export function ProfileField({ icon, label, value, valueNode, onOpen }: ProfileFieldProps) {
   const content = (
     <>
       <span className="text-brand-500">{icon}</span>
       <span className="text-sm font-bold text-text-color">{label}</span>
-      {value !== undefined && <span className="ms-auto text-sm text-gray">{value}</span>}
+      {valueNode !== undefined ? (
+        <span className="ms-auto">{valueNode}</span>
+      ) : (
+        value !== undefined && <span className="ms-auto text-sm text-gray">{value}</span>
+      )}
       {onOpen && <ChevronLeft size={16} aria-hidden="true" className="ms-auto text-gray" />}
     </>
   );

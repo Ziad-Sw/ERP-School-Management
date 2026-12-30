@@ -98,6 +98,8 @@ export function EditField({
 
 export interface EditCardProps {
   title: string;
+  /** Fields per row; the enrollment cards are laid out in two or three columns. */
+  columns?: 2 | 3;
   saveLabel: string;
   cancelLabel: string;
   savedLabel: string;
@@ -113,6 +115,7 @@ export interface EditCardProps {
 /** A titled card with إلغاء + حفظ التعديل at its bottom inline end (frame 3-20200). */
 export function EditCard({
   title,
+  columns = 3,
   saveLabel,
   cancelLabel,
   savedLabel,
@@ -127,7 +130,14 @@ export function EditCard({
   return (
     <section className="rounded-lg-2 border border-stroke bg-white p-6 shadow-card">
       <h2 className="mb-5 text-start text-xl font-bold text-text-color">{title}</h2>
-      <div className="grid gap-4 lg:grid-cols-2 xl:grid-cols-3">{children}</div>
+      <div
+        className={cn(
+          'grid gap-4 lg:grid-cols-2',
+          columns === 3 && 'xl:grid-cols-3'
+        )}
+      >
+        {children}
+      </div>
       <div className="mt-5 flex flex-wrap items-center justify-end gap-2">
         {error ? <p className="me-auto text-sm text-error-500">{error}</p> : null}
         {saved && !error ? <p className="me-auto text-sm text-brand-500">{savedLabel}</p> : null}

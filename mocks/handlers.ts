@@ -3,8 +3,10 @@ import { http, HttpResponse, delay } from 'msw';
 import type { ApiErrorBody, AuthSession } from '@/features/login/types';
 import type { MeetingRequest } from '@/features/dashboard/types';
 import type {
+  Enrollment,
   StudentListItem,
   StudentProfile,
+  UpdateEnrollmentInput,
   UpdateStudentInput,
 } from '@/features/students/types';
 
@@ -171,6 +173,69 @@ function buildStudentProfile(row: StudentListItem): StudentProfile {
       studyYears: '',
     },
   };
+}
+
+const ENROLLMENTS: Record<string, Enrollment> = {};
+
+function buildEnrollment(row: StudentListItem): Enrollment {
+  const cached = ENROLLMENTS[row.id];
+  if (cached) return cached;
+
+  const enrollment: Enrollment = {
+    studentId: row.id,
+    studentName: row.name,
+    grade: row.grade,
+    status: row.enrollmentStatus,
+    history: [
+      {
+        id: `${row.id}-enr-1`,
+        grade: row.grade,
+        year: '2024 / 2025',
+        status: row.enrollmentStatus,
+        absenceDays: 4,
+      },
+    ],
+    summary: {
+      enrollmentNumber: '20250847',
+      type: 'تحويل',
+      officer: 'سارة أحمد',
+      status: row.enrollmentStatus,
+      date: '1 سبتمبر 2024',
+    },
+    exceptions: {
+      deviceDiscount: '10%',
+      excellenceDiscount: '5%',
+      exemptions: 'لا توجد إعفاءات مطبقة',
+      suspension: 'القيد نشط - لا توجد عمليات تعليق',
+      notes: 'الطالب محول من مدرسة النور الاعدادية، يحتاج متابعة خاصة للتأقلم مع النظام الجديد',
+    },
+    track: {
+      joinYear: '2022',
+      currentYear: '2024 / 2025',
+      currentGrade: 'الصف الاول الاعدادي',
+      graduationYear: '2028',
+      remainingYears: '4 سنوات',
+    },
+    fees: {
+      total: 12000,
+      paid: 8000,
+      remaining: 4000,
+      paymentStatus: 'partial',
+      lastPaymentDate: '1 نوفمبر 2025',
+      nextDueDate: '15 يناير 2026',
+    },
+  };
+
+  ENROLLMENTS[row.id] = enrollment;
+  return enrollment;
+}
+
+function setEnrollmentStatus(enrollment: Enrollment, status: Enrollment['status']) {
+  enrollment.status = status;
+  enrollment.summary.status = status;
+  enrollment.history = enrollment.history.map((row) => ({ ...row, status }));
+  enrollment.exceptions.suspension =
+    status === 'suspended' ? 'القيد موقوف - تم إيقاف القيد' : 'القيد نشط - لا توجد عمليات تعليق';
 }
 
 export const handlers = [
@@ -463,6 +528,69 @@ export const handlers = [
       },
       { status: 201 }
     );
+  }),
+
+  http.get('/api/students/:id/enrollment', async ({ params }) => {
+    await delay(300);
+    const row = STUDENT_ROWS.find((item) => item.id === params.id);
+    if (!row) return HttpResponse.json({ message: 'Not found' }, { status: 404 });
+
+    return HttpResponse.json({ data: buildEnrollment(row) });
+  }),
+
+  http.patch('/api/students/:id/enrollment', async ({ params, request }) => {
+    await delay(400);
+    const row = STUDENT_ROWS.find((item) => item.id === params.id);
+    if (!row) return HttpResponse.json({ message: 'Not found' }, { status: 404 });
+
+    const input = (await request.json()) as UpdateEnrollmentInput;
+    const enrollment = buildEnrollment(row);
+
+    if (input.record) {
+      const grade = input.record.grade ?? row.grade;
+      const year = input.record.year ?? enrollment.track.currentYear;
+      row.grade = grade;
+      enrollment.grade = grade;
+      enrollment.history = enrollment.history.map((item, index) =>
+        index === 0 ? { ...item, grade, year } : item
+      );
+    }
+    if (input.summary) {
+      enrollment.summary = { ...enrollment.summary, ...input.summary };
+    }
+    if (input.exceptions) {
+      enrollment.exceptions = { ...enrollment.exceptions, ...input.exceptions };
+    }
+    if (input.track) {
+      enrollment.track = { ...enrollment.track, ...input.track };
+    }
+
+    return HttpResponse.json({ data: enrollment });
+  }),
+
+  http.post('/api/students/:id/enrollment/stop', async ({ params }) => {
+    await delay(400);
+    const row = STUDENT_ROWS.find((item) => item.id === params.id);
+    if (!row) return HttpResponse.json({ message: 'Not found' }, { status: 404 });
+
+    const enrollment = buildEnrollment(row);
+    setEnrollmentStatus(enrollment, 'suspended');
+    row.enrollmentStatus = 'suspended';
+
+    return HttpResponse.json({ data: enrollment });
+  }),
+
+  http.post('/api/students/:id/notices', async ({ params, request }) => {
+    await delay(400);
+    const row = STUDENT_ROWS.find((item) => item.id === params.id);
+    if (!row) return HttpResponse.json({ message: 'Not found' }, { status: 404 });
+
+    const payload = (await request.json()) as { message?: string };
+    if (!payload.message?.trim()) {
+      return errorResponse(400, 'VALIDATION_ERROR', 'A message is required');
+    }
+
+    return HttpResponse.json({ data: { ok: true } }, { status: 201 });
   }),
 
   http.post('/api/students/import', async ({ request }) => {

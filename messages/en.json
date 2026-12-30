@@ -428,6 +428,127 @@
       "failed": "Could not save",
       "loading": "Loading student data...",
       "notFound": "No student with this id"
+    },
+    "enrollment": {
+      "title": "Enrollment management",
+      "subtitle": "{name} - {grade}",
+      "loading": "Loading the enrollment...",
+      "notFound": "No enrollment for this student",
+      "actions": {
+        "add": "Add",
+        "import": "Import"
+      },
+      "available": "Available actions",
+      "buttons": {
+        "edit": "Edit enrollment data",
+        "payment": "Record a payment",
+        "print": "Print enrollment data",
+        "stop": "Stop enrollment"
+      },
+      "paymentPending": "Recording payments opens once the finance section is built.",
+      "history": {
+        "title": "Enrollment history",
+        "columns": {
+          "grade": "Grade",
+          "year": "Study year",
+          "status": "Enrollment status",
+          "absence": "Absence days"
+        },
+        "empty": "No enrollment history"
+      },
+      "summary": {
+        "title": "Enrollment summary",
+        "number": "Enrollment number",
+        "type": "Enrollment type",
+        "officer": "Enrollment officer",
+        "status": "Enrollment status",
+        "date": "Enrollment date"
+      },
+      "exceptions": {
+        "title": "Exceptions and administrative decisions",
+        "discounts": "Discounts",
+        "deviceDiscount": "Device discount",
+        "excellenceDiscount": "Academic excellence discount",
+        "exemptions": "Exemptions",
+        "suspension": "Enrollment hold",
+        "notes": "Administrative notes"
+      },
+      "track": {
+        "title": "Academic timeline",
+        "joinYear": "Year joined the school",
+        "currentYear": "Current study year",
+        "currentGrade": "Current grade and stage",
+        "graduationYear": "Expected graduation year",
+        "remainingYears": "Remaining years"
+      },
+      "fees": {
+        "title": "Tuition summary",
+        "total": "Total tuition",
+        "paid": "Amount paid",
+        "remaining": "Amount remaining",
+        "paymentStatus": "Payment status",
+        "lastPayment": "Last payment date",
+        "nextDue": "Next due date",
+        "currency": "EGP",
+        "statuses": {
+          "paid": "Paid",
+          "partial": "Partially paid",
+          "unpaid": "Unpaid"
+        }
+      },
+      "stopDialog": {
+        "title": "Are you sure you want to stop this student's enrollment?",
+        "body": "Stopping the enrollment ends the student's access and sends a notice to the students about it.",
+        "confirm": "Stop enrollment",
+        "cancel": "Cancel",
+        "failed": "Could not stop the enrollment. Try again."
+      },
+      "enrollmentEdit": {
+        "title": "Edit enrollment",
+        "loading": "Loading the enrollment...",
+        "notFound": "No enrollment for this student",
+        "save": "Save changes",
+        "cancel": "Cancel",
+        "saved": "Changes saved",
+        "failed": "Could not save the changes",
+        "cards": {
+          "record": "Enrollment record",
+          "summary": "Enrollment summary",
+          "exceptions": "Exceptions and administrative decisions",
+          "track": "Academic timeline"
+        },
+        "groups": {
+          "discounts": "Discounts",
+          "exemptions": "Exemptions",
+          "notes": "Administrative notes"
+        },
+        "fields": {
+          "grade": "Grade",
+          "year": "Study year",
+          "number": "Enrollment number",
+          "date": "Enrollment date",
+          "type": "Enrollment type",
+          "officer": "Enrollment officer",
+          "deviceDiscount": "Device discount",
+          "excellenceDiscount": "Academic excellence discount",
+          "exemptions": "Exemptions",
+          "notes": "Administrative notes",
+          "joinYear": "Year joined the school",
+          "currentGrade": "Current grade and stage",
+          "remainingYears": "Remaining years",
+          "currentYear": "Current study year",
+          "graduationYear": "Expected graduation year"
+        }
+      },
+      "notice": {
+        "title": "Send a notice to the student and guardian",
+        "placeholder": "Write the notice...",
+        "send": "Send",
+        "cancel": "Cancel",
+        "close": "Close",
+        "failed": "Could not send the notice. Try again.",
+        "empty": "Write the notice first"
+      }
     }
   }
 }

@@ -72,6 +72,7 @@ export function StudentProfilePage({ studentId }: { studentId: string }) {
   }
 
   const editHref = () => router.push(`/students/${profile.id}/edit`);
+  const enrollmentHref = () => router.push(`/students/${profile.id}/enrollment`);
   const notifyHref = () => router.push(`/students/${profile.id}/notify`);
 
   return (
@@ -155,10 +156,10 @@ export function StudentProfilePage({ studentId }: { studentId: string }) {
       </ProfileCard>
 
       <ProfileCard title={t('cards.academic')} editLabel={t('edit')} onEdit={editHref}>
-        <ProfileField icon={<List size={18} />} label={t('fields.subjectsAndGrades')} onOpen={editHref} />
-        <ProfileField icon={<Percent size={18} />} label={t('fields.percentage')} onOpen={editHref} />
-        <ProfileField icon={<GraduationCap size={18} />} label={t('fields.level')} onOpen={editHref} />
-        <ProfileField icon={<CalendarDays size={18} />} label={t('fields.studyYears')} onOpen={editHref} />
+        <ProfileField icon={<List size={18} />} label={t('fields.subjectsAndGrades')} onOpen={enrollmentHref} />
+        <ProfileField icon={<Percent size={18} />} label={t('fields.percentage')} onOpen={enrollmentHref} />
+        <ProfileField icon={<GraduationCap size={18} />} label={t('fields.level')} onOpen={enrollmentHref} />
+        <ProfileField icon={<CalendarDays size={18} />} label={t('fields.studyYears')} onOpen={enrollmentHref} />
       </ProfileCard>
     </div>
   );

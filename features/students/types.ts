@@ -166,3 +166,89 @@ export interface UpdateStudentInput {
   mother?: Partial<GuardianInfo>;
   health?: Partial<HealthInfo>;
 }
+
+/** Enrollment record page (frame قيد الطالب, node 3-20968). */
+export interface EnrollmentHistoryRow {
+  id: string;
+  grade: string;
+  year: string;
+  status: EnrollmentStatus;
+  absenceDays: number;
+}
+
+export interface EnrollmentSummary {
+  enrollmentNumber: string;
+  type: string;
+  officer: string;
+  status: EnrollmentStatus;
+  date: string;
+}
+
+export interface EnrollmentExceptions {
+  deviceDiscount: string;
+  excellenceDiscount: string;
+  exemptions: string;
+  suspension: string;
+  notes: string;
+}
+
+export interface EnrollmentTrack {
+  joinYear: string;
+  currentYear: string;
+  currentGrade: string;
+  graduationYear: string;
+  remainingYears: string;
+}
+
+export type PaymentStatus = 'paid' | 'partial' | 'unpaid';
+
+export interface EnrollmentFees {
+  total: number;
+  paid: number;
+  remaining: number;
+  paymentStatus: PaymentStatus;
+  lastPaymentDate: string;
+  nextDueDate: string;
+}
+
+export interface Enrollment {
+  studentId: string;
+  studentName: string;
+  grade: string;
+  status: EnrollmentStatus;
+  history: EnrollmentHistoryRow[];
+  summary: EnrollmentSummary;
+  exceptions: EnrollmentExceptions;
+  track: EnrollmentTrack;
+  fees: EnrollmentFees;
+}
+
+/** Flat values backing the enrollment edit page (frame تعديل قيد الطالب, node 3-21224). */
+export interface EnrollmentEditValues {
+  grade: string;
+  year: string;
+  enrollmentNumber: string;
+  enrollmentDate: string;
+  type: string;
+  officer: string;
+  deviceDiscount: string;
+  excellenceDiscount: string;
+  exemptions: string;
+  notes: string;
+  joinYear: string;
+  currentGrade: string;
+  remainingYears: string;
+  currentYear: string;
+  graduationYear: string;
+}
+
+/** One card of the enrollment edit page; each card saves on its own. */
+export type EnrollmentCardKey = 'record' | 'summary' | 'exceptions' | 'track';
+
+/** PATCH body sent by the enrollment edit page; only the card being saved is included. */
+export interface UpdateEnrollmentInput {
+  record?: { grade?: string; year?: string };
+  summary?: Partial<Omit<EnrollmentSummary, 'status'>>;
+  exceptions?: Partial<EnrollmentExceptions>;
+  track?: Partial<EnrollmentTrack>;
+}

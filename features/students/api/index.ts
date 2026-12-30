@@ -3,12 +3,16 @@ import { apiClient } from '@/lib/api/client';
 import type {
   ApiEnvelope,
   CreateStudentPayload,
+  Enrollment,
+  EnrollmentCardKey,
+  EnrollmentEditValues,
   PaginatedStudents,
   Student,
   StudentEditValues,
   StudentFormValues,
   StudentProfile,
   StudentsQuery,
+  UpdateEnrollmentInput,
   UpdateStudentInput,
 } from '../types';
 
@@ -127,6 +131,104 @@ export async function updateStudent(
   const res = await apiClient<ApiEnvelope<StudentProfile>>(`/students/${id}`, {
     method: 'PATCH',
     body: input,
+  });
+  return res.data;
+}
+
+export async function getEnrollment(studentId: string): Promise<Enrollment> {
+  const res = await apiClient<ApiEnvelope<Enrollment>>(`/students/${studentId}/enrollment`);
+  return res.data;
+}
+
+/** Seeds the enrollment edit page's drafts from the record it already loaded. */
+export function toEnrollmentEditValues(enrollment: Enrollment): EnrollmentEditValues {
+  return {
+    grade: enrollment.history[0]?.grade ?? enrollment.grade,
+    year: enrollment.history[0]?.year ?? enrollment.track.currentYear,
+    enrollmentNumber: enrollment.summary.enrollmentNumber,
+    enrollmentDate: enrollment.summary.date,
+    type: enrollment.summary.type,
+    officer: enrollment.summary.officer,
+    deviceDiscount: enrollment.exceptions.deviceDiscount,
+    excellenceDiscount: enrollment.exceptions.excellenceDiscount,
+    exemptions: enrollment.exceptions.exemptions,
+    notes: enrollment.exceptions.notes,
+    joinYear: enrollment.track.joinYear,
+    currentGrade: enrollment.track.currentGrade,
+    remainingYears: enrollment.track.remainingYears,
+    currentYear: enrollment.track.currentYear,
+    graduationYear: enrollment.track.graduationYear,
+  };
+}
+
+/** Picks only the card being saved, so one card never overwrites another. */
+export function toUpdateEnrollmentInput(
+  card: EnrollmentCardKey,
+  values: EnrollmentEditValues
+): UpdateEnrollmentInput {
+  switch (card) {
+    case 'record':
+      return { record: { grade: values.grade.trim(), year: values.year.trim() } };
+    case 'summary':
+      return {
+        summary: {
+          enrollmentNumber: values.enrollmentNumber.trim(),
+          date: values.enrollmentDate.trim(),
+          type: values.type.trim(),
+          officer: values.officer.trim(),
+        },
+      };
+    case 'exceptions':
+      return {
+        exceptions: {
+          deviceDiscount: values.deviceDiscount.trim(),
+          excellenceDiscount: values.excellenceDiscount.trim(),
+          exemptions: values.exemptions.trim(),
+          notes: values.notes.trim(),
+        },
+      };
+    case 'track':
+      return {
+        track: {
+          joinYear: values.joinYear.trim(),
+          currentGrade: values.currentGrade.trim(),
+          remainingYears: values.remainingYears.trim(),
+          currentYear: values.currentYear.trim(),
+          graduationYear: values.graduationYear.trim(),
+        },
+      };
+  }
+}
+
+/** Saves one card of the enrollment edit page and returns the refreshed record. */
+export async function updateEnrollment(
+  studentId: string,
+  input: UpdateEnrollmentInput
+): Promise<Enrollment> {
+  const res = await apiClient<ApiEnvelope<Enrollment>>(`/students/${studentId}/enrollment`, {
+    method: 'PATCH',
+    body: input,
+  });
+  return res.data;
+}
+
+/** Frame اجراء القيد (node 3-21479): suspends the student's enrollment. */
+export async function stopEnrollment(studentId: string): Promise<Enrollment> {
+  const res = await apiClient<ApiEnvelope<Enrollment>>(
+    `/students/${studentId}/enrollment/stop`,
+    { method: 'POST' }
+  );
+  return res.data;
+}
+
+/** Frame إرسال إشعار (node 3-20958): sends a notice to the student and guardian. */
+export async function sendStudentNotice(
+  studentId: string,
+  message: string
+): Promise<{ ok: true }> {
+  const res = await apiClient<ApiEnvelope<{ ok: true }>>(`/students/${studentId}/notices`, {
+    method: 'POST',
+    body: { message },
   });
   return res.data;
 }
