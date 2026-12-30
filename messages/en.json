@@ -717,7 +717,6 @@
       "fullName": "Employee name",
       "birthDate": "Date of birth",
       "gender": "Gender",
-      "subject": "Subject",
       "nationalId": "National id",
       "employeeCode": "Employee code (ID)",
       "nationality": "Nationality",
@@ -744,7 +743,8 @@
       "certificates": "Certificates",
       "experienceYears": "Years of experience",
       "certificatesFile": "Professional certificates",
-      "qualificationFile": "Qualification file"
+      "qualificationFile": "Qualification file",
+      "department": "Subject"
     },
     "list": {
       "title": "Employee list",
@@ -818,6 +818,11 @@
       "errors": {
         "required": "This field is required",
         "saveFailed": "Could not save, try again"
+      },
+      "cards": {
+        "personal": "Personal data :",
+        "job": "Job data :",
+        "academic": "Academic data :"
       }
     },
     "notice": {

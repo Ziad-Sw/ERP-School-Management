@@ -717,7 +717,6 @@
       "fullName": "اسم الموظف",
       "birthDate": "تاريخ الميلاد",
       "gender": "الجنس",
-      "subject": "القسم",
       "nationalId": "رقم الهوية",
       "employeeCode": "الرقم التعريفي (ID)",
       "nationality": "الجنسية",
@@ -744,7 +743,8 @@
       "certificates": "الشهادات",
       "experienceYears": "عدد سنوات الخبرة",
       "certificatesFile": "الشهادات المهنية المدرجة",
-      "qualificationFile": "ارفاق ملف (المؤهل)"
+      "qualificationFile": "ارفاق ملف (المؤهل)",
+      "department": "القسم"
     },
     "list": {
       "title": "قائمة الموظفين",
@@ -818,6 +818,11 @@
       "errors": {
         "required": "هذا الحقل مطلوب",
         "saveFailed": "تعذر حفظ البيانات، حاول مرة أخرى"
+      },
+      "cards": {
+        "personal": "البيانات الشخصية :",
+        "job": "البيانات الوظيفية :",
+        "academic": "البيانات العلمية :"
       }
     },
     "notice": {

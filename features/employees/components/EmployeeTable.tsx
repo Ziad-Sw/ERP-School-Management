@@ -22,7 +22,7 @@ export function EmployeeTable({
   onView: (employee: EmployeeListItem) => void;
 }) {
   const t = useTranslations('Employees.list');
-  const tEmployee = useTranslations('Employee');
+  const tEmployee = useTranslations('Employees');
 
   const columns = [
     t('columns.name'),
