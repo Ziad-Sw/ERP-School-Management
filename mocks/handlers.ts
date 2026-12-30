@@ -15,6 +15,12 @@ import type {
   TeacherProfile,
   UpdateTeacherInput,
 } from '@/features/teachers/types';
+import type {
+  CreateEmployeePayload,
+  EmployeeListItem,
+  EmployeeProfile,
+  UpdateEmployeeInput,
+} from '@/features/employees/types';
 
 const MOCK_USERS = [
   {
@@ -122,6 +128,72 @@ function buildTeacherProfile(row: TeacherListItem): TeacherProfile {
   };
 
   TEACHER_PROFILES[row.id] = profile;
+  return profile;
+}
+
+const EMPLOYEE_ROWS: EmployeeListItem[] = [
+  { id: 'st-1', name: 'سامي عبد الرحمن', employeeCode: '300101', department: 'إدارة شؤون الطلاب', specialization: 'Chemistry', email: 'employee1@example.com', gender: 'female' },
+  { id: 'st-2', name: 'هالة منصور', employeeCode: '300102', department: 'الحسابات', specialization: 'French', email: 'employee2@example.com', gender: 'female' },
+  { id: 'st-3', name: 'رامي شوقي', employeeCode: '300103', department: 'شؤون الموظفين', specialization: 'Maths', email: 'employee3@example.com', gender: 'male' },
+  { id: 'st-4', name: 'نيفين صابر', employeeCode: '300104', department: 'السكرتارية', specialization: 'English', email: 'employee4@example.com', gender: 'female' },
+  { id: 'st-5', name: 'طارق العدل', employeeCode: '300105', department: 'المشتريات', specialization: 'Social studies', email: 'employee5@example.com', gender: 'female' },
+  { id: 'st-6', name: 'مريم فؤاد', employeeCode: '300106', department: 'المكتبة', specialization: 'Geography', email: 'employee6@example.com', gender: 'male' },
+  { id: 'st-7', name: 'عمرو سليم', employeeCode: '300107', department: 'الأمن والسلامة', specialization: 'Home economics', email: 'employee7@example.com', gender: 'male' },
+  { id: 'st-8', name: 'سلمى نجيب', employeeCode: '300108', department: 'العلاقات العامة', specialization: 'Physic', email: 'employee8@example.com', gender: 'male' },
+  { id: 'st-9', name: 'حاتم فتحي', employeeCode: '300109', department: 'تكنولوجيا المعلومات', specialization: 'Accounting', email: 'employee9@example.com', gender: 'female' },
+  { id: 'st-10', name: 'إيمان راضي', employeeCode: '300110', department: 'الرعاية الطبية', specialization: 'Physic', email: 'employee10@example.com', gender: 'female' },
+  { id: 'st-11', name: 'شريف كامل', employeeCode: '300111', department: 'النقل المدرسي', specialization: 'English', email: 'employee11@example.com', gender: 'male' },
+];
+
+/** The values the artboards show, so every employee page reads the same. */
+const EMPLOYEE_PROFILES: Record<string, EmployeeProfile> = {};
+
+function buildEmployeeProfile(row: EmployeeListItem): EmployeeProfile {
+  const cached = EMPLOYEE_PROFILES[row.id];
+  if (cached) return cached;
+
+  const profile: EmployeeProfile = {
+    id: row.id,
+    personal: {
+      fullName: row.name,
+      birthDate: '16/5/1995',
+      gender: row.gender,
+      department: 'عربي',
+      nationalId: '5583256342020',
+      employeeCode: '33087623252',
+      nationality: 'مصري',
+      religion: 'مسلم',
+      bloodType: 'O+',
+      password: '12345678',
+      email: 'ahmed@gmail.com',
+      phone: '01225363863',
+    },
+    job: {
+      hireDate: '8/6/2015',
+      academicRank: 'عضو هيئة تدريس',
+      monthlyLeaves: '8',
+      extraHour: '50',
+      classes: '5',
+      baseDay: '500',
+      salary: '5500',
+      bonus: '5',
+      workHours: '8',
+      deduction: '200',
+      contractEndDate: '9/6/2026',
+    },
+    academic: {
+      qualification: 'بكالوريوس تربية علوم',
+      university: 'عين شمس',
+      languages: 'لغة انجليزية',
+      gpa: 'A+',
+      certificates: '3',
+      experienceYears: '5',
+      certificatesFile: 'الشهادات-المهنية.pdf',
+      qualificationFile: 'ملف-المؤهل.pdf',
+    },
+  };
+
+  EMPLOYEE_PROFILES[row.id] = profile;
   return profile;
 }
 
@@ -429,7 +501,7 @@ export const handlers = [
           { day: 'wed', maleCount: 420, femaleCount: 360 },
           { day: 'thu', maleCount: 300, femaleCount: 260 },
         ],
-        staffPerformance: { percent: 75, count: 421 },
+        employeePerformance: { percent: 75, count: 421 },
         teacherEngagement: { percent: 68, count: 560 },
       },
     });
@@ -765,6 +837,115 @@ export const handlers = [
 
   http.post('/api/teachers/notices', async ({ request }) => {
     await delay(400);
+    const payload = (await request.json()) as { message?: string };
+    if (!payload.message?.trim()) {
+      return errorResponse(400, 'VALIDATION_ERROR', 'A message is required');
+    }
+
+    return HttpResponse.json({ data: { ok: true } }, { status: 201 });
+  }),
+
+  http.get('/api/employee', async ({ request }) => {
+    await delay(400);
+    const url = new URL(request.url);
+    const search = (url.searchParams.get('search') ?? '').trim().toLowerCase();
+    const page = Number(url.searchParams.get('page') ?? '1');
+    const pageSize = Number(url.searchParams.get('pageSize') ?? '100');
+
+    let rows = EMPLOYEE_ROWS;
+    if (search) {
+      rows = rows.filter(
+        (row) =>
+          row.name.toLowerCase().includes(search) ||
+          row.employeeCode.includes(search) ||
+          row.email.toLowerCase().includes(search)
+      );
+    }
+
+    const total = rows.length;
+    const totalPages = Math.max(1, Math.ceil(total / pageSize));
+    const start = (page - 1) * pageSize;
+
+    return HttpResponse.json({
+      data: {
+        items: rows.slice(start, start + pageSize),
+        total,
+        page,
+        pageSize,
+        totalPages,
+      },
+    });
+  }),
+
+  http.get('/api/employee/:id', async ({ params }) => {
+    await delay(300);
+    const row = EMPLOYEE_ROWS.find((item) => item.id === params.id);
+    if (!row) return HttpResponse.json({ message: 'Not found' }, { status: 404 });
+
+    return HttpResponse.json({ data: buildEmployeeProfile(row) });
+  }),
+
+  http.post('/api/employee', async ({ request }) => {
+    await delay(400);
+    const payload = (await request.json()) as CreateEmployeePayload;
+    if (!payload.personal?.fullName?.trim()) {
+      return errorResponse(400, 'VALIDATION_ERROR', 'A employee name is required');
+    }
+
+    const row: EmployeeListItem = {
+      id: `st-${EMPLOYEE_ROWS.length + 1}`,
+      name: payload.personal.fullName.trim(),
+      employeeCode: payload.personal.employeeCode,
+      department: payload.personal.department,
+      specialization: payload.academic.qualification,
+      email: payload.personal.email,
+      gender: payload.personal.gender,
+    };
+
+    EMPLOYEE_ROWS.unshift(row);
+    EMPLOYEE_PROFILES[row.id] = { id: row.id, ...payload };
+
+    return HttpResponse.json({ data: EMPLOYEE_PROFILES[row.id] }, { status: 201 });
+  }),
+
+  http.patch('/api/employee/:id', async ({ params, request }) => {
+    await delay(400);
+    const row = EMPLOYEE_ROWS.find((item) => item.id === params.id);
+    if (!row) return HttpResponse.json({ message: 'Not found' }, { status: 404 });
+
+    const input = (await request.json()) as UpdateEmployeeInput;
+    const current = buildEmployeeProfile(row);
+    const next: EmployeeProfile = {
+      ...current,
+      personal: { ...current.personal, ...input.personal },
+      job: { ...current.job, ...input.job },
+      academic: { ...current.academic, ...input.academic },
+    };
+
+    EMPLOYEE_PROFILES[row.id] = next;
+    row.name = next.personal.fullName;
+    row.employeeCode = next.personal.employeeCode;
+    row.email = next.personal.email;
+    row.department = next.personal.department;
+
+    return HttpResponse.json({ data: next });
+  }),
+
+  http.post('/api/employee/notices', async ({ request }) => {
+    await delay(400);
+    const payload = (await request.json()) as { message?: string };
+    if (!payload.message?.trim()) {
+      return errorResponse(400, 'VALIDATION_ERROR', 'A message is required');
+    }
+
+    return HttpResponse.json({ data: { ok: true } }, { status: 201 });
+  }),
+
+  http.post('/api/employee/:id/notices', async ({ params, request }) => {
+    await delay(400);
+    const row = EMPLOYEE_ROWS.find((item) => item.id === params.id);
+    if (!row) return HttpResponse.json({ message: 'Not found' }, { status: 404 });
+
     const payload = (await request.json()) as { message?: string };
     if (!payload.message?.trim()) {
       return errorResponse(400, 'VALIDATION_ERROR', 'A message is required');

@@ -702,5 +702,141 @@
       "empty": "Write the notice content first",
       "failed": "The notice could not be sent, try again"
     }
+  },
+  "Employees": {
+    "genders": {
+      "male": "Male",
+      "female": "Female"
+    },
+    "cards": {
+      "personal": "Personal data :",
+      "job": "Job data :",
+      "academic": "Academic data :"
+    },
+    "fields": {
+      "fullName": "Employee name",
+      "birthDate": "Date of birth",
+      "gender": "Gender",
+      "subject": "Subject",
+      "nationalId": "National id",
+      "employeeCode": "Employee code (ID)",
+      "nationality": "Nationality",
+      "religion": "Religion",
+      "bloodType": "Blood type",
+      "password": "Password",
+      "email": "Email",
+      "phone": "Phone",
+      "hireDate": "Hire date",
+      "academicRank": "Academic rank",
+      "monthlyLeaves": "Monthly leaves",
+      "extraHour": "Extra hour",
+      "classes": "Classes in charge",
+      "baseDay": "Base day",
+      "salary": "Salary",
+      "bonus": "Earned bonus",
+      "workHours": "Work hours",
+      "deduction": "Deduction",
+      "contractEndDate": "Contract end date",
+      "qualification": "Qualification",
+      "university": "University",
+      "languages": "Additional languages",
+      "gpa": "GPA",
+      "certificates": "Certificates",
+      "experienceYears": "Years of experience",
+      "certificatesFile": "Professional certificates",
+      "qualificationFile": "Qualification file"
+    },
+    "list": {
+      "title": "Employee list",
+      "addEmployee": "Add employee",
+      "add": "Add",
+      "import": "Import",
+      "searchPlaceholder": "Search a employee",
+      "columns": {
+        "name": "Name",
+        "employeeCode": "Employee ID",
+        "department": "Department",
+        "specialization": "Specialization",
+        "email": "Email",
+        "gender": "Gender",
+        "actions": "Actions"
+      },
+      "actions": {
+        "edit": "Edit",
+        "view": "View"
+      },
+      "empty": "No employee",
+      "loading": "Loading...",
+      "rowsPerPage": "Rows per page",
+      "page": "Page",
+      "previous": "Previous",
+      "next": "Next",
+      "noticeAll": "Send a notice to all employee"
+    },
+    "profile": {
+      "title": "Employee data",
+      "loading": "Loading the employee...",
+      "notFound": "No employee with this id",
+      "edit": "Edit",
+      "actions": {
+        "notify": "Send a notice to the employee",
+        "edit": "Edit employee data",
+        "import": "Import",
+        "add": "Add"
+      },
+      "cards": {
+        "personal": "Personal data :",
+        "job": "Job data :",
+        "academic": "Academic data :"
+      }
+    },
+    "edit": {
+      "title": "Edit employee data",
+      "loading": "Loading the employee...",
+      "notFound": "No employee with this id",
+      "confirm": "Confirm",
+      "cancel": "Cancel",
+      "saved": "Saved",
+      "errors": {
+        "required": "This field is required",
+        "saveFailed": "Could not save, try again"
+      },
+      "saveAll": "Save changes",
+      "cancelAll": "Cancel",
+      "cards": {
+        "personal": "Personal data :",
+        "job": "Job data :",
+        "academic": "Academic data :"
+      }
+    },
+    "add": {
+      "title": "Add a new employee:",
+      "close": "Close",
+      "confirm": "Confirm",
+      "cancel": "Cancel",
+      "saved": "Saved",
+      "errors": {
+        "required": "This field is required",
+        "saveFailed": "Could not save, try again"
+      }
+    },
+    "notice": {
+      "title": "Send a notice to the employee:",
+      "close": "Close",
+      "placeholder": "Write the notice content.",
+      "send": "Send",
+      "cancel": "Cancel",
+      "empty": "Write the notice first",
+      "failed": "Could not send the notice, try again"
+    },
+    "noticeAll": {
+      "title": "Send a notice to all employee:",
+      "close": "Close",
+      "placeholder": "Write the notice content.",
+      "send": "Send",
+      "cancel": "Cancel",
+      "empty": "Write the notice content first",
+      "failed": "The notice could not be sent, try again"
+    }
   }
 }
