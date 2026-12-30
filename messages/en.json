@@ -429,7 +429,11 @@
       "saved": "Saved",
       "failed": "Could not save",
       "loading": "Loading student data...",
-      "notFound": "No student with this id"
+      "notFound": "No student with this id",
+      "student": "Student data:",
+      "guardian": "Guardian data:",
+      "health": "Health data:",
+      "academic": "Academic data:"
     },
     "enrollment": {
       "title": "Enrollment management",
@@ -505,43 +509,6 @@
         "cancel": "Cancel",
         "failed": "Could not stop the enrollment. Try again."
       },
-      "enrollmentEdit": {
-        "title": "Edit enrollment",
-        "loading": "Loading the enrollment...",
-        "notFound": "No enrollment for this student",
-        "save": "Save changes",
-        "cancel": "Cancel",
-        "saved": "Changes saved",
-        "failed": "Could not save the changes",
-        "cards": {
-          "record": "Enrollment record",
-          "summary": "Enrollment summary",
-          "exceptions": "Exceptions and administrative decisions",
-          "track": "Academic timeline"
-        },
-        "groups": {
-          "discounts": "Discounts",
-          "exemptions": "Exemptions",
-          "notes": "Administrative notes"
-        },
-        "fields": {
-          "grade": "Grade",
-          "year": "Study year",
-          "number": "Enrollment number",
-          "date": "Enrollment date",
-          "type": "Enrollment type",
-          "officer": "Enrollment officer",
-          "deviceDiscount": "Device discount",
-          "excellenceDiscount": "Academic excellence discount",
-          "exemptions": "Exemptions",
-          "notes": "Administrative notes",
-          "joinYear": "Year joined the school",
-          "currentGrade": "Current grade and stage",
-          "remainingYears": "Remaining years",
-          "currentYear": "Current study year",
-          "graduationYear": "Expected graduation year"
-        }
-      },
       "notice": {
         "title": "Send a notice to the student and guardian",
         "placeholder": "Write the notice...",
@@ -550,7 +517,54 @@
         "close": "Close",
         "failed": "Could not send the notice. Try again.",
         "empty": "Write the notice first"
+      },
+      "importError": "The file could not be imported, try again"
+    },
+    "enrollmentEdit": {
+      "title": "Edit enrollment",
+      "loading": "Loading the enrollment...",
+      "notFound": "No enrollment for this student",
+      "save": "Save changes",
+      "cancel": "Cancel",
+      "saved": "Changes saved",
+      "failed": "Could not save the changes",
+      "cards": {
+        "record": "Enrollment record",
+        "summary": "Enrollment summary",
+        "exceptions": "Exceptions and administrative decisions",
+        "track": "Academic timeline"
+      },
+      "groups": {
+        "discounts": "Discounts",
+        "exemptions": "Exemptions",
+        "notes": "Administrative notes"
+      },
+      "fields": {
+        "grade": "Grade",
+        "year": "Study year",
+        "number": "Enrollment number",
+        "date": "Enrollment date",
+        "type": "Enrollment type",
+        "officer": "Enrollment officer",
+        "deviceDiscount": "Device discount",
+        "excellenceDiscount": "Academic excellence discount",
+        "exemptions": "Exemptions",
+        "notes": "Administrative notes",
+        "joinYear": "Year joined the school",
+        "currentGrade": "Current grade and stage",
+        "remainingYears": "Remaining years",
+        "currentYear": "Current study year",
+        "graduationYear": "Expected graduation year"
       }
+    },
+    "notice": {
+      "title": "Send a notice to the student and guardian",
+      "close": "Close",
+      "placeholder": "Write the notice title...",
+      "send": "Send",
+      "cancel": "Cancel",
+      "empty": "Write the notice title first",
+      "failed": "The notice could not be sent, try again"
     }
   },
   "Teachers": {
