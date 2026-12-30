@@ -47,7 +47,10 @@ export function dateForDayKey(key: ScheduleDayKey): Date {
 export type SchedulePeriod = {
   id: string;
   order: number;
+  /** The start of the lesson, as the grid prints it. */
   time: string;
+  startsAt: string;
+  endsAt: string;
 };
 
 export type ScheduleLesson = {
@@ -71,6 +74,8 @@ export type DayLesson = {
 export type ScheduleFilters = {
   stages: string[];
   grades: string[];
+  /** The grades each stage offers, so the grade list follows the picked stage. */
+  gradesByStage: Record<string, string[]>;
   classes: string[];
   subjects: string[];
   periods: string[];

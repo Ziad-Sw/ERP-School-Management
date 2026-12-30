@@ -942,7 +942,8 @@
     "grid": {
       "caption": "جدول الحصص الأسبوعي",
       "break": "فسحة",
-      "period": "الحصة {order} ({time})"
+      "period": "الحصة {order} ({time})",
+      "day": "اليوم"
     },
     "days": {
       "saturday": "السبت",
@@ -997,7 +998,8 @@
     "grid": {
       "caption": "جدول الامتحانات و المراجعات الأسبوعي",
       "break": "فسحة",
-      "period": "الحصة {order} ({time})"
+      "period": "الحصة {order} ({time})",
+      "day": "اليوم"
     },
     "days": {
       "saturday": "السبت",

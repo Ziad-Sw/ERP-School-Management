@@ -34,6 +34,7 @@ export function ScheduleGrid({
   cells,
   caption,
   className,
+  dayColumnLabel,
   selectedRowId,
   selectedCell,
   onSelectCell,
@@ -44,6 +45,8 @@ export function ScheduleGrid({
   caption: string;
   /** The page owns how much of the column the grid takes. */
   className?: string;
+  /** Read out for the day column's empty header cell. */
+  dayColumnLabel?: string;
   /** The row of the picked day, drawn as the active row. */
   selectedRowId?: string | null;
   /** The picked slot, drawn with a ring. */
@@ -71,14 +74,20 @@ export function ScheduleGrid({
                 {column.label}
               </th>
             ))}
+            {/* The day column closes the table; the artboard leaves its header empty. */}
+            <th
+              scope="col"
+              className="border border-form-box-border bg-card-background px-3 py-4"
+            >
+              <span className="sr-only">{dayColumnLabel}</span>
+            </th>
           </tr>
         </thead>
         <tbody>
           {rows.map((row) => (
             <tr key={row.id} className={cn(selectedRowId === row.id && 'bg-alpha-brand-16')}>
-              {columns.map((column, index) => {
+              {columns.map((column) => {
                 const entries = cellsFor(column.id, row.id);
-                const isDayColumn = index === columns.length - 1;
 
                 const isSelected =
                   selectedCell?.rowId === row.id && selectedCell?.columnId === column.id;
@@ -102,17 +111,12 @@ export function ScheduleGrid({
                         : undefined
                     }
                     className={cn(
-                      'h-[4.4rem] border border-form-box-border px-3 py-2 align-middle',
-                      isDayColumn
-                        ? 'text-center text-lg font-bold text-text-color'
-                        : 'text-start text-sm text-gray',
+                      'h-[4.4rem] border border-form-box-border px-3 py-2 align-middle text-start text-sm text-gray',
                       onSelectCell && 'cursor-pointer hover:bg-alpha-brand-16',
                       isSelected && 'ring-2 ring-brand-500 ring-inset'
                     )}
                   >
-                    {isDayColumn ? (
-                      row.label
-                    ) : (
+                    {
                       <div className="flex flex-col gap-1">
                         {entries.map((entry, entryIndex) => (
                           <div
@@ -135,10 +139,25 @@ export function ScheduleGrid({
                           </div>
                         ))}
                       </div>
-                    )}
+                    }
                   </td>
                 );
               })}
+
+              {/* The day column: the row's own name, and a slot of its own to pick. */}
+              <td
+                role={onSelectCell ? 'button' : undefined}
+                tabIndex={onSelectCell ? 0 : undefined}
+                aria-pressed={onSelectCell ? selectedRowId === row.id : undefined}
+                aria-label={row.label}
+                onClick={onSelectCell ? () => onSelectCell(row.id, columns[0]?.id ?? '') : undefined}
+                className={cn(
+                  'h-[4.4rem] border border-form-box-border px-3 py-2 text-center align-middle text-lg font-bold text-text-color',
+                  onSelectCell && 'cursor-pointer hover:bg-alpha-brand-16'
+                )}
+              >
+                {row.label}
+              </td>
             </tr>
           ))}
         </tbody>

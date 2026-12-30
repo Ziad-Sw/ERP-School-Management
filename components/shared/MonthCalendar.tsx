@@ -110,7 +110,7 @@ export function MonthCalendar({
             isSelected
               ? 'bg-brand-500 font-bold text-white'
               : cell.isToday
-                ? 'bg-text-color font-bold text-white'
+                ? 'border-2 border-brand-500 font-bold text-brand-600'
                 : cell.inMonth
                   ? 'text-text-color'
                   : 'text-gray/60'

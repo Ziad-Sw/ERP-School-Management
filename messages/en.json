@@ -942,7 +942,8 @@
     "grid": {
       "caption": "Weekly lesson schedule",
       "break": "Break",
-      "period": "Period {order} ({time})"
+      "period": "Period {order} ({time})",
+      "day": "Day"
     },
     "days": {
       "saturday": "Saturday",
@@ -997,7 +998,8 @@
     "grid": {
       "caption": "Weekly exams and revisions",
       "break": "Break",
-      "period": "Period {order} ({time})"
+      "period": "Period {order} ({time})",
+      "day": "Day"
     },
     "days": {
       "saturday": "Saturday",

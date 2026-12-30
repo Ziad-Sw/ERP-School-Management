@@ -64,7 +64,7 @@ export function ExamFilters({
             className="w-full cursor-pointer rounded-md border border-form-box-border bg-white px-2 py-1.5 text-xs text-text-color"
           >
             <option value="">{t('grade')}</option>
-            {filters.grades.map((grade) => (
+            {(filters.gradesByStage[value.stage] ?? filters.grades).map((grade) => (
               <option key={grade} value={grade}>
                 {grade}
               </option>

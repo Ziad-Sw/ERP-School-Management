@@ -104,7 +104,7 @@ export function ScheduleFilters({
               className="h-10 w-full cursor-pointer appearance-none rounded-md border border-form-box-border bg-input-field-fill px-3 pe-8 text-start text-sm text-text-color focus:border-brand-500 focus:outline-none"
             >
               <option value="">{t('grade')}</option>
-              {filters.grades.map((grade) => (
+              {(filters.gradesByStage[value.stage] ?? filters.grades).map((grade) => (
                 <option key={grade} value={grade}>
                   {grade}
                 </option>

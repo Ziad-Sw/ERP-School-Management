@@ -28,7 +28,7 @@ export type DayExam = {
 /** The exams block picks its class, subject and invigilator from the same lists. */
 export type ExamFilters = Pick<
   ScheduleFilters,
-  'stages' | 'grades' | 'classes' | 'subjects' | 'teachers'
+  'stages' | 'grades' | 'gradesByStage' | 'classes' | 'subjects' | 'teachers'
 >;
 
 export type ExamsBoard = {

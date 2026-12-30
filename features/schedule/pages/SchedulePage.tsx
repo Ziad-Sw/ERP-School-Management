@@ -152,6 +152,7 @@ export function SchedulePage() {
             cells={cells}
             caption={t('grid.caption')}
             className="min-h-0"
+            dayColumnLabel={t('grid.day')}
             selectedRowId={selectedDay}
             selectedCell={slot ? { rowId: slot.day, columnId: slot.periodId } : null}
             onSelectCell={(rowId, columnId) => {
@@ -198,7 +199,15 @@ export function SchedulePage() {
             errors={errors}
             status={status}
             onChange={(field, next) => {
-              setDraft((current) => ({ ...current, [field]: next }));
+              setDraft((current) => {
+                if (field !== 'stage') return { ...current, [field]: next };
+                const offered = data.filters.gradesByStage[next] ?? data.filters.grades;
+                return {
+                  ...current,
+                  stage: next,
+                  grade: offered.includes(current.grade) ? current.grade : '',
+                };
+              });
               setStatus(null);
               if (errors[field]) setErrors((current) => ({ ...current, [field]: undefined }));
             }}

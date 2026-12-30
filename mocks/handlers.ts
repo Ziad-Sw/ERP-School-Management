@@ -251,22 +251,23 @@ function buildEmployeeProfile(row: EmployeeListItem): EmployeeProfile {
 
 
 /** الجدول الدراسي: the four teaching periods the grid is built from. */
+// 49-minute lessons: 08:00-08:49, then the break, then 09:00-09:49 and on.
 const SCHEDULE_PERIODS: SchedulePeriod[] = [
-  { id: 'p1', order: 1, time: '08:00' },
-  { id: 'p2', order: 2, time: '08:50' },
-  { id: 'p3', order: 3, time: '9:40' },
-  { id: 'p4', order: 4, time: '10:30' },
+  { id: 'p1', order: 1, time: '08:00', startsAt: '08:00', endsAt: '08:49' },
+  { id: 'p2', order: 2, time: '09:00', startsAt: '09:00', endsAt: '09:49' },
+  { id: 'p3', order: 3, time: '09:50', startsAt: '09:50', endsAt: '10:39' },
+  { id: 'p4', order: 4, time: '10:40', startsAt: '10:40', endsAt: '11:29' },
 ];
 
 const SCHEDULE_LESSONS: ScheduleLesson[] = [
-  { id: 'ls-1', day: 'saturday', periodId: 'p1', subject: 'الرياضيات', teacher: 'محمد علي', className: 'فصل 51' },
-  { id: 'ls-2', day: 'saturday', periodId: 'p2', subject: 'اللغة العربية', teacher: 'سامي عبد الرحمن', className: 'فصل 51' },
-  { id: 'ls-3', day: 'sunday', periodId: 'p1', subject: 'العلوم', teacher: 'هالة منصور', className: 'فصل 52' },
-  { id: 'ls-4', day: 'sunday', periodId: 'p3', subject: 'الحاسب الالى', teacher: 'رامي شوقي', className: 'فصل 52' },
-  { id: 'ls-5', day: 'monday', periodId: 'p2', subject: 'الدين', teacher: 'نيفين صابر', className: 'فصل 51' },
-  { id: 'ls-6', day: 'tuesday', periodId: 'p4', subject: 'لغة فرنسية', teacher: 'مريم فؤاد', className: 'فصل 53' },
-  { id: 'ls-7', day: 'wednesday', periodId: 'p1', subject: 'مهارات مهنية', teacher: 'طارق العدل', className: 'فصل 53' },
-  { id: 'ls-8', day: 'thursday', periodId: 'p2', subject: 'الرياضيات', teacher: 'محمد علي', className: 'فصل 52' },
+  { id: 'ls-1', day: 'saturday', periodId: 'p1', subject: 'الرياضيات', teacher: 'محمد علي', className: 'فصل 1' },
+  { id: 'ls-2', day: 'saturday', periodId: 'p2', subject: 'اللغة العربية', teacher: 'سامي عبد الرحمن', className: 'فصل 1' },
+  { id: 'ls-3', day: 'sunday', periodId: 'p1', subject: 'العلوم', teacher: 'هالة منصور', className: 'فصل 2' },
+  { id: 'ls-4', day: 'sunday', periodId: 'p3', subject: 'الحاسب الالى', teacher: 'رامي شوقي', className: 'فصل 2' },
+  { id: 'ls-5', day: 'monday', periodId: 'p2', subject: 'الدين', teacher: 'نيفين صابر', className: 'فصل 1' },
+  { id: 'ls-6', day: 'tuesday', periodId: 'p4', subject: 'لغة فرنسية', teacher: 'مريم فؤاد', className: 'فصل 3' },
+  { id: 'ls-7', day: 'wednesday', periodId: 'p1', subject: 'مهارات مهنية', teacher: 'طارق العدل', className: 'فصل 3' },
+  { id: 'ls-8', day: 'thursday', periodId: 'p2', subject: 'الرياضيات', teacher: 'محمد علي', className: 'فصل 2' },
 ];
 
 /**
@@ -309,27 +310,34 @@ const ADMIN_PROFILE: AdminProfile = {
 };
 
 const EXAM_ENTRIES: ExamEntry[] = [
-  { id: 'ex-1', kind: 'exam', day: 'saturday', periodId: 'p1', subject: 'الرياضيات', className: 'فصل 51', invigilator: 'محمد علي', startsAt: '08:00', endsAt: '09:30' },
-  { id: 'ex-2', kind: 'revision', day: 'sunday', periodId: 'p2', subject: 'اللغة العربية', className: 'فصل 52', invigilator: 'سامي عبد الرحمن', startsAt: '08:50', endsAt: '10:20' },
-  { id: 'ex-3', kind: 'exam', day: 'monday', periodId: 'p3', subject: 'العلوم', className: 'فصل 51', invigilator: 'هالة منصور', startsAt: '09:40', endsAt: '11:10' },
-  { id: 'ex-4', kind: 'revision', day: 'tuesday', periodId: 'p1', subject: 'الحاسب الآلي', className: 'فصل 53', invigilator: 'رامي شوقي', startsAt: '08:00', endsAt: '09:30' },
-  { id: 'ex-5', kind: 'exam', day: 'wednesday', periodId: 'p4', subject: 'الدين', className: 'فصل 52', invigilator: 'نيفين صابر', startsAt: '10:30', endsAt: '12:00' },
-  { id: 'ex-6', kind: 'exam', day: 'thursday', periodId: 'p2', subject: 'لغة فرنسية', className: 'فصل 53', invigilator: 'مريم فؤاد', startsAt: '08:50', endsAt: '10:20' },
+  { id: 'ex-1', kind: 'exam', day: 'saturday', periodId: 'p1', subject: 'الرياضيات', className: 'فصل 1', invigilator: 'محمد علي', startsAt: '08:00', endsAt: '08:49' },
+  { id: 'ex-2', kind: 'revision', day: 'sunday', periodId: 'p2', subject: 'اللغة العربية', className: 'فصل 2', invigilator: 'سامي عبد الرحمن', startsAt: '09:00', endsAt: '09:49' },
+  { id: 'ex-3', kind: 'exam', day: 'monday', periodId: 'p3', subject: 'العلوم', className: 'فصل 1', invigilator: 'هالة منصور', startsAt: '09:50', endsAt: '10:39' },
+  { id: 'ex-4', kind: 'revision', day: 'tuesday', periodId: 'p1', subject: 'الحاسب الآلي', className: 'فصل 3', invigilator: 'رانيا شوقي', startsAt: '08:00', endsAt: '08:49' },
+  { id: 'ex-5', kind: 'exam', day: 'wednesday', periodId: 'p4', subject: 'الدين', className: 'فصل 2', invigilator: 'مدحت علي', startsAt: '10:40', endsAt: '11:29' },
+  { id: 'ex-6', kind: 'exam', day: 'thursday', periodId: 'p2', subject: 'لغة فرنسية', className: 'فصل 3', invigilator: 'محمد علي', startsAt: '09:00', endsAt: '09:49' },
 ];
 
 const DAY_EXAMS: DayExam[] = [
-  { id: 'de-1', kind: 'exam', subject: 'الرياضيات', className: 'فصل 51', time: '08:00 AM' },
-  { id: 'de-2', kind: 'revision', subject: 'اللغة العربية', className: 'فصل 52', time: '08:50 AM' },
-  { id: 'de-3', kind: 'exam', subject: 'العلوم', className: 'فصل 51', time: '09:40 AM' },
-  { id: 'de-4', kind: 'revision', subject: 'الحاسب الآلي', className: 'فصل 53', time: '10:30 AM' },
+  { id: 'de-1', kind: 'exam', subject: 'الرياضيات', className: 'فصل 1', time: '08:00 - 08:49' },
+  { id: 'de-2', kind: 'revision', subject: 'اللغة العربية', className: 'فصل 2', time: '09:00 - 09:49' },
+  { id: 'de-3', kind: 'exam', subject: 'العلوم', className: 'فصل 1', time: '09:50 - 10:39' },
+  { id: 'de-4', kind: 'revision', subject: 'الحاسب الآلي', className: 'فصل 3', time: '10:40 - 11:29' },
 ];
 
+// Each stage owns its grades, so the grade list follows the picked stage.
+const STAGE_GRADES: Record<string, string[]> = {
+  'المرحلة الإعدادية': ['الأول الإعدادي', 'الثاني الإعدادي', 'الثالث الإعدادي'],
+  'المرحلة الثانوية': ['الأول الثانوي', 'الثاني الثانوي', 'الثالث الثانوي'],
+};
+
 const SCHEDULE_FILTERS = {
-  stages: ['المرحلة الإعدادية', 'المرحلة الثانوية'],
-  grades: ['الأول الإعدادي', 'الثاني الإعدادي', 'الثالث الإعدادي'],
-  classes: ['فصل 51', 'فصل 52', 'فصل 53', 'فصل 54'],
-  subjects: ['الرياضيات', 'اللغة العربية', 'العلوم', 'الحاسب الآلي', 'اللغة الفرنسية'],
-  periods: ['الحصة 1 (08:00)', 'الحصة 2 (08:50)', 'الحصة 3 (09:40)', 'الحصة 4 (10:30)'],
+  stages: Object.keys(STAGE_GRADES),
+  grades: Object.values(STAGE_GRADES).flat(),
+  gradesByStage: STAGE_GRADES,
+  classes: ['فصل 1', 'فصل 2', 'فصل 3', 'فصل 4', 'فصل 5', 'فصل 6'],
+  subjects: ['الرياضيات', 'اللغة العربية', 'العلوم', 'الحاسب الآلي', 'اللغة الفرنسية', 'اللغة الإنجليزية'],
+  periods: SCHEDULE_PERIODS.map((period) => `الحصة ${period.order} (${period.startsAt})`),
   teachers: ['محمد علي', 'سامي عبد الرحمن', 'مدحت علي', 'هالة منصور', 'رانيا شوقي'],
 };
 
@@ -1018,14 +1026,17 @@ export const handlers = [
       return errorResponse(422, 'INVALID_LESSON', 'The lesson is incomplete', fields);
     }
 
-    DAY_LESSONS.push({
-      id: `dl-${DAY_LESSONS.length + 1}`,
-      subject: `${body.subject!.trim()} ${body.period!.trim()}`,
-      period: body.period!.trim(),
-      time: '2:30 PM',
-    });
+    const lesson: ScheduleLesson = {
+      id: `ls-${SCHEDULE_LESSONS.length + 1}`,
+      day: body.day as ScheduleDayKey,
+      periodId: body.periodId as string,
+      subject: body.subject!.trim(),
+      teacher: body.teacher!.trim(),
+      className: body.className!.trim(),
+    };
+    SCHEDULE_LESSONS.push(lesson);
 
-    return HttpResponse.json({ data: DAY_LESSONS }, { status: 201 });
+    return HttpResponse.json({ data: lesson }, { status: 201 });
   }),
 
   http.get('/api/employees', async ({ request }) => {
@@ -1235,7 +1246,20 @@ export const handlers = [
       );
     }
 
-    return HttpResponse.json({ data: DAY_EXAMS }, { status: 201 });
+    const exam: ExamEntry = {
+      id: `ex-${EXAM_ENTRIES.length + 1}`,
+      kind: body.kind as ExamEntry['kind'],
+      day: body.day as ScheduleDayKey,
+      periodId: body.periodId as string,
+      subject: body.subject!.trim(),
+      className: body.className!.trim(),
+      invigilator: body.invigilator!.trim(),
+      startsAt: body.startsAt!.trim(),
+      endsAt: body.endsAt!.trim(),
+    };
+    EXAM_ENTRIES.push(exam);
+
+    return HttpResponse.json({ data: exam }, { status: 201 });
   }),
 
   http.get('/api/profile', async () => {
