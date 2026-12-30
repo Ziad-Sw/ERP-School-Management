@@ -17,7 +17,7 @@ export interface TeacherFormFieldProps {
   options?: { value: string; label: string }[];
   /** The box holds an uploaded file's name rather than typed text. */
   file?: boolean;
-  type?: 'text' | 'email' | 'tel' | 'password';
+  type?: 'text' | 'email' | 'tel';
 }
 
 /** One editable label/value box, measured from frame تعديل بيانات المدرس. */

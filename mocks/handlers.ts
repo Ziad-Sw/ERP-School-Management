@@ -112,7 +112,6 @@ function buildTeacherProfile(row: TeacherListItem): TeacherProfile {
       nationality: 'مصري',
       religion: 'مسلم',
       bloodType: 'O+',
-      password: '12345678',
       email: 'ahmed@gmail.com',
       phone: '01225363863',
     },

@@ -42,7 +42,6 @@ export interface TeacherPersonal {
   nationality: string;
   religion: string;
   bloodType: string;
-  password: string;
   email: string;
   phone: string;
 }
@@ -116,7 +115,6 @@ export const TEACHER_CARD_FIELDS: Record<TeacherCardKey, (keyof TeacherFormValue
     'nationality',
     'religion',
     'bloodType',
-    'password',
     'email',
     'phone',
   ],

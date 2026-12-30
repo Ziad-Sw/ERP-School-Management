@@ -14,7 +14,6 @@ import {
   GraduationCap,
   Hash,
   Languages,
-  Lock,
   Mail,
   Percent,
   Phone,
@@ -39,7 +38,6 @@ const ICONS: Record<keyof TeacherFormValues, React.ReactNode> = {
   nationality: <Flag size={18} />,
   religion: <BookOpen size={18} />,
   bloodType: <Droplets size={18} />,
-  password: <Lock size={18} />,
   email: <Mail size={18} />,
   phone: <Phone size={18} />,
   hireDate: <CalendarDays size={18} />,
@@ -126,7 +124,7 @@ export function TeacherCardFieldsEditable({
             label={t(`fields.${field}`)}
             value={values[field]}
             onChange={(value) => onChange(field, value)}
-            type={field === 'password' ? 'password' : field === 'email' ? 'email' : field === 'phone' ? 'tel' : 'text'}
+            type={field === 'email' ? 'email' : field === 'phone' ? 'tel' : 'text'}
             file={field === 'certificatesFile' || field === 'qualificationFile'}
           />
         );

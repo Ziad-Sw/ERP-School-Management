@@ -25,7 +25,6 @@ const EMPTY_VALUES: TeacherFormValues = {
   nationality: '',
   religion: '',
   bloodType: '',
-  password: '',
   email: '',
   phone: '',
   hireDate: '',
@@ -56,6 +55,7 @@ const EMPTY_VALUES: TeacherFormValues = {
  */
 export function AddTeacherPage() {
   const t = useTranslations('Teachers.add');
+  const tTeachers = useTranslations('Teachers');
   const router = useRouter();
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const hydrated = useAuthHydrated();
@@ -103,7 +103,7 @@ export function AddTeacherPage() {
       {CARDS.map((card) => (
         <TeacherFormCard
           key={card}
-          title={t(`cards.${card}`)}
+          title={tTeachers(`cards.${card}`)}
           confirmLabel={t('confirm')}
           cancelLabel={t('cancel')}
           savedLabel={t('saved')}
