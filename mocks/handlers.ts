@@ -116,8 +116,8 @@ function buildTeacherProfile(row: TeacherListItem): TeacherProfile {
       gpa: 'A+',
       certificates: '3',
       experienceYears: '5',
-      certificatesFile: 'uploaded file',
-      qualificationFile: 'uploaded file',
+      certificatesFile: 'الشهادات-المهنية.pdf',
+      qualificationFile: 'ملف-المؤهل.pdf',
     },
   };
 

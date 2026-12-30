@@ -103,7 +103,9 @@ export function TeacherProfilePage({ teacherId }: { teacherId: string }) {
       </TeacherCard>
 
       {noticeOpen ? (
-        <TeacherNoticeDialog teacherId={profile.id} onClose={() => setNoticeOpen(false)} />
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+          <TeacherNoticeDialog teacherId={profile.id} onClose={() => setNoticeOpen(false)} />
+        </div>
       ) : null}
     </div>
   );

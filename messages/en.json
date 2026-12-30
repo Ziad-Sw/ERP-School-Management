@@ -633,6 +633,11 @@
         "edit": "Edit teacher data",
         "import": "Import",
         "add": "Add"
+      },
+      "cards": {
+        "personal": "Personal data :",
+        "job": "Job data :",
+        "academic": "Academic data :"
       }
     },
     "edit": {
@@ -647,7 +652,12 @@
         "saveFailed": "Could not save, try again"
       },
       "saveAll": "Save changes",
-      "cancelAll": "Cancel"
+      "cancelAll": "Cancel",
+      "cards": {
+        "personal": "Personal data :",
+        "job": "Job data :",
+        "academic": "Academic data :"
+      }
     },
     "add": {
       "title": "Add a new teacher:",
