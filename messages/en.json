@@ -718,7 +718,7 @@
       "birthDate": "Date of birth",
       "gender": "Gender",
       "nationalId": "National id",
-      "employeeCode": "Employee code (ID)",
+      "employeeCode": "Employee code ⁦(ID)⁩",
       "nationality": "Nationality",
       "religion": "Religion",
       "bloodType": "Blood type",
@@ -789,7 +789,8 @@
         "notify": "Send a notice to the employee",
         "edit": "Edit employee data",
         "import": "Import",
-        "add": "Add"
+        "add": "Add",
+        "permissions": "Permissions"
       },
       "cards": {
         "personal": "Personal data :",
@@ -849,6 +850,27 @@
       "cancel": "Cancel",
       "empty": "Write the notice content first",
       "failed": "The notice could not be sent, try again"
+    },
+    "permissions": {
+      "title": "Employee permissions",
+      "section": "Section",
+      "edit": "Edit",
+      "view": "View",
+      "selectAll": "Select all",
+      "save": "Save",
+      "cancel": "Cancel",
+      "saved": "Permissions saved",
+      "loading": "Loading...",
+      "editCard": "Edit employee data",
+      "rows": {
+        "studentsBasic": "Students' basic data",
+        "studentsAcademic": "Academic data",
+        "enrollment": "Enrollment and registration",
+        "teacherPersonal": "Teacher's personal data",
+        "employeePersonal": "Employee's personal data",
+        "classrooms": "Classrooms",
+        "examsResults": "Exam dates and results"
+      }
     }
   }
 }

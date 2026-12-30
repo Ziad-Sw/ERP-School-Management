@@ -15,12 +15,13 @@ import type {
   TeacherProfile,
   UpdateTeacherInput,
 } from '@/features/teachers/types';
-import { EMPLOYEE_JOB_TYPES } from '@/features/employees/types';
+import { EMPLOYEE_JOB_TYPES, EMPLOYEE_PERMISSION_KEYS } from '@/features/employees/types';
 import type {
   ApiEnvelope,
   CreateEmployeePayload,
   EmployeeJobType,
   EmployeeListItem,
+  EmployeePermissions,
   EmployeeProfile,
   PaginatedEmployees,
   UpdateEmployeeInput,
@@ -151,6 +152,22 @@ const EMPLOYEE_ROWS: EmployeeListItem[] = [
 
 /** The values the artboards show, so every employee page reads the same. */
 const EMPLOYEE_PROFILES: Record<string, EmployeeProfile> = {};
+
+const EMPLOYEE_PERMISSIONS: Record<string, Record<string, { edit: boolean; view: boolean }>> = {};
+
+function buildPermissions(row: EmployeeListItem): EmployeePermissions {
+  const stored = EMPLOYEE_PERMISSIONS[row.id];
+  const grants = {} as EmployeePermissions['grants'];
+  for (const key of EMPLOYEE_PERMISSION_KEYS) {
+    grants[key] = stored?.[key] ?? { edit: false, view: false };
+  }
+  return {
+    employeeId: row.id,
+    employeeName: row.name,
+    jobTitle: row.department,
+    grants,
+  };
+}
 
 function jobTypeForDepartment(department: string): EmployeeJobType {
   if (department.includes('الموظفين') || department.includes('العلاقات')) return 'hr';
@@ -898,6 +915,47 @@ export const handlers = [
         totalPages,
       },
     });
+  }),
+
+  http.get('/api/employees/:id/permissions', async ({ params }) => {
+    await delay(250);
+    const row = EMPLOYEE_ROWS.find((item) => item.id === params.id);
+    if (!row) return errorResponse(404, 'NOT_FOUND', 'Employee not found');
+
+    return HttpResponse.json<ApiEnvelope<EmployeePermissions>>({ data: buildPermissions(row) });
+  }),
+
+  http.patch('/api/employees/:id/permissions', async ({ params, request }) => {
+    await delay(300);
+    const row = EMPLOYEE_ROWS.find((item) => item.id === params.id);
+    if (!row) return errorResponse(404, 'NOT_FOUND', 'Employee not found');
+
+    // Server-side validation: only the known permission keys, both columns
+    // boolean, nothing else accepted from the client.
+    const body = (await request.json()) as { grants?: unknown };
+    const input = body?.grants;
+    if (!input || typeof input !== 'object') {
+      return errorResponse(400, 'VALIDATION_ERROR', 'grants is required');
+    }
+    const record = input as Record<string, unknown>;
+    const unknownKey = Object.keys(record).find(
+      (key) => !(EMPLOYEE_PERMISSION_KEYS as readonly string[]).includes(key)
+    );
+    if (unknownKey) {
+      return errorResponse(400, 'VALIDATION_ERROR', `Unknown permission: ${unknownKey}`);
+    }
+
+    const clean = {} as Record<string, { edit: boolean; view: boolean }>;
+    for (const key of EMPLOYEE_PERMISSION_KEYS) {
+      const value = record[key] as { edit?: unknown; view?: unknown } | undefined;
+      if (!value || typeof value.edit !== 'boolean' || typeof value.view !== 'boolean') {
+        return errorResponse(400, 'VALIDATION_ERROR', `${key} needs boolean edit and view`);
+      }
+      clean[key] = { edit: value.edit, view: value.view };
+    }
+
+    EMPLOYEE_PERMISSIONS[row.id] = clean;
+    return HttpResponse.json<ApiEnvelope<EmployeePermissions>>({ data: buildPermissions(row) });
   }),
 
   http.get('/api/employees/:id', async ({ params }) => {

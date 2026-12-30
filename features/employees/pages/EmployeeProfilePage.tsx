@@ -1,6 +1,6 @@
 'use client';
 
-import { Bell, FileUp, Pencil, Plus } from 'lucide-react';
+import { Bell, FileUp, Pencil, Plus, ShieldCheck } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
@@ -70,6 +70,14 @@ export function EmployeeProfilePage({ employeeId }: { employeeId: string }) {
         <span className="flex flex-wrap items-center gap-2">
           <Button variant="outline" size="small" iconLeft={<Pencil size={18} />} onClick={editHref}>
             {t('actions.edit')}
+          </Button>
+          <Button
+            variant="outline"
+            size="small"
+            iconLeft={<ShieldCheck size={18} />}
+            onClick={() => router.push(`/employees/${profile.id}/permissions`)}
+          >
+            {t('actions.permissions')}
           </Button>
           <Button
             variant="outline"

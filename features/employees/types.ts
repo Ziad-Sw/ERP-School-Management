@@ -175,3 +175,30 @@ export function applyCardValues(
   }
   return next;
 }
+
+
+/** صلاحيات الموظف: the sections an employee can be granted, in the frame's order. */
+export const EMPLOYEE_PERMISSION_KEYS = [
+  'studentsBasic',
+  'studentsAcademic',
+  'enrollment',
+  'teacherPersonal',
+  'employeePersonal',
+  'classrooms',
+  'examsResults',
+] as const;
+
+export type EmployeePermissionKey = (typeof EMPLOYEE_PERMISSION_KEYS)[number];
+
+/** تعديل and رؤية, the frame's two checkbox columns. */
+export interface EmployeePermissionGrant {
+  edit: boolean;
+  view: boolean;
+}
+
+export interface EmployeePermissions {
+  employeeId: string;
+  employeeName: string;
+  jobTitle: string;
+  grants: Record<EmployeePermissionKey, EmployeePermissionGrant>;
+}

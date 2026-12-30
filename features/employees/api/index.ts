@@ -9,6 +9,7 @@ import type {
   EmployeeFormValues,
   EmployeeJob,
   EmployeePersonal,
+  EmployeePermissions,
   EmployeeProfile,
   EmployeesQuery,
   UpdateEmployeeInput,
@@ -142,6 +143,23 @@ export async function sendAllEmployeeNotice(message: string): Promise<{ ok: true
   const res = await apiClient<ApiEnvelope<{ ok: true }>>('/employees/notices', {
     method: 'POST',
     body: { message },
+  });
+  return res.data;
+}
+
+/** صلاحيات الموظف: the grants for one employee. */
+export async function getEmployeePermissions(id: string): Promise<EmployeePermissions> {
+  const res = await apiClient<ApiEnvelope<EmployeePermissions>>(`/employees/${id}/permissions`);
+  return res.data;
+}
+
+export async function updateEmployeePermissions(
+  id: string,
+  grants: EmployeePermissions['grants']
+): Promise<EmployeePermissions> {
+  const res = await apiClient<ApiEnvelope<EmployeePermissions>>(`/employees/${id}/permissions`, {
+    method: 'PATCH',
+    body: JSON.stringify({ grants }),
   });
   return res.data;
 }
