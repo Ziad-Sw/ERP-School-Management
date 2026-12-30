@@ -925,13 +925,9 @@
       "stage": "Stage",
       "grade": "Grade",
       "classLabel": "Choose or type the class",
-      "classPlaceholder": "e.g. Class 51",
       "subjectLabel": "Choose or type the subject",
-      "subjectPlaceholder": "e.g. Arabic",
       "periodLabel": "Choose or type the period",
-      "periodPlaceholder": "e.g. Period 1",
       "teacherLabel": "Choose or type the teacher",
-      "teacherPlaceholder": "e.g. Mohamed Ali",
       "confirm": "Confirm",
       "saving": "Saving..."
     },
@@ -943,7 +939,8 @@
       "caption": "Weekly lesson schedule",
       "break": "Break",
       "period": "Period {order} ({time})",
-      "day": "Day"
+      "day": "Day",
+      "breakLine": "Break 08:49 – 09:00"
     },
     "days": {
       "saturday": "Saturday",
@@ -979,13 +976,10 @@
       "stage": "Stage",
       "grade": "Grade",
       "classLabel": "Choose or type the class",
-      "classPlaceholder": "e.g. Class 51",
       "subjectLabel": "Choose or type the subject",
-      "subjectPlaceholder": "e.g. Arabic",
       "from": "From",
       "to": "To",
       "invigilatorLabel": "Choose or type the invigilator",
-      "invigilatorPlaceholder": "e.g. Mohamed Ali",
       "confirm": "Confirm",
       "saving": "Saving..."
     },
@@ -999,7 +993,8 @@
       "caption": "Weekly exams and revisions",
       "break": "Break",
       "period": "Period {order} ({time})",
-      "day": "Day"
+      "day": "Day",
+      "breakLine": "Break 08:49 – 09:00"
     },
     "days": {
       "saturday": "Saturday",

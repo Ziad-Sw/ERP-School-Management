@@ -51,16 +51,11 @@ export function ScheduleFilters({
   const t = useTranslations('Schedule.filters');
 
   // Every one of these is a pick from the project's own lists, never free text.
-  const pickFields: {
-    field: keyof LessonDraft;
-    label: string;
-    placeholder: string;
-    options: string[];
-  }[] = [
-    { field: 'className', label: t('classLabel'), placeholder: t('classPlaceholder'), options: filters.classes },
-    { field: 'subject', label: t('subjectLabel'), placeholder: t('subjectPlaceholder'), options: filters.subjects },
-    { field: 'period', label: t('periodLabel'), placeholder: t('periodPlaceholder'), options: filters.periods },
-    { field: 'teacher', label: t('teacherLabel'), placeholder: t('teacherPlaceholder'), options: filters.teachers },
+  const pickFields: { field: keyof LessonDraft; label: string; options: string[] }[] = [
+    { field: 'className', label: t('classLabel'), options: filters.classes },
+    { field: 'subject', label: t('subjectLabel'), options: filters.subjects },
+    { field: 'period', label: t('periodLabel'), options: filters.periods },
+    { field: 'teacher', label: t('teacherLabel'), options: filters.teachers },
   ];
 
   return (
@@ -121,7 +116,7 @@ export function ScheduleFilters({
       </div>
 
       <div className="mt-3 space-y-3">
-        {pickFields.map(({ field, label, placeholder, options }) => (
+        {pickFields.map(({ field, label, options }) => (
           <label key={field} className="block">
             <span className="mb-1 block text-xs text-gray">{label}</span>
             <span className="relative block">
@@ -132,7 +127,7 @@ export function ScheduleFilters({
                 onBlur={() => onBlur(field)}
                 className="h-10 w-full cursor-pointer appearance-none rounded-md border border-form-box-border bg-input-field-fill px-3 pe-8 text-start text-sm text-text-color focus:border-brand-500 focus:outline-none"
               >
-                <option value="">{placeholder}</option>
+                <option value="">{label}</option>
                 {options.map((option) => (
                   <option key={option} value={option}>
                     {option}

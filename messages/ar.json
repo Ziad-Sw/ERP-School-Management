@@ -925,13 +925,9 @@
       "stage": "المرحلة",
       "grade": "الصف",
       "classLabel": "اختر او اكتب الفصل",
-      "classPlaceholder": "مثال: فصل 51",
       "subjectLabel": "اختر او اكتب المادة",
-      "subjectPlaceholder": "مثال: لغة عربية",
       "periodLabel": "اختر او اكتب الحصة",
-      "periodPlaceholder": "مثال: الحصة 1",
       "teacherLabel": "اختر او اكتب المدرس",
-      "teacherPlaceholder": "مثال: محمد علي",
       "confirm": "تأكيد",
       "saving": "جارٍ الحفظ..."
     },
@@ -943,7 +939,8 @@
       "caption": "جدول الحصص الأسبوعي",
       "break": "فسحة",
       "period": "الحصة {order} ({time})",
-      "day": "اليوم"
+      "day": "اليوم",
+      "breakLine": "الفسحة 08:49 – 09:00"
     },
     "days": {
       "saturday": "السبت",
@@ -979,13 +976,10 @@
       "stage": "المرحلة",
       "grade": "الصف",
       "classLabel": "اختر او اكتب الفصل",
-      "classPlaceholder": "مثال: فصل 51",
       "subjectLabel": "اختر او اكتب المادة",
-      "subjectPlaceholder": "مثال: لغة عربية",
       "from": "من",
       "to": "الى",
       "invigilatorLabel": "اختر او اكتب المراقب",
-      "invigilatorPlaceholder": "مثال: محمد علي",
       "confirm": "تأكيد",
       "saving": "جارٍ الحفظ..."
     },
@@ -999,7 +993,8 @@
       "caption": "جدول الامتحانات و المراجعات الأسبوعي",
       "break": "فسحة",
       "period": "الحصة {order} ({time})",
-      "day": "اليوم"
+      "day": "اليوم",
+      "breakLine": "الفسحة 08:49 – 09:00"
     },
     "days": {
       "saturday": "السبت",

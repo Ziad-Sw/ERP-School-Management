@@ -101,7 +101,7 @@ export function ExamFilters({
           aria-invalid={errors.className ? true : undefined}
           className="w-full cursor-pointer rounded-md border border-form-box-border bg-white px-2 py-1.5 text-xs text-text-color"
         >
-          <option value="">{t('classPlaceholder')}</option>
+          <option value="">{t('classLabel')}</option>
           {filters.classes.map((option) => (
             <option key={option} value={option}>
               {option}
@@ -120,7 +120,7 @@ export function ExamFilters({
           aria-invalid={errors.subject ? true : undefined}
           className="w-full cursor-pointer rounded-md border border-form-box-border bg-white px-2 py-1.5 text-xs text-text-color"
         >
-          <option value="">{t('subjectPlaceholder')}</option>
+          <option value="">{t('subjectLabel')}</option>
           {filters.subjects.map((option) => (
             <option key={option} value={option}>
               {option}
@@ -166,7 +166,7 @@ export function ExamFilters({
           aria-invalid={errors.invigilator ? true : undefined}
           className="w-full cursor-pointer rounded-md border border-form-box-border bg-white px-2 py-1.5 text-xs text-text-color"
         >
-          <option value="">{t('invigilatorPlaceholder')}</option>
+          <option value="">{t('invigilatorLabel')}</option>
           {filters.teachers.map((option) => (
             <option key={option} value={option}>
               {option}

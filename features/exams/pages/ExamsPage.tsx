@@ -62,7 +62,6 @@ export function ExamsPage() {
   const data = exams.data;
 
   const columns = [
-    { id: 'break', label: t('grid.break') },
     ...data.periods.map((period) => ({
       id: period.id,
       label: t('grid.period', { order: period.order, time: period.time }),
@@ -175,6 +174,7 @@ export function ExamsPage() {
               setStatus(null);
             }}
           />
+          <p className="-mt-2 text-start text-xs text-gray">{t('grid.breakLine')}</p>
           <ExamList exams={dayExams} />
         </div>
 

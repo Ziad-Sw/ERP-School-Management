@@ -59,7 +59,6 @@ export function SchedulePage() {
   const data = schedule.data;
 
   const columns = [
-    { id: 'break', label: t('grid.break') },
     ...data.periods.map((period) => ({
       id: period.id,
       label: t('grid.period', { order: period.order, time: period.time }),
@@ -169,6 +168,7 @@ export function SchedulePage() {
               setStatus(null);
             }}
           />
+          <p className="-mt-2 text-start text-xs text-gray">{t('grid.breakLine')}</p>
           <DayPeriods lessons={dayLessons} />
         </div>
 
