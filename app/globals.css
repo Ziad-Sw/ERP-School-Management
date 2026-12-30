@@ -35,6 +35,7 @@ html {
   --color-text-color-a-button: #FFFFFF;
   --color-gray: #73717a;
   --color-card-background: #f2f0f7;
+  --color-row-alt: #F7F6FA;              /* card-background at 60% over white, solid so the pinned column stays opaque */
   --color-slide-bar: #fafafa;
   --color-input-field-fill: #f6f5fa;
   --color-stroke: #7DD3C7;
@@ -97,6 +98,7 @@ html {
   --color-text-color-a-button: var(--color-text-color-a-button);
   --color-gray: var(--color-gray);
   --color-card-background: var(--color-card-background);
+  --color-row-alt: var(--color-row-alt);
   --color-slide-bar: var(--color-slide-bar);
   --color-input-field-fill: var(--color-input-field-fill);
   --color-stroke: var(--color-stroke);

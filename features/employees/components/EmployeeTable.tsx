@@ -44,7 +44,7 @@ export function EmployeeTable({
             <th
               key={column}
               scope="col"
-              className="whitespace-nowrap bg-card-background px-3 py-3 text-start text-sm font-bold text-brand-500 first:sticky first:start-0 first:z-10 first:rounded-s-sm first:ps-4 last:rounded-e-sm"
+              className="whitespace-nowrap bg-card-background px-3 py-3 text-start text-sm font-bold text-brand-500 first:sticky first:start-0 first:z-10 first:rounded-s-sm first:ps-4 first:ltr:shadow-[inset_-1px_0_0_#E3E1EA] first:rtl:shadow-[inset_1px_0_0_#E3E1EA] last:rounded-e-sm"
             >
               {column}
             </th>
@@ -53,8 +53,13 @@ export function EmployeeTable({
       </thead>
       <tbody>
         {rows.map((employee, index) => (
-          <tr key={employee.id} className={cn(index % 2 === 1 && 'bg-card-background/60')}>
-            <td className="sticky start-0 z-10 bg-inherit px-3 py-3 first:ps-4">
+          <tr key={employee.id} className={cn(index % 2 === 1 && 'bg-row-alt')}>
+            <td
+              className={cn(
+                'sticky start-0 z-10 px-3 py-3 first:ps-4 ltr:shadow-[inset_-1px_0_0_#E3E1EA] rtl:shadow-[inset_1px_0_0_#E3E1EA]',
+                index % 2 === 1 ? 'bg-row-alt' : 'bg-white',
+              )}
+            >
               <span className="flex items-center gap-3">
                 <input
                   type="checkbox"
