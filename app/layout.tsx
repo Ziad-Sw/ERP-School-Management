@@ -20,3 +20,5 @@ export default function RootLayout({
 }) {
   return children;
 }
+
+export const metadata = { title: "School Management System" };
